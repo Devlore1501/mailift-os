@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Strip PII from URL BEFORE analytics/pixels read location.href -->
+    <script>
+      (function(){
+        try{
+          var p = new URLSearchParams(location.search), out = {};
+          ['email','e','name','n','fullName','phone'].forEach(function(k){
+            var v = p.get(k); if(v){ out[k] = v; p.delete(k); }
+          });
+          if(Object.keys(out).length){
+            sessionStorage.setItem('ml_prefill', JSON.stringify(out));
+            history.replaceState(null,'', location.pathname + (p.toString()?'?'+p:'') + location.hash);
+          }
+        }catch(_){}
+      })();
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>report email strategico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+
+
+    <!-- Hyros Universal Script -->
+    <script>
+      var head = document.head;
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = "https://217679.t.hyros.com/v1/lst/universal-script?ph=605006cb33dac0c1efdd77dbce05f28cd519a7423e2769522d3c8c5e0ca4e4a6&tag=!clicked&ref_url=" + encodeURI(document.URL);
+      head.appendChild(script);
+    </script>
+    <!-- End Hyros -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0K7XH4RQMP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-0K7XH4RQMP');
+    </script>
+    <!-- End Google tag -->
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "qpop6lowab");
+    </script>
+    <!-- End Microsoft Clarity -->
+
+    <!-- Facebook Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1142953766808623');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Facebook Pixel Code -->
+    <meta name="description" content="Scopri quanta revenue stai lasciando sul tavolo. Gratis.
+Rispondi a 12 domande e ricevi in 2 minuti il report personalizzato sulle 6 aree chiave del tuo email m">
+    <meta name="author" content="Lovable" />
+
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cd8c3ac3-6121-4417-b3cd-6bf8645e8bc7/id-preview-940c4580--f5d761d0-cabe-4d00-a441-f6abbada657c.lovable.app-1776893284755.png">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lovable_dev" />
+    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cd8c3ac3-6121-4417-b3cd-6bf8645e8bc7/id-preview-940c4580--f5d761d0-cabe-4d00-a441-f6abbada657c.lovable.app-1776893284755.png">
+    <meta property="og:title" content="report email strategico">
+  <meta name="twitter:title" content="report email strategico">
+  <meta property="og:description" content="Scopri quanta revenue stai lasciando sul tavolo. Gratis.
+Rispondi a 12 domande e ricevi in 2 minuti il report personalizzato sulle 6 aree chiave del tuo email m">
+  <meta name="twitter:description" content="Scopri quanta revenue stai lasciando sul tavolo. Gratis.
+Rispondi a 12 domande e ricevi in 2 minuti il report personalizzato sulle 6 aree chiave del tuo email m">
+</head>
+
+  <body>
+    <!-- Facebook Pixel noscript fallback -->
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1142953766808623&ev=PageView&noscript=1"
+    /></noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

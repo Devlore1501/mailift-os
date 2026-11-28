@@ -5,13 +5,20 @@ const Quiz = () => {
   useEffect(() => {
     // Re-fire PageView for SPA navigation (React Router doesn't reload HTML)
     window.fbq?.('track', 'PageView');
-    // Lead fires ONLY if user came from landing page opt-in (?email= in URL).
-    // If no email param, the user arrived directly or from a Facebook native lead form
-    // which already counted the lead onsite — firing here would double-count.
-    const hasEmailParam = new URLSearchParams(window.location.search).has('email');
-    if (hasEmailParam) {
-      window.fbq?.('track', 'Lead');
-    }
+
+    /* `Lead` NON si spara più qui.
+       Prima partiva a OGNI pageview del quiz, senza alcuna condizione. Ma la
+       landing spara già `Lead` all'opt-in, e da lì si arriva qui subito dopo il
+       redirect: ogni lead veniva quindi contato DUE VOLTE, gonfiando le
+       conversioni ~2x. Con un volume già scarso (~3 opt-in/settimana) questo
+       rende l'ottimizzazione di Meta ancora meno affidabile.
+
+       Ora la conversione si conta in UN SOLO punto: la landing, per tutti gli
+       opt-in, con `value` differenziato per qualifica (qualificato=10, non=1).
+
+       Chi atterra qui senza passare dall'opt-in non è una conversione: al più
+       è un visitatore. Per quello restano `QuizPageView` qui sotto e
+       `EngagedLead` (da EmailMarketingSurvey) — segnale, non conversione. */
     window.fbq?.('trackCustom', 'QuizPageView');
   }, []);
 

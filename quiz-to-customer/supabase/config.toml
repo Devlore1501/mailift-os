@@ -1,0 +1,10 @@
+project_id = "vsvffgngmzgpgvzwkdwr"
+
+[functions.submit-webhook]
+verify_jwt = false
+
+[functions.verify-website]
+verify_jwt = false
+
+[functions.send-partial-webhooks]
+verify_jwt = false
