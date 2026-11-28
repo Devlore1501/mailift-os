@@ -11,6 +11,13 @@ tokens/
 # Estratti conto e file finanziari
 inbox/
 
+# Creative DB e asset: rigenerabili con `python tools/pipeline.py run all`.
+# Gli asset sono ~40MB di JPEG, il DB è un binario: non vanno versionati.
+data/creative_db.sqlite
+data/creative_db.sqlite-wal
+data/creative_db.sqlite-shm
+data/creative_assets/
+
 # File temporanei e cache
 .tmp/
 __pycache__/
@@ -42,3 +49,31 @@ apps_script_id.txt
 
 # Claude Code internals (trascrizioni sessioni)
 .claude/projects/
+
+# --- Riordino 2026-07-30 ---
+# Quarantena: file spostati qui in attesa di cancellazione manuale
+_to_delete/
+
+# Materiale formativo pesante (~850MB di PDF). Resta in locale, fuori da git.
+hormozi/
+slide-vendita-corso/
+
+# Output rigenerabili degli strumenti di analisi
+graphify-out/
+.codegraph/
+
+# Dipendenze JS e tmp dei sottoprogetti
+node_modules/
+webapp/.tmp/
+quiz-to-customer/dist/
+
+# Config editor locale
+.obsidian/
+
+# --- Riordino 2026-11-28 ---
+# Config MCP locale: contiene chiavi API
+.mcp.json
+# Varianti immagine generate (~42MB), come data/creative_assets/
+data/variant_assets/
+# Cache di wrangler
+workers/.wrangler/
