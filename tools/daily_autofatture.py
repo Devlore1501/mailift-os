@@ -259,7 +259,8 @@ def proposal_text(item: dict, live: bool) -> str:
              f"Tipo: {c.get('type_doc')}, IVA {_iva_label(country)}"]
     st = inv.get("status")
     if st == "found":
-        lines.append(f"Fattura in Gmail ({inv.get('account')}): n. {data.get('invoice_number') or '?'} "
+        where = "inviata da te su Telegram" if inv.get("account") == "telegram" else f"in Gmail ({inv.get('account')})"
+        lines.append(f"Fattura {where}: n. {data.get('invoice_number') or '?'} "
                      f"del {_it_date(data.get('invoice_date') or '')}, importo coincide, intestata a Mailift")
         if data.get("iva_applied"):
             lines.append("ATTENZIONE: sulla fattura c'e' IVA applicata. Forse non serve l'autofattura.")
@@ -555,20 +556,163 @@ def handle_callback(state: dict, cq: dict, live: bool) -> None:
         _edit(cq, msg_text + "\n\n" + labels[esito])
 
 
+# ─── Messaggi in chat: /stato, /aiuto, PDF di fattura ───────────────────────
+
+HELP_TEXT = (
+    "Sono il servizio autofatture. Rispondo entro 2 minuti, se il Mac e' acceso.\n"
+    "/stato: proposte aperte e modalita' (simulazione o reale)\n"
+    "/aiuto: questo messaggio\n"
+    "Inoltrami il PDF di una fattura: la leggo, cerco il pagamento Revolut con lo "
+    "stesso importo e ti mando la proposta con i pulsanti.\n"
+    "Non rispondo ad altre domande: per quelle c'e' Claude."
+)
+
+
+def status_text(state: dict, live: bool) -> str:
+    from collections import Counter
+    c = Counter(i["status"] for i in state["items"].values())
+    lines = [f"Modalita': {'REALE (Approva crea su FiC)' if live else 'SIMULAZIONE (Approva non crea niente)'}",
+             f"In attesa di risposta: {c.get('proposto', 0)}, rimandate: {c.get('rimandato', 0)}, "
+             f"create: {c.get('creato', 0)}, scartate: {c.get('scartato', 0)}"]
+    open_items = [i for i in state["items"].values() if i["status"] in ("proposto", "rimandato", "errore")]
+    for i in sorted(open_items, key=lambda x: x["tx"]["date"])[:15]:
+        lines.append(f"- {_it_date(i['tx']['date'])} {_eur(i['tx']['amount'])} "
+                     f"{(i.get('candidate') or {}).get('supplier_name', '')} ({i['status']})")
+    mens = {m: v.get("status") for m, v in state.get("mensili", {}).items()}
+    if mens:
+        lines.append(f"Mensili: {mens}")
+    return "\n".join(lines)
+
+
+def _download_tg_file(file_id: str, dest: Path) -> Path:
+    token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+    info = _tg("getFile", file_id=file_id)
+    r = requests.get(f"https://api.telegram.org/file/bot{token}/{info['file_path']}", timeout=60)
+    r.raise_for_status()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(r.content)
+    return dest
+
+
+def match_payment(data: dict, cfg: dict) -> tuple[dict | None, list[dict]]:
+    """Cerca su Revolut il pagamento della fattura: stesso importo, date vicine.
+
+    Ritorna (pagamento, altri_candidati). Solo addebiti dal start_date in poi.
+    """
+    from tools import revolut_client
+    total = abs(float(data.get("total_gross") or 0))
+    if not total:
+        return None, []
+    try:
+        d = datetime.strptime((data.get("invoice_date") or "")[:10], "%Y-%m-%d").date()
+    except ValueError:
+        d = date.today()
+    start = date.fromisoformat(cfg["start_date"])
+    lo, hi = max(start, d - timedelta(days=10)), min(date.today(), d + timedelta(days=20))
+    if hi < lo:
+        return None, []
+    txns = revolut_client.get_transactions(datetime(lo.year, lo.month, lo.day, tzinfo=timezone.utc),
+                                           datetime(hi.year, hi.month, hi.day, 23, 59, 59, tzinfo=timezone.utc))
+    hits = [t for t in txns if t["amount"] < 0 and (
+        abs(abs(float(t.get("bill_amount") or 0)) - total) <= 0.02 or abs(abs(t["amount"]) - total) <= 0.02)]
+    hits.sort(key=lambda t: abs((datetime.strptime(t["date"], "%Y-%m-%d").date() - d).days))
+    return (hits[0] if hits else None), hits[1:]
+
+
+def handle_pdf(state: dict, msg: dict, cfg: dict, live: bool) -> str | None:
+    """PDF inoltrato in chat -> proposta. Ritorna il testo di risposta (None se gia' inviata)."""
+    import verify_suppliers_from_email as vsfe
+    import classify_transactions as ct
+    doc = msg["document"]
+    if (doc.get("file_size") or 0) > 20_000_000:
+        return "Il file e' troppo grande (max 20 MB)."
+    pdf = _download_tg_file(doc["file_id"], ROOT / ".tmp" / "invoices" / "telegram" / f"{doc['file_unique_id']}.pdf")
+    ok, reason = vsfe.pdf_is_for_mailift(pdf)
+    data = vsfe.analyze_pdf(pdf)
+    head = (f"Fattura letta: {data.get('supplier_legal_name') or '?'} ({data.get('supplier_country_iso') or '?'}), "
+            f"n. {data.get('invoice_number') or '?'} del {_it_date(data.get('invoice_date') or '')}, "
+            f"totale {data.get('total_gross')} {data.get('currency') or ''}")
+    if not ok:
+        head += "\nATTENZIONE: non risulta intestata a Mailift (va corretta sul portale del fornitore)."
+    if (data.get("supplier_country_iso") or "").upper() == "IT":
+        return head + "\nFornitore italiano: niente autofattura, va tra le fatture ricevute."
+    tx, others = match_payment(data, cfg)
+    if tx is None:
+        return head + (f"\nNessun pagamento Revolut con questo importo dal {_it_date(cfg['start_date'])} in poi. "
+                       "Se e' di prima, la gestisce il piano mensile o la webapp.")
+    k = _key(tx["id"])
+    it = state["items"].get(k)
+    if it and it["status"] in ("creato", "scartato", "simulato"):
+        return head + f"\nIl pagamento del {_it_date(tx['date'])} e' gia' {it['status']}."
+    if not it or not it.get("candidate"):
+        cands, skipped = ct.classify_split([tx])
+        if not cands:
+            why = (skipped[0].get("skip_reason") if skipped else None) or "non richiede autofattura"
+            return head + f"\nPagamento del {_it_date(tx['date'])} trovato, ma il classificatore dice: {why}."
+        it = {"key": k, "tx": tx, "candidate": cands[0]}
+        state["items"][k] = it
+    invoice = {"status": "found", "pdf": str(pdf), "account": "telegram", "data": data}
+    grp = mensile_group(cfg, it["candidate"])
+    if grp:
+        it.update(status="mensile", group=grp, invoice=invoice)
+        return head + f"\nPagamento del {_it_date(tx['date'])} trovato: {grp} va nell'autofattura mensile, fattura annotata."
+    it["invoice"] = invoice
+    if others:
+        head += f"\nNota: ci sono altri {len(others)} pagamenti con lo stesso importo, ho scelto quello piu' vicino alla data."
+    send(head)
+    mid = send(proposal_text(it, live), proposal_buttons(k))
+    it.update(status="proposto", proposed_on=date.today().isoformat(), message_id=mid)
+    return None
+
+
+def handle_message(state: dict, msg: dict, cfg: dict, live: bool) -> None:
+    if (msg.get("chat") or {}).get("id") != chat_id() or (msg.get("from") or {}).get("id") != chat_id():
+        print(f"[daily] messaggio da chat non autorizzata: {(msg.get('chat') or {}).get('id')}")
+        return
+    text = (msg.get("text") or "").strip()
+    doc = msg.get("document") or {}
+    try:
+        if doc:
+            if doc.get("mime_type") != "application/pdf" and not (doc.get("file_name") or "").lower().endswith(".pdf"):
+                reply = "Leggo solo fatture in PDF."
+            else:
+                send("Ricevuto il PDF, lo leggo e cerco il pagamento (un minuto)...")
+                reply = handle_pdf(state, msg, cfg, live)
+        elif msg.get("photo"):
+            reply = "Leggo solo fatture in PDF: inoltrami il file, non la foto."
+        elif text.split("@")[0] in ("/stato", "/status"):
+            reply = status_text(state, live)
+        elif text.split("@")[0] in ("/aiuto", "/help", "/start"):
+            reply = HELP_TEXT
+        else:
+            reply = "Ricevuto, ma qui rispondo solo a /stato, /aiuto e ai PDF di fattura.\n\n" + HELP_TEXT
+    except Exception as e:  # noqa: BLE001
+        reply = f"Errore: {str(e)[:300]}"
+    if reply:
+        send(reply)
+
+
 def cmd_poll(args) -> int:
     cfg = load_config()
     live = bool(cfg.get("live")) and not args.dry_run
     with locked_state(Path(args.state) if args.state else STATE_PATH) as state:
         try:
-            updates = _tg("getUpdates", offset=state["offset"], timeout=0, allowed_updates=["callback_query"])
+            updates = _tg("getUpdates", offset=state["offset"], timeout=0,
+                          allowed_updates=["callback_query", "message"])
         except TelegramConflict:
             print("[daily] un altro processo (telegram_bot.py?) legge Telegram: poll saltato")
             return 0
+        if updates:
+            print(f"[daily] {datetime.now():%Y-%m-%d %H:%M:%S} poll: {len(updates)} aggiornamenti (offset {state['offset']})")
         for u in updates:
+            # offset salvato PRIMA di gestire: un messaggio che manda in crash non blocca la coda
+            state["offset"] = u["update_id"] + 1
+            save_state(Path(args.state) if args.state else STATE_PATH, state)
             cq = u.get("callback_query")
             if cq:
                 handle_callback(state, cq, live)
-            state["offset"] = u["update_id"] + 1
+            elif u.get("message"):
+                handle_message(state, u["message"], cfg, live)
             save_state(Path(args.state) if args.state else STATE_PATH, state)
     return 0
 
