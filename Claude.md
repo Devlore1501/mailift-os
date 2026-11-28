@@ -38,6 +38,16 @@ When you hit an error:
 **3. Keep workflows current**
 Workflows should evolve as you learn. When you find better methods, discover constraints, or encounter recurring issues, update the workflow. That said, don't create or overwrite workflows without asking unless I explicitly tell you to. These are your instructions and need to be preserved and refined, not tossed after one use.
 
+**4. Goal → Loop prima di agire (default)**
+All'inizio di ogni task **ambizioso o vago**, applica il protocollo
+[workflows/goal_loop_bootstrap.md](workflows/goal_loop_bootstrap.md): classifica
+Modo A (goal singolo) vs Modo B (loop ricorrente), compila la **Goal Card**
+(Goal misurabile → "done quando…" → input/tool/guardrail), fai una
+conferma-lampo di una riga (o parti diretto se il rischio è basso ed è tutto
+reversibile), poi esegui iterando e riporta Fatto/Resta/Flag. Regola d'oro:
+**niente Done misurabile = niente esecuzione.** Salta il protocollo solo per
+task micro e reversibili (1 tool call ovvia). Vale sempre, anche senza `/goal`.
+
 ## The Self-Improvement Loop
 
 Every failure is a chance to make the system stronger:
@@ -153,12 +163,12 @@ Il tuo ruolo è **eseguire task operativi** in autonomia, senza aspettare confer
 |---|---|---|
 | Email marketing | Klaviyo | ✅ Python client multi-cliente [tools/klaviyo_client.py](tools/klaviyo_client.py). Richiede `KLAVIYO_API_KEY_*` per ogni account (EV8/HCF/Bergamo) |
 | eCommerce | Shopify | ⚠️ Non integrato (usare browser/manuale) |
-| CRM | GoHighLevel (GHL) | ✅ Personal Integration Token + location Mailift, via [tools/ghl_client.py](tools/ghl_client.py) |
+| CRM | GoHighLevel (GHL) | ✅ Personal Integration Token + location Mailift, via [tools/ghl_client.py](tools/ghl_client.py). Custom field: audit read-only con [tools/ghl_fields_audit.py](tools/ghl_fields_audit.py), unificazione valori con [tools/ghl_normalize_values.py](tools/ghl_normalize_values.py). **Non segmentare sul campo fatturato grezzo** (storicamente sporco): usare il derivato `Qualifica fatturato`. Vedi [workflows/ghl_field_hygiene.md](workflows/ghl_field_hygiene.md) |
 | Automazioni | Make.com, n8n | ⚠️ Non integrati |
 | Comunicazione | Gmail, WhatsApp (360dialog) | ✅ Gmail via API ([tools/gmail_client.py](tools/gmail_client.py)). WhatsApp non integrato. |
 | Calendario | Google Calendar | ✅ Python client [tools/gcal_client.py](tools/gcal_client.py) (richiede `python tools/gcal_oauth_setup.py` una volta) |
 | Documenti | Notion, Google Drive | ✅ Notion via API completa ([tools/notion_tasks.py](tools/notion_tasks.py)): list/create/update/batch close. Drive non ancora wired. |
-| Analisi call | Fathom → AI → GHL → Gamma | ⚠️ Fathom: ingestion manuale (paste trascrizione). Gamma: ✅ MCP. GHL: TODO. |
+| Analisi call | Fathom → AI → GHL → Gamma | ✅ Fathom: connettore MCP (list/transcript) + API via [tools/fathom_client.py](tools/fathom_client.py) (richiede `FATHOM_API_KEY`). Follow-up post-call: [tools/post_call_followup.py](tools/post_call_followup.py) → [workflows/post_call_followup.md](workflows/post_call_followup.md). Gamma: ✅ MCP. GHL: TODO. |
 | Fatturazione | Fatture in Cloud | ✅ Tool dedicato (`tools/fic_client.py`) |
 
 ## Aree di Competenza
