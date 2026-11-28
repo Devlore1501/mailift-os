@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080F18">
+<title>Mailift | Email Marketing per eCommerce Shopify</title>
+<meta name="description" content="Trasformiamo la tua lista Klaviyo in un canale di profitto: +30% di fatturato in 90 giorni senza aumentare le ads. Audit gratuito per brand da 25k€+/mese.">
+<link rel="canonical" href="https://mailift.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Mailift">
+<meta property="og:title" content="Mailift | Email Marketing per eCommerce Shopify">
+<meta property="og:description" content="La tua lista email dovrebbe farti il 25–40% del fatturato. Scopri quanto ti fa oggi, con un Revenue Leak Audit gratuito.">
+<meta property="og:url" content="https://mailift.com/">
+<meta property="og:image" content="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/67d4419f84fb3460f370af5e.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23FF7A2F'/><path d='M16 43V21h7l9 12 9-12h7v22h-8V33l-8 10-8-10v10z' fill='%23080F18'/></svg>">
+<link rel="preconnect" href="https://images.leadconnectorhq.com" crossorigin>
+<link rel="preconnect" href="https://assets.cdn.filesafe.space" crossorigin>
+
+<style>
+/* ============================================================
+   MAILIFT — dark
+   Rispetto alla versione precedente sono stati tolti i tre
+   segnali che facevano "template generato": i glow radiali di
+   fondo, l'ombra arancione sotto i bottoni e il tilt 3D sul
+   riquadro hero. Restano fondo scuro e accento arancio.
+   Raggi ridotti da 22px a 12px: meno bolla, più scheda.
+   ============================================================ */
+:root{
+  --bg:#080F18;
+  --panel:#0D1826;
+  --panel-2:#111F31;
+  --text:#F4F7FA;
+  --muted:#9DAAB9;
+  --soft:#D3DCE6;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.18);
+  --accent:#FF7A2F;
+  --accent-2:#FFA268;
+  --good:#4FD69C;
+  --bad:#FF8A8A;
+  --max:1180px;
+  --gut:clamp(20px,4.5vw,36px);
+  --r:12px;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:400 17px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:3px}
+
+.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.section{padding-block:clamp(58px,8vw,96px)}
+.section.alt{background:#0A131E;border-block:1px solid var(--line)}
+
+/* --- type --- */
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.028em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.9vw,3.8rem);letter-spacing:-.036em}
+h2{font-size:clamp(1.7rem,3.3vw,2.6rem);max-width:010ch;max-width:21ch}
+h3{font-size:1.08rem;font-weight:700;letter-spacing:-.012em}
+p{margin:0 0 1.05em;max-width:62ch;text-wrap:pretty}
+p:last-child{margin-bottom:0}
+.lead{font-size:clamp(1.04rem,1.7vw,1.24rem);line-height:1.55;color:var(--muted);max-width:58ch}
+.small{font-size:.85rem;color:#7E8B9A}
+.eyebrow{
+  display:inline-block;margin:0 0 16px;
+  font-size:.72rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)
+}
+.eyebrow.mute{color:#7E8B9A}
+.section-head{margin-bottom:clamp(30px,4.5vw,50px)}
+.section-head .lead{margin-top:16px}
+
+/* --- buttons --- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:14px 22px;border-radius:8px;
+  background:var(--accent);color:#0B1420;text-decoration:none;
+  font:800 1rem/1 var(--sans);border:1px solid var(--accent);
+  cursor:pointer;transition:background .18s ease,border-color .18s ease
+}
+.btn:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn--sm{min-height:44px;padding:12px 16px;font-size:.9rem}
+.btn--ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
+.btn--ghost:hover{background:rgba(255,255,255,.07);border-color:var(--line-2)}
+.tlink{
+  display:inline-flex;align-items:center;gap:8px;font-weight:750;color:var(--accent-2);
+  text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px
+}
+.tlink:hover{color:#fff}
+
+/* --- nav --- */
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.brand{font-size:1.3rem;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.brand i{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a:not(.btn){text-decoration:none;color:var(--muted);font-size:.92rem}
+.nav-links a:not(.btn):hover{color:var(--text)}
+
+/* --- hero --- */
+.hero{padding-block:clamp(46px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,60px);align-items:center}
+.hero h1{margin-bottom:24px}
+.hero .lead{margin-bottom:30px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cta-note{margin:0;font-size:.88rem;color:var(--muted);max-width:32ch}
+
+/* riquadro hero: screenshot reale, non mockup */
+.shot{border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.shot-bar{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#8D9AA9}
+.shot-bar b{width:7px;height:7px;border-radius:50%;background:var(--good);flex:none}
+.shot img{width:100%;background:#fff}
+.shot figcaption{padding:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.shot figcaption strong{color:var(--text)}
+
+/* --- trust / piattaforme --- */
+.trust{padding-block:22px;border-bottom:1px solid var(--line);background:#0A131E}
+.trust .container{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;justify-content:space-between}
+.trust p{margin:0;font-size:.9rem;color:var(--muted)}
+.platform-logos{display:flex;flex-wrap:wrap;gap:10px}
+.platform-logo{
+  height:46px;min-width:118px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;
+  background:#fff;display:flex;align-items:center;justify-content:center
+}
+.platform-logo img{max-height:22px;max-width:96px;width:auto}
+
+/* --- citazioni reali --- */
+.quotes{margin-top:34px;border-top:1px solid var(--line)}
+.quotes blockquote{
+  margin:0;padding:24px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:baseline
+}
+.quotes q{font:italic 400 clamp(1.08rem,2vw,1.42rem)/1.4 var(--serif);color:var(--soft);quotes:"«" "»"}
+.quotes cite{font-style:normal;font-size:.83rem;color:#7E8B9A;white-space:nowrap}
+
+/* --- fascia numeri --- */
+.gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:36px}
+.gap-cell{background:var(--panel);padding:26px 22px}
+.gap-cell b{display:block;font-size:clamp(2.1rem,5vw,3.1rem);font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.gap-cell span{display:block;margin-top:11px;font-size:.9rem;color:var(--muted);max-width:26ch}
+.gap-cell--accent b{color:var(--accent-2)}
+
+/* --- risultati --- */
+/* Due colonne, non tre: sono dashboard dense, a 1/3 di larghezza
+   le cifre diventano illeggibili e la quarta card resta orfana. */
+/* min(440px,100%) e non 440px secco: con minmax(440px,…) la traccia
+   resta larga 440 anche su viewport da 375 e sfonda in orizzontale. */
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}
+.result-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+/* Gli screenshot hanno proporzioni molto diverse (da 5:1 a 2,2:1):
+   nessun aspect-ratio forzato, altrimenti il crop taglia via i numeri. */
+.result-card img{width:100%;height:auto;background:#fff}
+.result-copy{padding:16px 18px;display:flex;align-items:baseline;gap:12px}
+.result-copy b{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--accent-2);font-variant-numeric:tabular-nums}
+.result-copy span{font-size:.88rem;color:var(--muted)}
+.result-note{margin-top:24px;padding:16px 18px;border-left:3px solid var(--accent);background:rgba(255,122,47,.08);border-radius:0 8px 8px 0;color:var(--soft);font-size:.9rem}
+
+/* --- pilastri / timeline --- */
+.steps{border-top:1px solid var(--line)}
+.step{
+  display:grid;grid-template-columns:56px 64px minmax(0,19ch) minmax(0,1fr);
+  gap:22px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start
+}
+.step-n{font-size:1.4rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.step-visual{width:64px;height:64px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.04)}
+.step-visual img{width:100%;height:100%;object-fit:cover}
+.step h3{padding-top:4px}
+.step p{margin:0;color:var(--muted);font-size:.96rem}
+.steps--range .step{grid-template-columns:104px minmax(0,19ch) minmax(0,1fr)}
+.steps--range .step-n{font-size:1.22rem}
+
+/* --- creatività --- */
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.work-card{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.work-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+
+/* --- obiezione --- */
+.obj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,4.5vw,60px);align-items:start}
+.obj h2{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+/* --- fit --- */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fit-card{padding:clamp(22px,3vw,30px);border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.fit-card ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.fit-card li{display:grid;grid-template-columns:20px 1fr;gap:12px;color:var(--soft);font-size:.97rem;line-height:1.5}
+.fit-card svg{margin-top:3px}
+.fit-card.yes svg{color:var(--good)}
+.fit-card.no svg{color:var(--bad)}
+
+/* --- founder --- */
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4.5vw,48px);align-items:start}
+.portrait{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.founder-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.founder-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.quote-lg{font-size:clamp(1.1rem,1.9vw,1.32rem);color:var(--soft);border-left:3px solid var(--accent);padding-left:20px;margin:24px 0 0}
+.team{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 32px;font-size:.92rem}
+.team b{display:block}
+.team span{color:#7E8B9A}
+
+/* --- audit + form --- */
+.audit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(30px,4.5vw,64px);align-items:start}
+.deliverables{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.deliverables li{padding:17px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:20px 1fr;gap:13px}
+.deliverables svg{margin-top:4px;color:var(--accent)}
+.deliverables b{display:block;margin-bottom:3px}
+.deliverables span{font-size:.93rem;color:var(--muted)}
+.scarcity{margin-top:24px;padding:17px 19px;border-left:3px solid var(--accent);background:rgba(255,122,47,.08);border-radius:0 8px 8px 0;font-size:.93rem;color:var(--soft)}
+.scarcity p{max-width:none}
+
+.form-card{border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(22px,3vw,28px);background:var(--panel)}
+form{display:grid;gap:15px}
+form h3{font-size:1.3rem}
+form>p{margin:-6px 0 2px;font-size:.9rem;color:var(--muted)}
+label{display:grid;gap:7px;font-size:.84rem;font-weight:750;color:var(--soft)}
+input,select{
+  width:100%;min-height:48px;padding:11px 13px;
+  font:400 1rem var(--sans);color:#fff;
+  background:#071019;border:1px solid #2C3D52;border-radius:7px
+}
+input:hover,select:hover{border-color:#42566E}
+input::placeholder{color:#67788C}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.check{display:grid;grid-template-columns:20px 1fr;gap:11px;align-items:start;font-weight:400;font-size:.87rem;color:var(--muted)}
+.check input{min-height:auto;width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.error{min-height:1.15em;font-size:.79rem;font-weight:650;color:var(--bad)}
+[aria-invalid="true"]{border-color:var(--bad)}
+.form-status{display:none;padding:13px 15px;border-radius:7px;font-size:.89rem;border-left:3px solid}
+.form-status.show{display:block}
+.form-status.success{background:rgba(79,214,156,.10);border-color:var(--good);color:#B6F2D6}
+.form-status.fail{background:rgba(255,138,138,.10);border-color:var(--bad);color:#FFCBCB}
+.fud{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:7px;font-size:.82rem;color:#7E8B9A}
+.fud li{display:grid;grid-template-columns:16px 1fr;gap:9px}
+.fud svg{margin-top:3px;color:var(--good)}
+
+/* --- faq --- */
+.faq{max-width:840px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{
+  list-style:none;cursor:pointer;position:relative;
+  padding:20px 40px 20px 0;font-weight:750;font-size:1.01rem
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;
+  border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  transform:translateY(-70%) rotate(45deg);transition:transform .18s ease
+}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{margin:0;padding:0 0 21px;color:var(--muted);font-size:.96rem}
+
+/* --- final --- */
+.final{padding-block:clamp(64px,8vw,100px);background:#0A131E;border-top:1px solid var(--line)}
+.final h2{max-width:19ch}
+.final .lead{margin-block:18px 28px}
+
+/* --- footer --- */
+.footer{padding-block:28px;border-top:1px solid var(--line);font-size:.85rem;color:#7E8B9A}
+.footer-row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.footer strong{color:var(--text)}
+.footer a{color:var(--muted)}
+
+/* --- responsive --- */
+@media(max-width:960px){
+  .hero-grid,.obj,.audit-grid,.founder{grid-template-columns:1fr}
+  .portrait{max-width:300px}
+  .gap-grid{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:48px 56px 1fr;gap:16px}
+  .step p{grid-column:2/-1}
+  .step-visual{width:56px;height:56px}
+  .steps--range .step{grid-template-columns:88px 1fr}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .nav-links a:not(.btn){display:none}
+  .quotes blockquote{grid-template-columns:1fr;gap:10px}
+  .fit,.form-row{grid-template-columns:1fr}
+  .cta-row .btn{width:100%}
+  .cta-note{max-width:none}
+  .step{grid-template-columns:44px 1fr;gap:14px}
+  .step-visual{display:none}
+  .steps--range .step{grid-template-columns:76px 1fr}
+  .platform-logo{min-width:104px;height:42px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Mailift","url":"https://mailift.com/","description":"Email marketing per eCommerce Shopify: +30% di fatturato in 90 giorni senza aumentare la spesa in ads.","areaServed":"IT","knowsAbout":["Klaviyo","Shopify","Email marketing","Retention"],"founder":{"@type":"Person","name":"Lorenzo Baretta","jobTitle":"Email Revenue Strategist"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quanto ci vuole per vedere i risultati?","acceptedAnswer":{"@type":"Answer","text":"Il setup è live in 14 giorni: da lì i flussi iniziano a vendere. L'obiettivo di sistema è +30% di revenue entro 90 giorni dalla baseline misurata nell'audit."}},
+{"@type":"Question","name":"Facciamo già email marketing. Perché dovremmo cambiare?","acceptedAnswer":{"@type":"Answer","text":"Se il canale email genera già il 25%+ del fatturato, non dovreste. Se è sotto, l'audit gratuito mostra dove si rompe: flussi, segmenti, deliverability. E quanto vale sistemarlo."}},
+{"@type":"Question","name":"Come misurate i risultati?","acceptedAnswer":{"@type":"Answer","text":"Revenue attribuita su Klaviyo, al netto di rimborsi, ordini cancellati e ordini manuali. Baseline fissata nell'audit e scritta nel contratto."}},
+{"@type":"Question","name":"Quanto costa?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal punto di partenza: setup completo, rebuild di un sistema esistente o gestione continuativa. Il prezzo resta sotto un mese della revenue email incrementale stimata nell'audit."}},
+{"@type":"Question","name":"Possiamo continuare a lavorare con la nostra agenzia advertising?","acceptedAnswer":{"@type":"Answer","text":"Sì. Acquisizione e retention hanno ruoli diversi e collaborano. L'obiettivo non è sostituire chi gestisce le ads, ma aumentare il valore del traffico che portano."}},
+{"@type":"Question","name":"Lavorate anche con SMS?","acceptedAnswer":{"@type":"Answer","text":"Sì. L'SMS recupera chi non apre le email nei momenti ad alta intenzione: carrello, lancio, winback. Stack: Klaviyo su store Shopify."}}]}
+</script>
+
+<!-- ============================================================
+     TRACKING — DA CONFIGURARE PRIMA DEL DEPLOY
+     Incolla qui GTM (o gtag) e il Meta Pixel base code.
+     Il form fa dataLayer.push({event:'lead_submit'}) SOLO dopo
+     una risposta HTTP 2xx reale dall'endpoint, mai su fallimento.
+     In GTM: trigger custom event "lead_submit" → Meta Lead +
+     GA4 generate_lead, con lo stesso event_id inoltrato alla CAPI.
+     ============================================================ -->
+<script>window.dataLayer=window.dataLayer||[];</script>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Mailift home">mail<i>ift</i></a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="#problema">Il problema</a>
+      <a href="#risultati">Risultati</a>
+      <a href="#sistema">Il sistema</a>
+      <a class="btn btn--sm" href="#audit">Prenota l'audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 01 · HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Solo eCommerce Shopify da 25.000 €/mese in su</p>
+      <h1>La tua lista email dovrebbe farti il <span style="white-space:nowrap">25–40%</span> del fatturato. Quanto ti fa oggi?</h1>
+      <p class="lead">Nella maggior parte degli account che apriamo, il canale email vale meno del 10%. Quella differenza sono ordini che hai già pagato per acquisire e non stai incassando. La misuriamo in 30 minuti e la recuperiamo: <strong>+30% di fatturato in 90 giorni, senza un euro in più di ads.</strong></p>
+      <div class="cta-row">
+        <a class="btn" href="#audit">Prenota il Revenue Leak Audit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="cta-note">30 minuti sul tuo account Klaviyo. Accettiamo 2 nuovi partner al mese.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         HERO — screenshot vero al posto del mockup.
+         Scelto d7469e67 e NON 906c797a (quello da $172k usato prima):
+         in quello il fatturato totale è a −55% e la revenue email a
+         −51%, con due frecce rosse leggibili a occhio nudo. Qui invece
+         il totale è invariato (0%) e la revenue email è a +85%, che è
+         esattamente la tesi della pagina: più fatturato dalla stessa
+         base di traffico. Non sostituire senza rileggere l'immagine.
+         ============================================================ -->
+    <figure class="shot" style="margin:0">
+      <div class="shot-bar"><b></b> Klaviyo · account cliente · 18 set – 19 nov 2023</div>
+      <img width="1200" height="420" fetchpriority="high"
+           src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/d7469e67-823e-404e-b67a-1152520959ba.webp"
+           alt="Dashboard Klaviyo: 103.665 € di fatturato totale, invariato rispetto al periodo precedente, e 39.877 € di revenue attribuita alle email, in crescita dell'85%">
+      <figcaption><strong>Fatturato totale invariato. Revenue email +85%.</strong> Stessa base di traffico, €39.877 arrivati dal canale email: il 38% del totale.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 02 · TRUST / PIATTAFORME -->
+<!-- Rimossi Mailchimp, Attentive e Postscript: diluiscono il posizionamento
+     "Shopify + Klaviyo exclusive" (punto 9 dell'audit del sito).
+     ATTENZIONE: questi 3 loghi sono hotlinkati dal CDN Shopify di un negozio
+     di terzi. Vanno scaricati e ricaricati sul tuo storage prima del deploy:
+     se quel negozio cambia i file, la trust bar si rompe senza preavviso. -->
+<div class="trust">
+  <div class="container">
+    <p>5 anni su Shopify + Klaviyo. Oltre <strong>1M€</strong> di fatturato email generato per i nostri partner.</p>
+    <div class="platform-logos">
+      <div class="platform-logo"><img loading="lazy" width="96" height="22" alt="Klaviyo" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/klaviyo3.png?v=1722597711"></div>
+      <div class="platform-logo"><img loading="lazy" width="96" height="22" alt="Shopify" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/Shopify3.png?v=1722597710"></div>
+      <div class="platform-logo"><img loading="lazy" width="96" height="22" alt="Okendo" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/okendo3.png?v=1722597710"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 · IL PROBLEMA -->
+<section class="section" id="problema">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Il problema</p>
+      <h2>«Se spengo le ads, smetto di vendere.»</h2>
+      <p class="lead">Se questa frase ti suona familiare, il fatturato dipende interamente dal traffico che paghi. E sai già come finisce: il ROAS cala, i CPM salgono, e ogni mese reinvesti tutto per restare fermo.</p>
+    </div>
+
+    <p>Hai provato ad alzare il budget. Hai provato con gli sconti. I margini si assottigliano e il brand si svaluta.</p>
+    <p>Il punto è che il problema non è davanti, nell'acquisizione. È dietro. Ogni cliente che hai già pagato per acquisire è nella tua lista. Statisticamente quella lista dovrebbe generare il 25–40% del fatturato. Se oggi ne genera il 5–10%, hai un <strong>revenue leak</strong>: vendite che perdi ogni giorno, in silenzio.</p>
+    <p>Non ti serve più traffico. Ti serve monetizzare quello che hai già.</p>
+
+    <!-- ============================================================
+         CITAZIONI CLIENTI — VERIFICARE PRIMA DEL DEPLOY
+         Da knowledge/voice-of-customer-ads-bank.md (75 call).
+         Verbatim da trascrizioni raw Fathom.
+         Attribuzione anonima e descrittiva di proposito: per il nome
+         di un brand serve consenso scritto. Mai aggiungere nomi o
+         foto inventate.
+         ============================================================ -->
+    <div class="quotes">
+      <blockquote>
+        <q>Stiamo facendo guadagnare Google più di quanto guadagniamo noi</q>
+        <cite>eCommerce, 30 anni di attività</cite>
+      </blockquote>
+      <blockquote>
+        <q>Ci ho provato a farlo, ma non ho tempo da dedicarci: devo occuparmi io di tutto il resto dell'azienda</q>
+        <cite>60.000 contatti in lista</cite>
+      </blockquote>
+      <blockquote>
+        <q>Le email non le apre più nessuno</q>
+        <cite>detto da un'agenzia a una nostra cliente</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · IL REVENUE LEAK IN NUMERI -->
+<section class="section alt">
+  <div class="container">
+    <p class="eyebrow">Il revenue leak, in tre numeri</p>
+    <h2>La differenza fra quanto dovrebbe rendere la tua lista e quanto rende davvero.</h2>
+    <div class="gap-grid">
+      <div class="gap-cell">
+        <b>25–40%</b>
+        <span>quanto vale il canale email in un eCommerce che lo gestisce bene</span>
+      </div>
+      <div class="gap-cell">
+        <b>5–10%</b>
+        <span>quanto vale negli account che analizziamo prima di iniziare</span>
+      </div>
+      <!-- 59–75% è misurato sui nostri account, non un benchmark di settore:
+           flussi vs campagne negli screenshot in pagina fanno 58,94% · 59,08%
+           · 68,01% · 69,68% · 75,05%. Se aggiorni gli screenshot, ricalcola. -->
+      <div class="gap-cell gap-cell--accent">
+        <b>59–75%</b>
+        <span>della revenue email arriva dai flussi automatici, non dalle campagne</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · RISULTATI -->
+<section class="section" id="risultati">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Risultati</p>
+      <h2>Quanto è cresciuto il canale email, non quanto è grande</h2>
+      <p class="lead">La quota di fatturato che arriva dalle email dice poco da sola: un brand piccolo può avere una quota alta e crescere zero. Quello che conta è di quanto è salita rispetto al periodo prima. Screenshot da Klaviyo, con periodo e variazione visibili.</p>
+    </div>
+
+    <!-- ============================================================
+         RISULTATI — 4 screenshot su 7 dell'archivio.
+         Esclusi di proposito:
+         · 906c797a ($172k)  → totale −55%, email −51%
+         · 686c8ec2 (€121k)  → totale −29%, email −21%
+         · c3c60dcd (€26k)   → totale −21%, email 0%
+         Erano i tre più grandi ed erano in cima alla griglia, ma
+         mostrano frecce rosse leggibili: come prova lavorano contro.
+         Non rimetterli senza aver riletto le immagini.
+
+         Corretto anche "email e SMS" → "email": in tutti e sette gli
+         screenshot la colonna SMS è a 0,00. Il claim regge meglio così.
+
+         ATTENZIONE FRESCHEZZA: i periodi vanno da set 2023 ad ago 2024
+         e sono stampati dentro le immagini. Al momento della revisione
+         il più recente ha ~2 anni. Vanno sostituiti con export recenti
+         dai clienti attivi appena disponibili.
+         ============================================================ -->
+    <div class="result-grid">
+      <article class="result-card">
+        <img loading="lazy" width="1200" height="420" alt="Dashboard Klaviyo: 36.752 € di fatturato totale (+25%) e 10.442 € dalle email (+147%), 10 ottobre – 9 novembre 2023" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/88148d84-9134-4d8b-84b2-d15d56f6de90.webp">
+        <div class="result-copy"><b>+147%</b><span>revenue email in un mese. €36.752 di fatturato totale (+25%), €10.442 dalle email. 10 ott – 9 nov 2023.</span></div>
+      </article>
+      <article class="result-card">
+        <img loading="lazy" width="1200" height="420" alt="Dashboard Klaviyo: 103.665 € di fatturato totale invariato e 39.877 € dalle email (+85%), 18 settembre – 19 novembre 2023" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/d7469e67-823e-404e-b67a-1152520959ba.webp">
+        <div class="result-copy"><b>+85%</b><span>revenue email a fatturato totale invariato. €103.665 totali, €39.877 dalle email. 18 set – 19 nov 2023.</span></div>
+      </article>
+      <article class="result-card">
+        <img loading="lazy" width="1200" height="420" alt="Dashboard Klaviyo: 54.088 € di fatturato totale (+6%) e 17.067 € dalle email (+61%), settembre 2023" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/41f2aa48-9bff-4fa4-b034-85ba2d87c84a.webp">
+        <div class="result-copy"><b>+61%</b><span>revenue email in trenta giorni. €54.088 di fatturato totale (+6%), €17.067 dalle email. Settembre 2023.</span></div>
+      </article>
+      <article class="result-card">
+        <img loading="lazy" width="1200" height="420" alt="Dashboard Klaviyo: 40.003 £ di fatturato totale e 28.470 £ dalle email, pari al 71% del totale, 22 aprile – 22 maggio 2024" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/bd74bfac-3b32-49a4-b0eb-c27e6664c690.webp">
+        <div class="result-copy"><b>71%</b><span>del fatturato dalle email, partendo da un canale praticamente fermo. £40.003 totali, £28.470 dalle email. 22 apr – 22 mag 2024.</span></div>
+      </article>
+    </div>
+
+    <p class="result-note">Revenue attribuita da Klaviyo, con il periodo indicato in ogni screenshot. In tutti e quattro gli account la colonna SMS è a zero: questi numeri arrivano dalle sole email. In call ti mostriamo finestra di attribuzione e baseline di partenza del caso che ti interessa. Non pubblichiamo il nome di un brand senza il suo consenso scritto.</p>
+  </div>
+</section>
+
+<!-- 06 · IL SISTEMA -->
+<section class="section alt" id="sistema">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">L'Email Profit System</p>
+      <h2>Cinque pilastri, un solo obiettivo</h2>
+      <p class="lead">Non vendiamo "email marketing". Installiamo un sistema che trasforma la tua lista nel canale più profittevole del brand.</p>
+    </div>
+
+    <!-- ============================================================
+         GIF DEI PILASTRI — costo da valutare
+         Sono 5 GIF animate 200×200px, 60–99 frame, ~200–265 KB l'una
+         (~1,1 MB in totale). Il CDN images.leadconnectorhq.com NON
+         trasforma i GIF animati: qualsiasi parametro r_/f_webp viene
+         ignorato, quindi puntano direttamente alla sorgente.
+         Sono lazy-loaded e sotto la piega, quindi non toccano l'LCP,
+         ma 5 animazioni contemporanee costano CPU e batteria su mobile.
+         Se vuoi azzerare il costo: convertile in WebP animato (~80%
+         in meno) o in SVG statiche. Toglierle del tutto è sicuro,
+         sono decorative e già aria-hidden.
+         ============================================================ -->
+    <div class="steps">
+      <article class="step">
+        <div class="step-n">01</div>
+        <div class="step-visual" aria-hidden="true"><img loading="lazy" alt="" width="64" height="64" src="https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/c656b712-2afc-421d-9625-a88c4f441814.gif"></div>
+        <h3>Revenue Leak Audit</h3>
+        <p>Prima di toccare qualsiasi cosa, quantifichiamo quanto la tua lista dovrebbe generare e quanto genera davvero. La differenza è il tuo potenziale, nero su bianco, prima ancora di iniziare.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">02</div>
+        <div class="step-visual" aria-hidden="true"><img loading="lazy" alt="" width="64" height="64" src="https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/9652188d-8ea4-443f-8241-d6bd6427fbe6.gif"></div>
+        <h3>Automated Flows</h3>
+        <p>Welcome, carrello abbandonato, post-purchase, winback, VIP. I flussi automatici generano in media il 70% della revenue email: vendono ogni giorno, anche quando non invii niente.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">03</div>
+        <div class="step-visual" aria-hidden="true"><img loading="lazy" alt="" width="64" height="64" src="https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/3febf45a-87a4-46b6-8bfb-5ba43174ec99.gif"></div>
+        <h3>Campaign Engine</h3>
+        <p>Calendario editoriale con la regola 80/20: 80% contenuto che costruisce il brand, 20% promozione. È il motivo per cui i nostri partner vendono senza bruciare la lista di sconti.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">04</div>
+        <div class="step-visual" aria-hidden="true"><img loading="lazy" alt="" width="64" height="64" src="https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/3318a4ef-c7b2-432f-8225-112dbf6db5d9.gif"></div>
+        <h3>Advanced Segmentation</h3>
+        <p>Nuovi clienti, VIP, inattivi, one-time buyer: ogni segmento riceve il messaggio giusto al momento giusto. È qui che l'open rate diventa fatturato.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">05</div>
+        <div class="step-visual" aria-hidden="true"><img loading="lazy" alt="" width="64" height="64" src="https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/7f4c2275-04c9-43af-b2cb-d44570733f15.gif"></div>
+        <h3>List Growth</h3>
+        <p>Pop-up, quiz e lead magnet che trasformano il traffico che già paghi in iscritti pronti all'acquisto. Ogni euro di ads inizia a lavorare due volte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · TIMELINE -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Timeline</p>
+      <h2>Dal kickoff ai risultati: cosa succede e quando</h2>
+    </div>
+    <div class="steps steps--range">
+      <article class="step">
+        <div class="step-n">1–14</div>
+        <h3>Setup completo</h3>
+        <p>Infrastruttura di deliverability (DNS, DKIM, SPF, DMARC), pulizia lista, flussi core live. In due settimane il sistema è operativo e le prime email stanno già vendendo.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">15–45</div>
+        <h3>Campagne e test</h3>
+        <p>Parte il Campaign Engine: campagne settimanali, A/B test su flussi e segmenti. Decidiamo sui dati, non sulle opinioni.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">46–90</div>
+        <h3>Scala</h3>
+        <p>Raffiniamo ciò che converte e lo amplifichiamo. Obiettivo contrattuale: <strong>+30% di revenue rispetto alla tua baseline</strong>, misurato su Klaviyo al netto di rimborsi e ordini manuali.</p>
+      </article>
+    </div>
+    <p class="small" style="margin-top:20px">I 14 giorni sono il tempo di setup, non il tempo di risultato. Chi ti promette il +30% in due settimane ti sta vendendo qualcos'altro.</p>
+  </div>
+</section>
+
+<!-- 08 · ESECUZIONE -->
+<!-- ============================================================
+     IMMAGINI CREATIVITÀ — passate dal CDN di trasformazione.
+     Gli originali su storage.googleapis.com pesano da 3,9 a 13 MB
+     l'uno (68 MB in totale per queste 8) e venivano serviti a piena
+     risoluzione dentro card da ~270px. Con f_webp/q_80/r_600 la più
+     pesante scende da 13 MB a ~137 KB.
+     NON rimettere gli URL storage.googleapis.com diretti.
+     ============================================================ -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Esecuzione</p>
+      <h2>La strategia deve diventare esperienza cliente, non restare in un documento</h2>
+      <p class="lead">Email che escono davvero, per brand veri. Design e copy sono parte del sistema, non un servizio a parte.</p>
+    </div>
+    <div class="work-grid">
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873233c18ec49cb02e88f.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/67587323b96532b574193688.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/67587323b5c0947c2151c297.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873237a3acfa42abd1adb.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/67587323b5c094090151c298.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/67587323b5c094063251c299.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873243c5cd52a27b06492.png"></figure>
+      <figure class="work-card"><img loading="lazy" width="600" height="750" alt="Creatività email per eCommerce" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/6758732353bb950844ac15b7.png"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · OBIEZIONE PRINCIPALE -->
+<section class="section">
+  <div class="container obj">
+    <h2>«Le email le facciamo già.»</h2>
+    <div>
+      <p>Perfetto. Allora i numeri sono già lì: apri Klaviyo e guarda che percentuale del fatturato arriva dal canale email.</p>
+      <p>Se è sopra il 25%, non hai bisogno di noi. Davvero.</p>
+      <p>Se è sotto, "fare le email" e "monetizzare la lista" sono due mestieri diversi. Quasi tutti i brand che lavorano con noi inviavano già email: campagne improvvisate, flussi incompleti, zero segmentazione. Un canale che esisteva ma non produceva.</p>
+      <p style="margin-bottom:24px">Non partiamo mai da zero a caso. Partiamo dal Revenue Leak Audit sul tuo account: cosa c'è, cosa manca, quanto vale la differenza. Poi decidi tu.</p>
+      <a class="tlink" href="#audit">Fai analizzare il tuo account Klaviyo
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · QUALIFICAZIONE -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Qualificazione</p>
+      <h2>Prima di parlare, capiamo se ha senso</h2>
+    </div>
+    <div class="fit">
+      <div class="fit-card yes">
+        <h3>Ha senso se</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sei su <strong>Shopify</strong> e fatturi almeno <strong>25k€/mese</strong>.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hai una lista clienti reale ma sottoutilizzata. La classica lista morta.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dipendi da Meta Ads, con ROAS in calo e margini sotto pressione.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sei stanco delle agenzie tutto-fare che promettono tanto e consegnano poco.</span></li>
+        </ul>
+      </div>
+      <div class="fit-card no">
+        <h3>Non ha senso se</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Fatturi sotto i 25k€/mese. Ripassa quando ci arrivi, o chiedici del setup one-off.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Cerchi il trucco per fare numeri senza lavorare.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Non vuoi darci accesso ai dati o discutere offerta e catalogo.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · FOUNDER -->
+<section class="section">
+  <div class="container founder">
+    <div>
+      <figure class="portrait" style="margin:0">
+        <img loading="lazy" width="600" height="750" alt="Lorenzo Baretta, founder di Mailift"
+             src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/69884cb10a7fd176fb22f7df.png">
+      </figure>
+      <div class="founder-gallery">
+        <img loading="lazy" width="300" height="300" alt="Lorenzo Baretta al lavoro" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/e874e377-48a4-4a47-9656-a787dfa1dd58.jpeg">
+        <img loading="lazy" width="300" height="300" alt="Lorenzo Baretta in call con un cliente" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/9c4109cc-86f8-41c3-8b32-24f19a0f7e31.jpeg">
+        <img loading="lazy" width="300" height="300" alt="Lorenzo Baretta durante un intervento" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/07df15ac-29d0-4c6b-869c-21cafd50edf4.jpeg">
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Chi c'è dietro Mailift</p>
+      <h2>Ogni email che esce da Mailift deve avere un motivo per esistere e un ritorno misurabile.</h2>
+      <p style="margin-top:20px">Dopo 5 anni nell'eCommerce ho fondato Mailift per colmare una lacuna precisa: l'email marketing trattato come canale di profitto, non come adempimento. Specializzazione esclusiva Shopify + Klaviyo, oltre 1M€ di fatturato generato per i nostri partner.</p>
+      <p>Non lavoro con trenta clienti alla volta. Ogni account è seguito direttamente, ed è il motivo per cui ne prendiamo due nuovi al mese.</p>
+      <p class="quote-lg">“Non voglio convincerti che ogni eCommerce debba lavorare con Mailift. Voglio capire se la tua lista contiene un'opportunità abbastanza grande da meritare un sistema dedicato.”</p>
+      <div class="team">
+        <div><b>Lorenzo Baretta</b><span>Founder &amp; Email Revenue Strategist</span></div>
+        <div><b>Laura</b><span>Account Manager &amp; Copywriter</span></div>
+        <div><b>Daniele</b><span>Graphic Designer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · AUDIT + FORM -->
+<section class="section alt" id="audit">
+  <div class="container audit-grid">
+    <div>
+      <p class="eyebrow">Revenue Leak Audit — gratuito</p>
+      <h2>30 minuti, il tuo account Klaviyo e un numero</h2>
+      <p class="lead" style="margin-top:16px">Non è una demo. Entriamo nei tuoi dati e usciamo con delle cifre. Ecco cosa ti porti via, anche se poi non lavoriamo insieme.</p>
+
+      <ul class="deliverables">
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><b>Quanto stai perdendo</b><span>La tua revenue email attuale contro il benchmark 25–40%: il leak quantificato in euro.</span></div>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><b>Audit dei flussi attuali</b><span>Cosa c'è, cosa manca, cosa sta lasciando soldi sul tavolo.</span></div>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><b>Piano di recupero</b><span>Le tre azioni a maggiore impatto per il tuo caso specifico.</span></div>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><b>Timeline realistica</b><span>Quando aspettarti i primi incrementi, settimana per settimana.</span></div>
+        </li>
+      </ul>
+
+      <div class="scarcity">
+        <p>Accettiamo <strong>2 nuovi partner al mese</strong>: ogni account è seguito direttamente, non da un junior con trenta clienti addosso. Quando i posti del mese sono pieni, la call slitta al successivo.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         INTEGRAZIONE FORM — OBBLIGATORIA PRIMA DEL DEPLOY
+         Metti l'URL del webhook GHL in data-endpoint, oppure sostituisci
+         il form con l'embed del calendario.
+         Con data-endpoint vuoto il form NON finge il successo e NON
+         mostra istruzioni tecniche al prospect: dà un errore e il
+         fallback mailto. Nelle versioni precedenti scriveva "Grazie,
+         ti ricontattiamo" (o addirittura "collega ora il webhook")
+         mentre il lead andava perso.
+         ============================================================ -->
+    <div class="form-card">
+      <form id="auditForm" novalidate data-endpoint="" data-fallback-mail="lorenzo@mailift.com">
+        <h3>Richiedi l'audit</h3>
+        <p>Cinque campi. Ti rispondiamo entro un giorno lavorativo.</p>
+
+        <label for="name">Nome
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Il tuo nome" required>
+          <span class="error" id="nameError"></span>
+        </label>
+
+        <label for="email">Email di lavoro
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@azienda.it" required>
+          <span class="error" id="emailError"></span>
+        </label>
+
+        <label for="website">Sito eCommerce
+          <input id="website" name="website" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="tuoecommerce.it" required>
+          <span class="error" id="websiteError"></span>
+        </label>
+
+        <div class="form-row">
+          <label for="revenue">Fatturato mensile
+            <select id="revenue" name="monthly_revenue" required>
+              <option value="">Seleziona</option>
+              <option>Sotto 25k€</option>
+              <option>25k–50k€</option>
+              <option>50k–100k€</option>
+              <option>100k–300k€</option>
+              <option>Oltre 300k€</option>
+            </select>
+            <span class="error" id="revenueError"></span>
+          </label>
+          <label for="platform">Piattaforma email
+            <select id="platform" name="email_platform" required>
+              <option value="">Seleziona</option>
+              <option>Klaviyo</option>
+              <option>Mailchimp</option>
+              <option>Altro</option>
+              <option>Nessuna</option>
+            </select>
+            <span class="error" id="platformError"></span>
+          </label>
+        </div>
+
+        <label class="check" for="privacy">
+          <input id="privacy" name="privacy" type="checkbox" required>
+          <span>Accetto il trattamento dei dati secondo la <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</span>
+        </label>
+        <span class="error" id="privacyError"></span>
+
+        <button class="btn" type="submit" id="submitBtn">Prenota il Revenue Leak Audit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+        <ul class="fud">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>L'audit non ha costi e non ti lega a niente.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Non ti iscriviamo a nessuna newsletter e non cediamo i tuoi dati.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Se l'email non è la tua priorità, in call te lo diciamo.</span></li>
+        </ul>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Domande prima dell'audit</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Quanto ci vuole per vedere i risultati?</summary>
+        <p>Il setup è live in 14 giorni: da lì i flussi iniziano a vendere. L'obiettivo di sistema è +30% di revenue entro 90 giorni dalla baseline misurata nell'audit. Diffida di chi ti promette il +30% in due settimane.</p>
+      </details>
+      <details>
+        <summary>Facciamo già email marketing. Perché dovremmo cambiare?</summary>
+        <p>Se il canale email genera già il 25%+ del tuo fatturato, non dovreste. Se è sotto, l'audit gratuito ti mostra esattamente dove si rompe: flussi, segmenti, deliverability. E quanto vale sistemarlo. Decidi sui numeri, non sulla fiducia.</p>
+      </details>
+      <details>
+        <summary>Come misurate i risultati?</summary>
+        <p>Revenue attribuita su Klaviyo, al netto di rimborsi, ordini cancellati e ordini manuali. Baseline fissata nell'audit e scritta nel contratto: il "prima" e il "dopo" non sono interpretabili.</p>
+      </details>
+      <details>
+        <summary>Quanto costa?</summary>
+        <p>Dipende dal punto di partenza: setup completo, rebuild di un sistema esistente o gestione continuativa. In ogni caso il prezzo resta sotto un mese della revenue email incrementale stimata nell'audit. Il sistema si ripaga da solo, o non te lo proponiamo.</p>
+      </details>
+      <details>
+        <summary>Possiamo continuare a lavorare con la nostra agenzia advertising?</summary>
+        <p>Sì. Acquisizione e retention hanno ruoli diversi e collaborano bene. L'obiettivo non è sostituire chi gestisce le ads, ma aumentare il valore del traffico che portano.</p>
+      </details>
+      <details>
+        <summary>Lavorate anche con SMS?</summary>
+        <p>Sì, email e SMS lavorano insieme: l'SMS recupera chi non apre le email nei momenti ad alta intenzione — carrello, lancio, winback. Stack: Klaviyo su store Shopify.</p>
+      </details>
+      <details>
+        <summary>E il GDPR?</summary>
+        <p>Liste e dati sono trattati in conformità GDPR. Niente acquisto liste, niente pratiche grigie: la deliverability, e il tuo dominio, valgono più di qualsiasi scorciatoia.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · CTA FINALE -->
+<section class="final">
+  <div class="container">
+    <p class="eyebrow">Ultimo passo</p>
+    <h2>Quanto vale il tuo revenue leak? Scoprilo gratis.</h2>
+    <p class="lead">30 minuti, il tuo account Klaviyo e un numero: quanto fatturato stai lasciando sul tavolo ogni mese. Se poi vuoi recuperarlo con noi, bene. Se vuoi farlo da solo con il nostro piano, bene lo stesso.</p>
+    <a class="btn" href="#audit">Prenota il Revenue Leak Audit
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <div><strong>Mailift Srl</strong> — Email marketing per eCommerce Shopify</div>
+    <div><a href="mailto:lorenzo@mailift.com">lorenzo@mailift.com</a></div>
+    <div>P.IVA 18160018008 · Cap. Sociale €10.000 · <a href="/privacy-policy">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form   = document.getElementById('auditForm');
+  var status = document.getElementById('formStatus');
+  var btn    = document.getElementById('submitBtn');
+
+  var rules = [
+    ['name',     function(v){ return v.trim().length > 1; },                           'Inserisci il tuo nome.'],
+    ['email',    function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, 'Inserisci un’email valida.'],
+    ['website',  function(v){ return /^([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(
+                    v.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'')); },       'Inserisci il dominio, es. azienda.it'],
+    ['revenue',  function(v){ return !!v; },                                           'Seleziona il fatturato mensile.'],
+    ['platform', function(v){ return !!v; },                                           'Seleziona la piattaforma email.']
+  ];
+
+  function validate(){
+    var ok = true;
+    rules.forEach(function(r){
+      var el    = document.getElementById(r[0]);
+      var err   = document.getElementById(r[0] + 'Error');
+      var valid = r[1](el.value);
+      err.textContent = valid ? '' : r[2];
+      el.setAttribute('aria-invalid', String(!valid));
+      if (!valid) ok = false;
+    });
+    var p = document.getElementById('privacy');
+    document.getElementById('privacyError').textContent = p.checked ? '' : 'Devi accettare la privacy policy.';
+    if (!p.checked) ok = false;
+    return ok;
+  }
+
+  function say(kind, html){
+    status.className = 'form-status show ' + kind;
+    status.innerHTML = html;
+  }
+
+  function normalizeSite(){
+    var el = document.getElementById('website');
+    var v  = el.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) el.value = 'https://' + v;
+  }
+
+  // Il lead entra nel dataLayer solo dopo una risposta reale dal server.
+  function trackLead(){
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'lead_submit',
+      form_id: 'revenue_leak_audit',
+      monthly_revenue: document.getElementById('revenue').value,
+      email_platform: document.getElementById('platform').value
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.className = 'form-status';
+    normalizeSite();
+
+    if (!validate()){
+      say('fail', 'Controlla i campi evidenziati.');
+      return;
+    }
+
+    var endpoint = (form.dataset.endpoint || '').trim();
+    var mail     = form.dataset.fallbackMail;
+
+    // Nessun endpoint: si fallisce in modo visibile, senza inventare conferme.
+    if (!endpoint){
+      console.error('[mailift] data-endpoint non configurato: il form non invia nulla.');
+      say('fail', 'Invio non disponibile in questo momento. Scrivici a <a href="mailto:' + mail + '"><strong>' + mail + '</strong></a> e ti richiamiamo noi.');
+      return;
+    }
+
+    btn.disabled = true;
+    var label = btn.innerHTML;
+    btn.textContent = 'Invio in corso…';
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    })
+    .then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      trackLead();
+      say('success', 'Richiesta ricevuta. Ti scriviamo entro un giorno lavorativo per fissare l’audit.');
+      form.reset();
+    })
+    .catch(function(err){
+      console.error('[mailift] invio fallito:', err);
+      say('fail', 'Non siamo riusciti a inviare la richiesta. Riprova, oppure scrivici a <a href="mailto:' + mail + '"><strong>' + mail + '</strong></a>.');
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btn.innerHTML = label;
+    });
+  });
+})();
+</script>
+</body>
+</html>

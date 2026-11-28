@@ -7,7 +7,7 @@
 <meta name="description" content="Scopri in 2 minuti quanti € al mese lasci sul tavolo perché la tua email non rende come dovrebbe. Gratis, senza accesso al tuo Klaviyo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
 
 <style>
 /* ===== DESIGN TOKENS (stile SLO) ===== */
@@ -295,6 +295,236 @@ img,svg,video{max-width:100%;height:auto}
      rendeva illeggibili → mostriamo l'immagine intera */
   .case-card__img{height:auto}
   .case-card__img img{height:auto;object-fit:contain}
+}
+/* ===== VISUAL REFRESH 2026 — SOLO DESIGN, LOGICA FUNNEL INVARIATA ===== */
+:root{
+  --navy-deep:#091321;
+  --navy-mid:#0E1B2D;
+  --navy-card:#14243A;
+  --navy-hover:#192B44;
+  --gold:#FFB43F;
+  --gold-hover:#FFC15C;
+  --gold-dim:rgba(255,180,63,.10);
+  --gold-glow:rgba(255,180,63,.18);
+  --text-white:#F7F5F0;
+  --text-muted:#AAB5C4;
+  --text-dim:#718096;
+  --border:rgba(255,255,255,.09);
+  --border-gold:rgba(255,180,63,.38);
+  --bad:#FF7373;
+  --warn:#FFB43F;
+  --good:#48C78E;
+  --radius:14px;
+  --radius-sm:8px;
+}
+body{font-family:'Geist',Arial,sans-serif;letter-spacing:-.01em}
+.container{max-width:1120px;padding:0 28px}
+.accent{font-family:inherit;font-style:normal;font-weight:inherit}
+.btn-primary{
+  font-family:'Geist',Arial,sans-serif;
+  border-radius:8px;
+  padding:17px 24px;
+  font-size:16px;
+  letter-spacing:-.01em;
+  box-shadow:0 12px 30px var(--gold-glow)
+}
+.btn-primary--lg{font-size:17px;padding:18px 25px}
+.btn-primary--full{font-size:16px;padding:17px 22px}
+.offer-bar{position:relative;padding:10px 20px;font-size:13px;letter-spacing:.01em}
+
+/* Hero: promessa e report nello stesso viewport */
+.hero{
+  padding:82px 0 76px;
+  text-align:left;
+  background:
+    radial-gradient(circle at 76% 26%,rgba(46,75,111,.58),transparent 34%),
+    var(--navy-deep)
+}
+.hero::before{
+  top:0;left:0;transform:none;width:100%;height:100%;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,#000,transparent)
+}
+.hero .container{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
+  column-gap:68px;
+  align-items:center
+}
+.hero__eyebrow,.hero h1,.hero__sub,.hero__cta-wrapper{grid-column:1}
+.hero__eyebrow{
+  justify-self:start;
+  background:none;border:0;padding:0;border-radius:0;
+  font-size:11px;letter-spacing:.13em;margin-bottom:20px
+}
+.hero h1{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(46px,5.2vw,70px);
+  font-weight:700;
+  line-height:1.01;
+  letter-spacing:-.045em;
+  max-width:680px;
+  margin:0 0 24px
+}
+.hero__sub{
+  font-size:18px;
+  max-width:650px;
+  line-height:1.65;
+  margin:0 0 30px;
+  color:#C1CAD6
+}
+.hero__cta-wrapper{align-items:flex-start;gap:13px}
+.hero__micro{font-size:12px;color:#7F8DA0}
+.widget-mockup{
+  grid-column:2;
+  grid-row:1/5;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:28px;
+  border-radius:18px;
+  background:rgba(20,36,58,.88);
+  border-color:var(--border-gold);
+  box-shadow:0 30px 80px rgba(0,0,0,.38);
+  backdrop-filter:blur(10px)
+}
+.widget-mockup__tag{
+  top:24px;right:22px;
+  background:rgba(72,199,142,.12);
+  color:var(--good);
+  padding:6px 9px
+}
+.widget-mockup__label{margin-top:42px;margin-bottom:7px;color:#9EABBA}
+.widget-mockup__score{font-size:58px;letter-spacing:-.06em;color:var(--bad);font-style:normal}
+.widget-mockup__score-label{font-size:12px}
+.widget-mockup__bar{height:7px;margin:19px 0 21px}
+.widget-item{background:#0E1B2D;padding:12px;border-radius:7px;font-size:13px}
+.widget-item__val{font-family:'Geist',Arial,sans-serif;font-size:14px;font-style:normal}
+
+/* Prova sociale più sobria */
+.social-proof-bar{background:#FFF;color:#0B1524;border:0;padding:0}
+.social-proof-bar__inner{padding:22px 24px;color:#657080;gap:30px}
+.social-proof-bar__inner strong{color:#0B1524;font-size:20px}
+.social-proof-bar>.social-proof-bar__inner+div{padding:20px!important;margin-top:0!important;border-top:1px solid #E3E6E9}
+.offer-snippet{
+  margin:72px auto;
+  background:#FFF;
+  color:#0B1524;
+  border:1px solid #E0DDD5;
+  box-shadow:0 20px 60px rgba(18,29,43,.08)
+}
+.offer-snippet__title{font-family:'Playfair Display',Georgia,serif;color:#0B1524;font-size:31px}
+.offer-snippet__list li{color:#46515F}
+.offer-snippet__list li::before{color:#A86B0E}
+body>.container{max-width:960px}
+
+/* Alternanza chiara/scura per ridurre l'effetto template */
+.section{padding:96px 0}
+.section--dark{background:#F5F2EB;color:#0B1524}
+.section--darker{background:var(--navy-mid)}
+.section__eyebrow{font-size:10px;letter-spacing:.14em;margin-bottom:18px}
+.section--dark .section__eyebrow{color:#995D06}
+.section__title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(36px,4.5vw,56px);
+  font-weight:700;
+  line-height:1.06;
+  letter-spacing:-.04em
+}
+.section--dark .section__lead{color:#5F6975}
+.target-grid{gap:18px}
+.target-card{
+  background:#FFF;
+  border:1px solid #DEDAD1;
+  border-radius:12px;
+  padding:28px
+}
+.target-list li{color:#56606D}
+.case-grid{gap:20px}
+.case-card{border-radius:13px;background:#101F32}
+.case-card__label{padding:14px 18px}
+.case-card__stat{padding:17px 18px}
+.problem-stat{
+  background:#FFF;border:1px solid #DEDAD1;border-radius:12px;text-align:left
+}
+.problem-stat__number{font-family:'Geist',Arial,sans-serif;font-style:normal;letter-spacing:-.05em}
+.problem-stat__label{color:#5F6975}
+.mechanism-steps{gap:12px}
+.mechanism-steps::before{display:none}
+.mechanism-step__num{
+  font-family:'Geist',Arial,sans-serif;
+  border-radius:9px;
+  color:#0B1524;
+  background:var(--gold);
+  border:0
+}
+.mechanism-step__content{border-radius:11px}
+.founder-card{border-radius:14px;padding:36px}
+.founder-card__avatar{border-radius:10px;border:0;width:120px;height:140px}
+.founder-card__avatar img{filter:grayscale(1)}
+.founder-card__name{font-family:'Playfair Display',Georgia,serif;font-size:36px;letter-spacing:-.035em}
+.founder-stat__num{font-family:'Geist',Arial,sans-serif;font-style:normal}
+.testimonial-card{border-radius:11px}
+.comparison__header{padding:15px}
+.comparison__items{border-radius:0 0 11px 11px}
+.section--dark .comparison__items{background:#FFF;border-color:#DEDAD1}
+.section--dark .comparison__items li{color:#56606D;border-color:#E4E0D7}
+.faq-item{border-radius:0;border-width:1px 0 0;background:transparent}
+.faq-item:last-child{border-bottom:1px solid var(--border)}
+.faq-item__question{padding:22px 4px}
+.faq-item__answer{padding:17px 4px 22px}
+.final-cta{padding:104px 0;background:radial-gradient(circle at 50% 120%,#294665,transparent 54%),var(--navy-deep)}
+.final-cta h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(44px,5.8vw,72px);line-height:1.02;letter-spacing:-.04em}
+.footer{padding:27px 0}
+.sticky-bar{background:rgba(14,27,45,.94);padding:12px 20px}
+
+/* Popup: stessa struttura e stessi selettori funzionali, nuova pelle */
+.ml-modal-overlay{background:rgba(3,9,16,.80);backdrop-filter:blur(8px)}
+.ml-modal{
+  background:#F5F2EB;
+  color:#0B1524;
+  border:0;
+  border-radius:18px;
+  box-shadow:0 30px 90px rgba(0,0,0,.5)
+}
+.ml-modal__close{color:#66717E}
+.ml-progress i{background:#DAD5CA}
+.ml-modal__eyebrow{color:#995D06}
+.ml-modal__title{font-family:'Playfair Display',Georgia,serif;color:#0B1524;font-size:33px;letter-spacing:-.035em}
+.ml-modal__sub{color:#65707C}
+.ml-choice{background:#FFF;border-color:#D8D2C7;border-radius:9px}
+.ml-choice:hover{background:#FFF8EA;border-color:#D89B39}
+.ml-choice--primary{background:#FFF8EA;border-color:#D89B39}
+.ml-choice__t{color:#0B1524}
+.ml-choice__s,.ml-back,.ml-consent,.ml-modal__micro{color:#65707C}
+.ml-form input[type=text],.ml-form input[type=email]{font-family:'Geist',Arial,sans-serif;background:#FFF;color:#0B1524;border-color:#D5CFC4}
+
+@media(max-width:900px){
+  .hero .container{grid-template-columns:1fr}
+  .hero__eyebrow,.hero h1,.hero__sub,.hero__cta-wrapper,.widget-mockup{grid-column:1}
+  .widget-mockup{grid-row:auto;margin-top:46px}
+}
+@media(max-width:768px){
+  .container{padding:0 18px}
+  .section{padding:68px 0}
+  .hero{padding:54px 0 58px}
+  .hero h1{font-size:clamp(38px,11vw,52px)}
+  .hero__sub{font-size:16px}
+  .widget-mockup{padding:23px 18px}
+  .widget-mockup__score{font-size:clamp(42px,14vw,58px)}
+  .offer-snippet{margin:46px auto;padding:26px 22px}
+  .founder-card__avatar{width:110px;height:130px}
+}
+@media(max-width:480px){
+  .hero h1,.final-cta h2{font-size:clamp(36px,11vw,46px)}
+  .section__title{font-size:clamp(31px,9vw,40px)}
+  .btn-primary,.btn-primary--lg,.btn-primary--full{font-size:15px;padding:16px 18px}
+  .widget-mockup__tag{position:static;display:inline-block;margin-bottom:15px}
+  .widget-mockup__label{margin-top:0}
+  .ml-modal__title{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.widget-mockup__bar-fill{width:74%}}
 </style>
@@ -658,6 +888,7 @@ function toggleFaq(btn){var item=btn.parentElement;var open=item.classList.conta
   var NEXT_ECOMMERCE = 'https://report.mailift.com/quiz';     // eCommerce → quiz (TUTTI, a prescindere dal fatturato)
   var NEXT_CLIENTI   = 'https://mailift.com/landing';         // "Per i miei clienti"
   var NEXT_SOTTO_SOGLIA = 'https://report.mailift.com/quiz';  // sotto soglia → ANCH'ESSI al quiz (mantenuto per revert rapido)
+  var CATTURA_SOTTO_SOGLIA = true;   // true → raccogli comunque l'email di chi è sotto soglia (nurture)
 
   /* ——— A/B: lo split lo fa GHL, non questo codice ———
      Crea DUE pagine nello split test di GHL e incolla questo stesso file in entrambe,
@@ -767,9 +998,10 @@ function toggleFaq(btn){var item=btn.parentElement;var open=item.classList.conta
       qualified=(c.getAttribute('data-qualified')==='1');
       track('popup_revenue_selected',{fatturato:fatturatoInp.value,qualified:qualified?1:0,ab_variant:variant});
       try{if(window.clarity)clarity('set','fatturato',fatturatoInp.value);}catch(_){}
-      // Nessuna squalifica nel popup: TUTTI proseguono allo step dati a prescindere
-      // dal fatturato. Il dato resta come tag informativo in GHL; la qualifica vera
-      // (avviso + evento non-qualificato) avviene nel quiz.
+      if(!qualified&&!CATTURA_SOTTO_SOGLIA){
+        track('popup_disqualified',{fatturato:fatturatoInp.value});
+        echo.textContent='Il calcolatore è tarato su store da 15k€/mese in su — sotto quella soglia il numero non sarebbe attendibile.';
+      }
       goStep(2);
       var n=document.querySelector('#mlForm input[name=full_name]');if(n)n.focus();
     });
@@ -809,7 +1041,6 @@ function toggleFaq(btn){var item=btn.parentElement;var open=item.classList.conta
       consentBox.classList.add('ml-consent--error');
       consent.setAttribute('aria-invalid','true');
       showErr('Per continuare devi accettare la privacy policy.');
-      // riavvia l'animazione anche a click ripetuti
       void consentBox.offsetWidth;consentBox.classList.add('ml-shake');
       try{consentBox.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(_){}
       track('popup_validation_error',{field:'consent',ab_variant:variant});
@@ -818,7 +1049,6 @@ function toggleFaq(btn){var item=btn.parentElement;var open=item.classList.conta
     consent.setAttribute('aria-invalid','false');
     return true;
   }
-  // l'errore sparisce appena l'utente corregge
   consent.addEventListener('change',function(){if(consent.checked){consentBox.classList.remove('ml-consent--error','ml-shake');clearErr();}});
   emailInp.addEventListener('input',function(){emailInp.classList.remove('ml-invalid');});
 
@@ -832,15 +1062,10 @@ function toggleFaq(btn){var item=btn.parentElement;var open=item.classList.conta
       var r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
       if(!r.ok)throw new Error('proxy');
       var isEcom=(d.per_chi!=='Per i miei clienti');
-      // In variante A non chiediamo il fatturato → nessuna squalifica possibile
       var isQualified=isEcom&&(qualified===null?true:qualified);
-      // Analytics interni (GA4 + Clarity): per TUTTI, così il funnel resta completo
       if(window.gtag)gtag('event','generate_lead',{audience:d.per_chi,fatturato:d.fatturato||'n/d',qualified:isQualified?1:0,ab_variant:variant});
       if(window.clarity){clarity('event','popup_lead');clarity('set','audience',d.per_chi);clarity('set','qualified',String(isQualified));}
-      // Conversione LEAD a Meta: SOLO lead qualificati (ecommerce E sopra soglia)
-      // → Meta ottimizza su chi può davvero diventare cliente, non su agenzie o store sotto i 15k
       if(isQualified&&window.fbq)fbq('track','Lead');
-      // ROUTING: tutti gli ecommerce → quiz (a prescindere dal fatturato). Solo i "clienti/agenzie" vanno alla landing.
       window.location.href = !isEcom ? NEXT_CLIENTI : NEXT_ECOMMERCE;
     }catch(_){btn.disabled=false;btn.textContent=label;showErr('Ops, qualcosa è andato storto. Riprova tra un attimo.');}
   });

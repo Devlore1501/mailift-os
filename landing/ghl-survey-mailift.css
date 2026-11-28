@@ -1,0 +1,400 @@
+/* ═══════════════════════════════════════════════════════════════
+   MAILIFT — tema per il questionario GoHighLevel
+   Da incollare in: Survey → Styles → Custom CSS (modulo avanzato)
+
+   Allinea il questionario alla landing: fondo #0a1828 (lo stesso della
+   scatola del form), accento arancione #ff8a3d, Inter, angoli 10/14px.
+
+   Perche' tanti !important: GHL scrive i colori sia in <style> generati
+   con selettori a specificita' alta (#_builder-form .form-builder--item
+   input[type=text][class=form-control]) sia come attributi style="" sui
+   nodi. Senza !important il tema chiaro vince sempre.
+
+   Perche' #_builder-form scritto due volte: non e' un refuso. A parita' di
+   !important vince la specificita' piu' alta, e il selettore di GHL qui
+   sopra vale 1 id + 3 classi. Ripetere l'id porta queste regole a 2 id, che
+   batte qualunque loro regola a id singolo qualsiasi sia l'ordine in cui
+   GoHighLevel inietta il CSS custom.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── 1. Fondo ─────────────────────────────────────────────────
+   #0a1828 e' lo stesso valore di .form-shell sulla landing: dentro
+   l'iframe non si vede dove finisce la pagina e comincia il widget.
+   Lo mettiamo su html/body cosi' il questionario resta leggibile anche
+   aperto da solo su go.mailift.com, non solo incorporato. */
+html, body,
+#app, .ghl-body,
+.hl_form-builder--main {
+  background: #0a1828 !important;
+}
+
+/* Le scatole interne diventano trasparenti: il contenitore e' uno solo. */
+#_builder-form#_builder-form,
+.ghl-form-wrap,
+.form-builder--wrap-questions {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.ghl-form-wrap { margin-bottom: 0 !important; }
+#_builder-form#_builder-form { padding: 4px 2px 8px !important; }
+
+/* Il widget si mette 20px di padding laterale suo. Incorporato nella
+   landing quel padding si somma ai 28px della scatola che lo contiene, e i
+   campi finiscono rientrati rispetto al titolo che ci sta sopra. Lo si
+   azzera, salvo su schermi stretti dove il questionario puo' essere aperto
+   da solo e serve un margine. */
+.hl_form-builder--main {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+@media (max-width: 480px) {
+  .hl_form-builder--main { padding-left: 14px !important; padding-right: 14px !important; }
+}
+
+/* ─── 2. Tipografia ────────────────────────────────────────────
+   Inter e' gia' caricato dal widget: qui si dichiara soltanto. */
+#_builder-form#_builder-form,
+#_builder-form#_builder-form label,
+#_builder-form#_builder-form input,
+.ghl-footer {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Etichette: stesso peso e colore delle label della landing. */
+#_builder-form#_builder-form label,
+#_builder-form#_builder-form label *,
+#_builder-form#_builder-form .field-label,
+#_builder-form#_builder-form .label-alignment {
+  color: #c8d8e8 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em;
+}
+/* L'asterisco del campo obbligatorio in arancione: sul blu scuro il
+   rosso di default vibra. */
+#_builder-form#_builder-form label span { color: #ff8a3d !important; }
+
+/* ─── 3. Campi di testo ────────────────────────────────────────*/
+#_builder-form#_builder-form input[type=text],
+#_builder-form#_builder-form input[type=email],
+#_builder-form#_builder-form input[type=tel],
+#_builder-form#_builder-form input[type=number],
+#_builder-form#_builder-form textarea,
+#_builder-form#_builder-form .form-control,
+#_builder-form#_builder-form .multiselect .multiselect__tags,
+#_builder-form#_builder-form .date-picker-custom-style {
+  background: #071220 !important;
+  background-color: #071220 !important;
+  color: #eef2f8 !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 10px !important;
+  min-height: 48px !important;
+  padding: 12px 14px !important;
+  font-size: 0.95rem !important;
+  box-shadow: none !important;
+  transition: border-color .15s ease !important;
+}
+/* L'icona della busta dentro il campo email e' posizionata su un padding
+   fisso di 36px: cambiando il padding va riallineata. */
+#_builder-form#_builder-form input[type=email] { padding-left: 42px !important; }
+#_builder-form#_builder-form .input-icon { color: #4a6070 !important; }
+
+#_builder-form#_builder-form ::placeholder,
+#_builder-form#_builder-form ::-webkit-input-placeholder,
+#_builder-form#_builder-form .multiselect__placeholder {
+  color: #4a6070 !important;
+  opacity: 1 !important;
+}
+
+/* Hover e focus in arancione: il blu #155EEF di GHL non appartiene alla
+   palette della landing. */
+#_builder-form#_builder-form input:hover,
+#_builder-form#_builder-form textarea:hover,
+#_builder-form#_builder-form .multiselect .multiselect__tags:hover {
+  border-color: rgba(255,138,61,.35) !important;
+  box-shadow: none !important;
+}
+#_builder-form#_builder-form input:focus,
+#_builder-form#_builder-form textarea:focus,
+#_builder-form#_builder-form .multiselect .multiselect__tags:focus {
+  border-color: rgba(255,138,61,.55) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(255,138,61,.10) !important;
+}
+
+/* ─── 4. Radio (scaglioni di fatturato) ────────────────────────
+   Ogni opzione diventa una riga cliccabile con bordo, non un pallino
+   perso nel vuoto: e' la domanda che qualifica, deve invitare il clic. */
+#_builder-form#_builder-form .option-radio,
+#_builder-form#_builder-form .option-checkbox {
+  margin-bottom: 8px !important;
+}
+#_builder-form#_builder-form .standard-radio-container {
+  display: flex !important;
+  align-items: center !important;
+  background: #071220 !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  cursor: pointer !important;
+  transition: border-color .15s ease, background .15s ease !important;
+}
+#_builder-form#_builder-form .standard-radio-container:hover {
+  border-color: rgba(255,138,61,.35) !important;
+  background: #0a1728 !important;
+}
+#_builder-form#_builder-form .standard-radio-container label {
+  cursor: pointer !important;
+  font-weight: 500 !important;
+  color: #eef2f8 !important;
+  width: 100% !important;
+}
+/* La riga selezionata si accende tutta, non solo il pallino. */
+#_builder-form#_builder-form .standard-radio-container:has(input[type=radio]:checked) {
+  border-color: rgba(255,138,61,.55) !important;
+  background: rgba(255,138,61,.08) !important;
+}
+
+#_builder-form#_builder-form input[type=radio],
+#_builder-form#_builder-form input[type=checkbox] {
+  background: #0a1828 !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  flex: none !important;
+  cursor: pointer !important;
+}
+#_builder-form#_builder-form input[type=radio]:checked {
+  border-color: #ff8a3d !important;
+  background: #0a1828 !important;
+}
+#_builder-form#_builder-form input[type=radio]:checked::after {
+  background: #ff8a3d !important;
+}
+#_builder-form#_builder-form input[type=checkbox]:checked {
+  background: #ff8a3d !important;
+  border-color: #ff8a3d !important;
+}
+/* La spunta e' disegnata con due bordi: su arancione il bianco sparisce,
+   serve il blu scuro della landing (lo stesso testo dei bottoni). */
+#_builder-form#_builder-form input[type=checkbox]:checked::after {
+  border-color: #0d1a28 !important;
+}
+
+/* ─── 5. Consensi e testi legali ───────────────────────────────
+   Il colore e' scritto inline dentro i <p>, quindi va forzato qui. */
+#_builder-form#_builder-form .terms-and-conditions,
+#_builder-form#_builder-form .terms-text-container,
+#_builder-form#_builder-form .terms-text-container *,
+#_builder-form#_builder-form .short-label {
+  color: #8fa3bc !important;
+  font-size: 0.82rem !important;
+  line-height: 1.5 !important;
+  /* Il testo del consenso sta dentro una <label>, quindi eredita il 600
+     delle etichette: in grassetto un blocco di sei righe legali urla piu'
+     della domanda a cui sta sotto. */
+  font-weight: 400 !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+}
+#_builder-form#_builder-form .terms-text-container b,
+#_builder-form#_builder-form .terms-text-container strong {
+  font-weight: 600 !important;
+  color: #c8d8e8 !important;
+}
+#_builder-form#_builder-form .checkbox-container {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+#_builder-form#_builder-form .checkbox-container input[type=checkbox] { margin-top: 3px !important; }
+#_builder-form#_builder-form .checkbox-container label { margin-left: 0 !important; }
+
+/* Blocco testo libero (il link alla privacy).
+   GHL scrive font-family:'undefined' inline su .text-element: il browser
+   non risolve il nome e ripiega sul serif di sistema, per cui la riga
+   "Informativa sulla Privacy" arrivava in Times in mezzo a Inter. */
+#_builder-form#_builder-form .text-element,
+#_builder-form#_builder-form .text-element * {
+  background: transparent !important;
+  color: #8fa3bc !important;
+  font-size: 0.82rem !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+}
+/* Il link va scritto piu' specifico di .text-element *, altrimenti quella
+   regola gli rimette addosso il grigio. */
+#_builder-form#_builder-form .text-element a,
+#_builder-form#_builder-form a {
+  color: #ff8a3d !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(255,138,61,.35);
+}
+#_builder-form#_builder-form .text-element a:hover,
+#_builder-form#_builder-form a:hover { color: #ffaa6a !important; }
+
+/* ─── 6. Footer e pulsante ─────────────────────────────────────
+   Diventa il bottone primario della landing: arancione pieno, testo
+   scuro, angoli 14px, a tutta larghezza perche' e' l'unica azione. */
+.ghl-footer,
+.ghl-footer-preview,
+.ghl-footer-buttons {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  height: auto !important;
+  margin-top: 8px !important;
+}
+.ghl-btn-placeholder { display: none !important; }
+.ghl-footer-buttons {
+  display: flex !important;
+  justify-content: stretch !important;
+  gap: 10px !important;
+}
+
+.ghl-footer .ghl-btn,
+.ghl-footer-next,
+.ghl-footer-submit {
+  flex: 1 !important;
+  width: 100% !important;
+  background: #ff8a3d !important;
+  background-color: #ff8a3d !important;
+  color: #0d1a28 !important;
+  border-radius: 14px !important;
+  min-height: 54px !important;
+  height: 54px !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  box-shadow: 0 8px 28px rgba(255,138,61,.28), 0 2px 8px rgba(0,0,0,.2) !important;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+.ghl-footer .ghl-btn:hover {
+  background: #ffaa6a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(255,138,61,.38), 0 4px 12px rgba(0,0,0,.25) !important;
+}
+.ghl-footer .ghl-btn:active { transform: translateY(0); }
+.ghl-footer .ghl-btn span,
+.ghl-footer-next span {
+  color: #0d1a28 !important;
+  font-weight: 700 !important;
+}
+/* La freccia porta stroke e color inline: entrambi vanno riscritti. */
+.ghl-footer svg,
+.ghl-footer-next-arrow {
+  stroke: #0d1a28 !important;
+  color: #0d1a28 !important;
+}
+
+/* "Go Back" secondario, non un secondo pulsante arancione: due bottoni
+   pieni affiancati mettono sullo stesso piano tornare indietro e andare
+   avanti. Stessa forma del .btn.ghost della landing. */
+.ghl-footer .ghl-btn.ghl-footer-back {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 118px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #eef2f8 !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+.ghl-footer .ghl-btn.ghl-footer-back:hover {
+  background: rgba(255,255,255,.06) !important;
+  border-color: rgba(255,255,255,.22) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.ghl-footer .ghl-footer-back span { color: #eef2f8 !important; font-weight: 600 !important; }
+.ghl-footer .ghl-footer-back svg,
+.ghl-footer-back-arrow {
+  stroke: #8fa3bc !important;
+  color: #8fa3bc !important;
+}
+
+/* Barra di avanzamento, se attivata nel builder. */
+.ghl-progress-bar, .progress-outer {
+  background: rgba(255,255,255,.08) !important;
+  border: none !important;
+  border-radius: 999px !important;
+}
+.progress-inner { background: #ff8a3d !important; border-radius: 999px !important; }
+
+/* ─── 7. Errori e messaggi ─────────────────────────────────────
+   Il messaggio di campo obbligatorio esce come <div class="error"> con il
+   rosso #cb3837 di GHL: su fondo scuro e' cupo e poco leggibile. */
+#_builder-form#_builder-form .error,
+#_builder-form#_builder-form .field-error,
+#_builder-form#_builder-form .invalid-feedback {
+  color: #ff9090 !important;
+  font-size: 0.8rem !important;
+  margin-top: 6px !important;
+}
+.form-error, .generic-error-message, #_builder-form#_builder-form .error-message {
+  color: #ff9090 !important;
+  border-color: rgba(255,107,107,.4) !important;
+  background: rgba(255,107,107,.08) !important;
+  border-radius: 10px !important;
+}
+
+/* ─── 8. Dialogo "invio non completato" ────────────────────────
+   Chi abbandona a meta' e torna sulla pagina si vede chiedere se riprendere
+   da dove aveva lasciato. Non e' nel builder e non e' disattivabile da qui,
+   ma e' bianco su blu: senza queste regole e' l'unica cosa chiara di tutto
+   il questionario, e compare proprio nel momento in cui la persona sta
+   decidendo se completare. */
+.submission-dialog-overlay {
+  background: rgba(3, 10, 20, .72) !important;
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+.submission-dialog-popup {
+  background: #0c1a2e !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 32px 80px rgba(0,0,0,.5) !important;
+}
+.submission-dialog-body .header div,
+.submission-dialog-body > .header > div {
+  color: #eef2f8 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+}
+.submission-dialog-body p {
+  color: #8fa3bc !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.submission-dialog-popup .icon-container svg path { fill: #ff8a3d !important; }
+
+.submission-dialog-popup .button-section { gap: 10px !important; }
+/* "Continua" e' l'azione che vogliamo: pieno arancione.
+   "Inizio da capo" resta secondaria. */
+.submission-dialog-popup .continue-button {
+  background: #ff8a3d !important;
+  color: #0d1a28 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.submission-dialog-popup .start-over-button {
+  background: transparent !important;
+  color: #8fa3bc !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.submission-dialog-popup .start-over-button:hover {
+  color: #eef2f8 !important;
+  border-color: rgba(255,255,255,.24) !important;
+}
+
+/* ─── 9. Mobile ────────────────────────────────────────────────*/
+@media (max-width: 600px) {
+  #_builder-form#_builder-form { padding: 2px 0 6px !important; }
+  #_builder-form#_builder-form input, #_builder-form#_builder-form .standard-radio-container {
+    /* 16px impedisce a iOS Safari di zoomare sul focus del campo. */
+    font-size: 16px !important;
+  }
+}

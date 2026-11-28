@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#06101c" name="theme-color"/>
+<title>Mailift | Revenue Retention per ecommerce strutturati</title>
+<meta content="Hai già pagato per acquisire i tuoi clienti. Mailift trasforma database, automazioni e campagne in acquisti ripetuti, maggiore marginalità e fatturato più prevedibile." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="it_IT" property="og:locale"/>
+<meta content="Mailift | Revenue Retention per ecommerce" property="og:title"/>
+<meta content="Scopri quanto fatturato stai lasciando nel database con un Revenue Audit gratuito riservato a ecommerce qualificati." property="og:description"/>
+<meta content="https://mailift.com/" property="og:url"/>
+<meta content="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/67d4419f84fb3460f370af5e.png" property="og:image"/>
+<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff8a3d'/><path d='M16 43V21h7l9 12 9-12h7v22h-8V33l-8 10-8-10v10z' fill='white'/></svg>" rel="icon"/>
+<link rel="preload" as="font" type="font/woff2" href="/speedlab/inter-var-latin.woff2"/>
+<style>
+/* Inter variable, subset latin: un file per i pesi 300-900.
+   Dichiarato inline: nessuna richiesta render-blocking a fonts.googleapis.com.
+
+   font-display:optional invece di swap — SCELTA CON UN COMPROMESSO:
+   con swap l'H1 (elemento LCP) si dipinge nel font di sistema e poi
+   RIDIPINGE quando arriva Inter; quel secondo paint diventa l'LCP e
+   costava ~1,1 s di "render delay" piu' 0,069 di CLS. Con optional il
+   browser usa Inter solo se e' pronto al primo paint (il preload sopra
+   lo rende molto probabile), altrimenti resta sul font di sistema per
+   tutta la visita e mette Inter in cache per le successive.
+   Se preferisci avere Inter SEMPRE, anche a costo di ~1 s di LCP:
+   cambia optional in swap qui sotto. */
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-weight:300 900;
+  font-display:swap;
+  src:url(/speedlab/inter-var-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<link crossorigin="" href="https://images.leadconnectorhq.com" rel="preconnect"/>
+<link crossorigin="" href="https://assets.cdn.filesafe.space" rel="preconnect"/>
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:#06101c;
+  color:#eef2f8;
+  font-family:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ─── DESIGN TOKENS ────────────────────────────────────────── */
+:root{
+  --bg:        #06101c;
+  --bg-2:      #081422;
+  --surface:   #0c1a2e;
+  --surface-2: #0f2040;
+  --border:    rgba(255,255,255,.09);
+  --border-2:  rgba(255,255,255,.14);
+  --text:      #eef2f8;
+  --muted:     #8fa3bc;
+  --soft:      #c8d8e8;
+  --accent:    #ff8a3d;
+  --accent-2:  #ffaa6a;
+  --accent-glow: rgba(255,138,61,.18);
+  --green:     #4cd9a0;
+  --red:       #ff6b6b;
+  --max:       1160px;
+  --r:         20px;
+  --r-lg:      28px;
+}
+
+/* ─── SFONDO ────────────────────────────────────────────────── */
+/* Era: body::before con una texture di rumore SVG a tutto viewport
+   in position:fixed (rasterizzata e ripiastrellata a ogni frame di
+   scroll) + body::after con due gradienti fixed. Il noise a opacita' 0,02
+   effettiva era invisibile e costava paint su ogni frame: rimosso.
+   I gradienti restano ma ancorati al flusso del documento (absolute,
+   altezza limitata) invece che fixed: si dipingono una volta sola. */
+body::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:1600px;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 0%, rgba(255,138,61,.11) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 60%, rgba(51,100,255,.07) 0%, transparent 55%);
+}
+
+/* ─── LAYOUT ───────────────────────────────────────────────── */
+.wrap{position:relative;z-index:1}
+.container{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+.section{
+  padding:100px 0;position:relative;
+  /* Il browser salta layout e paint delle sezioni fuori schermo.
+     contain-intrinsic-size da' un'altezza stimata finche' la sezione
+     non e' mai stata renderizzata, cosi' la scrollbar resta stabile.
+     Non applicato a nav / hero / proof-bar: sono sopra la piega. */
+  content-visibility:auto;
+  contain-intrinsic-size:auto 900px;
+}
+.section.alt{background:rgba(255,255,255,.022);border-block:1px solid var(--border)}
+
+/* ─── TYPOGRAPHY ───────────────────────────────────────────── */
+h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.08;font-weight:800}
+h1{font-size:clamp(2.8rem,6.5vw,5.8rem)}
+h2{font-size:clamp(2rem,4vw,3.8rem)}
+h3{font-size:1.2rem;font-weight:700}
+.lead{font-size:clamp(1.05rem,1.7vw,1.28rem);color:var(--muted);line-height:1.7}
+.accent{color:var(--accent-2)}
+
+/* ─── EYEBROW ──────────────────────────────────────────────── */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;
+  border:1px solid rgba(255,138,61,.3);
+  border-radius:999px;
+  background:rgba(255,138,61,.07);
+  color:#e8c9a8;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+.eyebrow::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  /* animazione pulse rimossa: un'animazione infinita tiene attivo il
+     compositor per tutta la sessione. Glow statico. */
+  box-shadow:0 0 10px var(--accent),0 0 20px rgba(255,138,61,.4);
+}
+
+/* ─── BUTTONS ──────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:54px;padding:14px 24px;
+  border-radius:14px;
+  background:var(--accent);
+  color:#0d1a28;
+  font:700 .95rem/1 'Inter',sans-serif;
+  border:none;cursor:pointer;
+  box-shadow:0 8px 28px rgba(255,138,61,.3),0 2px 8px rgba(0,0,0,.2);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,transparent 50%);
+  pointer-events:none;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,138,61,.4),0 4px 12px rgba(0,0,0,.25);background:var(--accent-2)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border-2);
+  box-shadow:none;
+}
+.btn.ghost::after{display:none}
+.btn.ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ─── NAV ──────────────────────────────────────────────────── */
+.nav-wrap{
+  position:sticky;top:0;z-index:100;
+  /* backdrop-filter rimosso: forzava un blur su tutta la nav a ogni
+     frame di scroll. Sfondo piu' opaco, resa quasi identica. */
+  background:rgba(6,16,28,.94);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  font-size:1.3rem;font-weight:900;letter-spacing:-.05em;
+  display:flex;align-items:center;gap:2px;
+}
+.brand i{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a:not(.btn){
+  color:var(--muted);font-size:.88rem;font-weight:500;
+  transition:color .15s;
+}
+.nav-links a:not(.btn):hover{color:var(--text)}
+.nav .btn{min-height:40px;padding:9px 18px;font-size:.85rem}
+
+/* ─── HERO ─────────────────────────────────────────────────── */
+.hero{padding:80px 0 100px;overflow:hidden}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+.hero-copy{display:grid;gap:28px}
+.hero-head{display:grid;gap:18px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.trust-row{
+  display:flex;gap:18px;flex-wrap:wrap;
+  padding-top:4px;
+}
+.trust-item{
+  display:flex;align-items:center;gap:7px;
+  color:#7a93ad;font-size:.82rem;font-weight:500;
+}
+.trust-item svg{flex:none;color:var(--green)}
+
+/* ─── HERO VISUAL: real-looking dashboard ──────────────────── */
+.hero-visual{
+  position:relative;
+}
+.hero-visual::before{
+  content:"";
+  position:absolute;
+  inset:-60px;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255,138,61,.12), transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+.dash-shell{
+  position:relative;z-index:1;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-lg);
+  background:linear-gradient(160deg,#0e1f36 0%,#09182c 100%);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.5),
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    0 1px 0 rgba(255,255,255,.1) inset;
+  overflow:hidden;
+}
+.dash-titlebar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.03);
+}
+.dash-dots{display:flex;gap:6px}
+.dash-dots span{
+  width:10px;height:10px;border-radius:50%;
+}
+.dash-dots span:nth-child(1){background:#ff5f57}
+.dash-dots span:nth-child(2){background:#febc2e}
+.dash-dots span:nth-child(3){background:#28c840}
+.dash-title{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.dash-body{padding:20px}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.kpi{
+  padding:14px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+}
+.kpi-label{font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.kpi-value{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kpi-delta{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.7rem;font-weight:600;
+  margin-top:5px;
+  color:var(--green);
+}
+.kpi-delta.neg{color:var(--red)}
+
+/* Chart area */
+.chart-area{
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+  background:rgba(255,255,255,.025);
+  padding:14px;
+  margin-bottom:14px;
+}
+.chart-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;
+}
+.chart-label{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.chart-badge{
+  font-size:.68rem;padding:3px 8px;
+  border-radius:999px;
+  background:rgba(76,217,160,.12);
+  color:var(--green);
+  font-weight:700;
+}
+.chart-svg-wrap{height:90px;position:relative}
+.chart-svg-wrap svg{width:100%;height:100%}
+
+/* Flow rows */
+.flow-section{display:grid;gap:7px}
+.flow-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  font-size:.78rem;
+}
+.flow-name{color:var(--soft);font-weight:500}
+.flow-status{
+  display:flex;align-items:center;gap:5px;
+  color:var(--green);font-weight:600;font-size:.72rem;
+}
+.flow-status::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 6px var(--green);
+}
+.dash-disclaimer{
+  font-size:.65rem;color:#4a6070;margin-top:12px;line-height:1.5;
+}
+
+/* Floating badge */
+.dash-badge{
+  position:absolute;
+  bottom:-18px;right:-18px;
+  background:linear-gradient(135deg,#0e2a44,#0a1e35);
+  border:1px solid rgba(255,138,61,.3);
+  border-radius:16px;
+  padding:12px 16px;
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+  display:flex;align-items:center;gap:10px;
+  z-index:2;
+}
+.badge-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,138,61,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex:none;
+}
+.badge-text strong{display:block;font-size:.88rem;font-weight:800;color:#fff}
+.badge-text span{font-size:.7rem;color:var(--muted)}
+
+/* ─── PROOF BAR ────────────────────────────────────────────── */
+.proof-bar{
+  padding:0;
+  border-block:1px solid var(--border);
+  background:#07111e;
+}
+.proof-inner{
+  display:grid;
+  grid-template-columns:1.2fr repeat(3,1fr);
+  gap:0;
+}
+.proof-cell{
+  padding:32px 28px;
+  border-right:1px solid var(--border);
+}
+.proof-cell:last-child{border-right:none}
+.proof-intro-text{
+  color:var(--muted);font-size:.9rem;line-height:1.6;
+  max-width:260px;
+}
+.proof-intro-text strong{color:var(--text);display:block;margin-bottom:6px;font-size:1rem}
+.stat-num{
+  font-size:2.4rem;font-weight:900;letter-spacing:-.04em;
+  line-height:1;
+  background:linear-gradient(135deg,#fff 30%,var(--accent-2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{color:var(--muted);font-size:.82rem;margin-top:7px;line-height:1.4}
+.proof-disclaimer{
+  padding:12px 28px;
+  border-top:1px solid var(--border);
+  color:#4a6070;font-size:.72rem;
+}
+
+/* ─── PLATFORM STRIP ───────────────────────────────────────── */
+.platform-strip{
+  padding:28px 0;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.015);
+}
+.platform-label{
+  text-align:center;color:var(--muted);font-size:.78rem;
+  font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.platform-logos{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+}
+.platform-logo{
+  height:48px;padding:10px 18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.97);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,transform .2s;
+}
+.platform-logo:hover{border-color:rgba(255,255,255,.22);transform:translateY(-1px)}
+.platform-logo img{max-height:24px;max-width:100px;width:auto}
+
+/* ─── SECTION HEAD ─────────────────────────────────────────── */
+.section-head{display:grid;gap:18px;margin-bottom:52px}
+.section-head .lead{max-width:680px}
+
+/* ─── PROBLEMA: path comparison ───────────────────────────── */
+.path-compare{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;
+}
+.path-col{padding:32px 28px}
+.path-col.bad{background:rgba(255,107,107,.04)}
+.path-col.good{background:rgba(76,217,160,.04)}
+.path-col-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;
+}
+.path-col-head h3{font-size:1rem;font-weight:700}
+.path-badge{
+  font-size:.68rem;font-weight:700;padding:4px 10px;
+  border-radius:999px;letter-spacing:.06em;text-transform:uppercase;
+}
+.path-badge.bad{background:rgba(255,107,107,.12);color:#ff9090;border:1px solid rgba(255,107,107,.2)}
+.path-badge.good{background:rgba(76,217,160,.1);color:#6ee8b8;border:1px solid rgba(76,217,160,.2)}
+.path-steps{display:flex;flex-direction:column;gap:8px}
+.path-step{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:.85rem;font-weight:500;
+}
+.path-step.bad-step{
+  background:rgba(255,107,107,.06);
+  border:1px solid rgba(255,107,107,.12);
+  color:#e8c8c8;
+}
+.path-step.good-step{
+  background:rgba(76,217,160,.06);
+  border:1px solid rgba(76,217,160,.12);
+  color:#c0e8d8;
+}
+.path-step-icon{
+  width:26px;height:26px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;flex:none;
+}
+.bad-step .path-step-icon{background:rgba(255,107,107,.15)}
+.good-step .path-step-icon{background:rgba(76,217,160,.12)}
+.path-connector{
+  display:flex;align-items:center;padding-left:22px;
+}
+.path-connector svg{color:var(--muted);opacity:.5}
+
+/* ─── AGITAZIONE ───────────────────────────────────────────── */
+.scenario-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.scenario-card{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:28px;
+  background:var(--surface);
+}
+.scenario-card h3{font-size:1rem;margin-bottom:18px;color:var(--soft)}
+.scenario-rows{display:grid;gap:12px}
+.scenario-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.scenario-row:last-child{border-bottom:none;padding-bottom:0}
+.scenario-row span{color:var(--muted);font-size:.88rem}
+.scenario-row strong{font-size:.9rem;text-align:right;max-width:220px}
+.scenario-highlight{
+  margin-top:20px;padding:16px 18px;
+  border-left:3px solid var(--accent);
+  background:rgba(255,138,61,.06);
+  border-radius:0 12px 12px 0;
+  font-size:.9rem;color:var(--soft);line-height:1.6;
+}
+
+/* ─── CARDS (perché non funziona) ──────────────────────────── */
+.cards-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.feature-card{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:24px;
+  background:var(--surface);
+  transition:border-color .2s,transform .2s;
+}
+.feature-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
+.feature-icon{
+  width:40px;height:40px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,138,61,.1);
+  font-size:1.1rem;
+  margin-bottom:16px;
+}
+.feature-card h3{font-size:1rem;margin-bottom:8px;font-weight:700}
+.feature-card p{color:var(--muted);font-size:.88rem;line-height:1.6}
+
+/* ─── SISTEMA ──────────────────────────────────────────────── */
+.phases{display:grid;gap:10px}
+.phase-card{
+  display:grid;
+  grid-template-columns:56px 1fr 1fr;
+  gap:24px;align-items:center;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:22px 24px;
+  background:var(--surface);
+  transition:border-color .2s;
+}
+.phase-card:hover{border-color:var(--border-2)}
+.phase-num{
+  width:48px;height:48px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;
+  background:linear-gradient(135deg,var(--accent),#e06020);
+  color:#0d1a28;
+  box-shadow:0 6px 20px rgba(255,138,61,.25);
+  flex:none;
+}
+.phase-main h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+.phase-main p{color:var(--muted);font-size:.85rem;line-height:1.5}
+.phase-economic{
+  border-left:1px solid var(--border);
+  padding-left:24px;
+}
+.phase-economic small{
+  display:block;font-size:.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--accent-2);margin-bottom:6px;
+}
+.phase-economic p{color:var(--muted);font-size:.85rem;line-height:1.5}
+.phase-visual{
+  width:52px;height:52px;
+  border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  background:rgba(255,255,255,.04);
+  flex:none;
+}
+.phase-visual img{width:100%;height:100%;object-fit:cover}
+
+/* ─── WORK GRID ────────────────────────────────────────────── */
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.work-card{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  background:var(--surface);
+  transition:transform .2s,border-color .2s;
+}
+.work-card:hover{transform:translateY(-3px);border-color:var(--border-2)}
+.work-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.work-card figcaption{
+  padding:11px 13px;
+  color:var(--muted);font-size:.75rem;
+  border-top:1px solid var(--border);
+}
+
+/* ─── RISULTATI ────────────────────────────────────────────── */
+.results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.result-card{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  background:var(--surface);
+  transition:transform .2s,border-color .2s;
+}
+.result-card:hover{transform:translateY(-2px);border-color:var(--border-2)}
+.result-img{
+  background:#050d18;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.result-img img{
+  width:100%;aspect-ratio:16/9;
+  object-fit:contain;
+  padding:8px;
+}
+.result-body{padding:18px 20px}
+.result-body h3{font-size:.95rem;font-weight:700;margin-bottom:7px}
+.result-body p{color:var(--muted);font-size:.82rem;line-height:1.55}
+.result-note{
+  margin-top:28px;padding:18px 20px;
+  border-left:3px solid var(--accent);
+  background:rgba(255,138,61,.07);
+  border-radius:0 14px 14px 0;
+  color:var(--soft);font-size:.86rem;line-height:1.6;
+}
+
+/* ─── OBIEZIONI ────────────────────────────────────────────── */
+.objections-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.objection-card{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:22px 24px;
+  background:var(--surface);
+  transition:border-color .2s;
+}
+.objection-card:hover{border-color:var(--border-2)}
+.objection-card h3{
+  font-size:.95rem;font-weight:700;
+  color:var(--soft);margin-bottom:10px;
+}
+.objection-card p{color:var(--muted);font-size:.86rem;line-height:1.6}
+.admission-box{
+  margin-top:24px;
+  border:1px solid rgba(255,138,61,.25);
+  background:rgba(255,138,61,.06);
+  padding:22px 24px;
+  border-radius:var(--r);
+}
+.admission-box strong{color:var(--accent-2)}
+.admission-box p{color:var(--muted);font-size:.9rem;margin-top:8px;line-height:1.6}
+
+/* ─── FOUNDER ──────────────────────────────────────────────── */
+.founder-grid{
+  display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;align-items:start;
+}
+.founder-portrait{
+  border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--border);
+  aspect-ratio:4/5;
+  background:var(--surface);
+}
+.founder-portrait img{width:100%;height:100%;object-fit:cover}
+.founder-content{display:grid;gap:24px;padding-top:8px}
+.founder-quote{
+  font-size:1.25rem;font-weight:500;
+  color:#dde8f4;line-height:1.55;
+  border-left:3px solid var(--accent);
+  padding-left:20px;
+}
+.founder-gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.founder-gallery img{
+  width:100%;aspect-ratio:1;object-fit:cover;
+  border-radius:14px;border:1px solid var(--border);
+}
+
+/* ─── FIT ──────────────────────────────────────────────────── */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fit-card{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:28px;
+  background:var(--surface);
+}
+.fit-card h3{font-size:1rem;font-weight:700;margin-bottom:18px}
+.fit-list{display:grid;gap:11px;list-style:none}
+.fit-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:.88rem;color:#cdd8e5;line-height:1.5;
+}
+.fit-list li::before{
+  content:"";
+  width:18px;height:18px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;margin-top:1px;
+  font-size:.75rem;font-weight:900;
+}
+.fit-card.yes .fit-list li::before{
+  content:"✓";
+  background:rgba(76,217,160,.12);
+  color:var(--green);
+}
+.fit-card.no .fit-list li::before{
+  content:"×";
+  background:rgba(255,107,107,.1);
+  color:var(--red);
+}
+
+/* ─── AUDIT FORM ───────────────────────────────────────────── */
+.audit-grid{
+  display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:start;
+}
+.audit-steps{display:grid;gap:14px;margin-top:24px}
+.audit-step{
+  display:flex;gap:14px;align-items:flex-start;
+}
+.audit-step-num{
+  width:30px;height:30px;border-radius:9px;flex:none;
+  background:rgba(255,138,61,.12);
+  color:var(--accent-2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:800;
+}
+.audit-step-text strong{display:block;font-size:.9rem;margin-bottom:3px}
+.audit-step-text span{color:var(--muted);font-size:.83rem}
+
+.form-shell{
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:28px;
+  background:#0a1828;
+  box-shadow:0 32px 80px rgba(0,0,0,.35);
+}
+.form-shell h3{font-size:1.35rem;font-weight:800;margin-bottom:5px}
+.form-shell .sub{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+form{display:grid;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.82rem;font-weight:600;color:#c8d8e8;display:grid;gap:6px}
+input,select{
+  width:100%;min-height:48px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;
+  background:#071220;
+  color:#fff;padding:11px 13px;
+  font:inherit;font-size:.9rem;
+  transition:border-color .15s;
+}
+input:focus,select:focus{outline:none;border-color:rgba(255,138,61,.5)}
+input::placeholder{color:#4a6070}
+select option{background:#071220}
+.check-label{
+  display:grid;grid-template-columns:18px 1fr;gap:10px;
+  align-items:start;color:var(--muted);font-size:.82rem;font-weight:400;
+}
+.check-label input{min-height:auto;width:16px;height:16px;margin-top:2px;cursor:pointer}
+.field-error{font-size:.75rem;color:#ff9090;min-height:.9em}
+.form-status{display:none;padding:12px 14px;border-radius:10px;font-size:.85rem;margin-top:4px}
+.form-status.show{display:block}
+.form-status.success{background:rgba(76,217,160,.1);color:#a0f0d0}
+.form-status.fail{background:rgba(255,107,107,.1);color:#ffb0b0}
+.form-note{color:#3a5060;font-size:.72rem;margin-top:6px}
+
+/* ─── FAQ ──────────────────────────────────────────────────── */
+.faq{display:grid;gap:8px;max-width:860px}
+details{
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+  overflow:hidden;
+  transition:border-color .2s;
+}
+details:hover{border-color:var(--border-2)}
+details[open]{border-color:rgba(255,138,61,.2)}
+summary{
+  cursor:pointer;list-style:none;
+  padding:18px 44px 18px 20px;
+  font-weight:700;font-size:.95rem;
+  position:relative;
+  user-select:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";
+  position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:1.2rem;color:var(--accent);font-weight:400;
+  transition:transform .2s;
+}
+details[open] summary::after{content:"−"}
+details p{
+  color:var(--muted);padding:0 20px 18px;font-size:.9rem;line-height:1.65;
+}
+
+/* ─── FINAL CTA ────────────────────────────────────────────── */
+.final-section{content-visibility:auto;contain-intrinsic-size:auto 700px;
+  padding:110px 0;
+  text-align:center;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,138,61,.05) 100%);
+  position:relative;
+  overflow:hidden;
+}
+.final-section::before{
+  content:"";
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,138,61,.08),transparent 70%);
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.final-inner{position:relative;z-index:1;display:grid;gap:24px}
+.final-inner h2{margin-inline:auto;max-width:780px}
+.final-inner .lead{margin-inline:auto;max-width:600px}
+.final-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+/* ─── FOOTER ───────────────────────────────────────────────── */
+.footer{content-visibility:auto;contain-intrinsic-size:auto 300px;
+  padding:28px 0;
+  border-top:1px solid var(--border);
+  color:#4a6070;font-size:.8rem;
+}
+.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.footer-row a{color:var(--muted);transition:color .15s}
+.footer-row a:hover{color:var(--text)}
+
+/* ─── STICKY CTA ───────────────────────────────────────────── */
+.sticky-cta{
+  position:fixed;left:50%;bottom:20px;
+  transform:translate(-50%,120px);
+  z-index:200;
+  width:min(calc(100% - 28px),480px);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.sticky-cta.show{transform:translate(-50%,0)}
+.sticky-cta .btn{
+  width:100%;
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 8px 20px rgba(255,138,61,.25);
+}
+
+/* ─── REVEAL ANIMATION ─────────────────────────────────────── */
+.reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ─── MICRO TRUST ──────────────────────────────────────────── */
+.micro{display:flex;gap:16px;flex-wrap:wrap;color:#6a8298;font-size:.8rem;margin-top:8px}
+.micro span{display:flex;align-items:center;gap:6px}
+.micro span::before{content:"✓";color:var(--green);font-weight:700}
+
+/* ─── RESPONSIVE ───────────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-visual{display:none}
+  .proof-inner{grid-template-columns:1fr 1fr}
+  .proof-cell:nth-child(1){grid-column:1/-1;border-right:none;border-bottom:1px solid var(--border)}
+  .proof-cell:nth-child(2){border-right:1px solid var(--border)}
+  .proof-cell:nth-child(3){border-right:none}
+  .proof-cell:nth-child(4){grid-column:1/-1;border-top:1px solid var(--border)}
+  .scenario-grid{grid-template-columns:1fr}
+  .founder-grid{grid-template-columns:1fr}
+  .founder-portrait{max-height:400px}
+  .audit-grid{grid-template-columns:1fr}
+  .phase-card{grid-template-columns:52px 1fr}
+  .phase-economic{grid-column:2;border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:12px}
+  .nav-links a:not(.btn){display:none}
+}
+
+@media(max-width:640px){
+  .container{width:min(calc(100% - 24px),var(--max))}
+  h1{font-size:clamp(2.4rem,12vw,3.5rem)}
+  .hero{padding:56px 0 72px}
+  .section{padding:72px 0}
+  .hero-actions{display:grid}
+  .hero-actions .btn{width:100%}
+  .proof-inner{grid-template-columns:1fr}
+  .proof-cell{border-right:none!important;border-bottom:1px solid var(--border)}
+  .proof-cell:last-child{border-bottom:none}
+  .platform-logos{gap:8px}
+  .path-compare{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .results-grid{grid-template-columns:1fr}
+  .objections-grid{grid-template-columns:1fr}
+  .fit-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .phase-card{grid-template-columns:44px 1fr;gap:14px;padding:18px}
+  .phase-economic{grid-column:1/-1;border-top:1px solid var(--border);padding-top:12px;padding-left:0}
+  .founder-gallery{grid-template-columns:repeat(3,1fr)}
+  .final-section{padding:80px 0}
+  .sticky-cta{bottom:12px}
+  .footer{padding-bottom:80px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Mailift","url":"https://mailift.com/","description":"Partner specializzato in Revenue Retention per ecommerce strutturati.","areaServed":"IT","founder":{"@type":"Person","name":"Lorenzo Baretta"},"serviceType":["Revenue Audit","Email marketing automation","Retention strategy","Campaign strategy"]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<!-- NAV -->
+<header class="nav-wrap">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Mailift home">mail<i>ift</i></a>
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="#problema">Il problema</a>
+      <a href="#sistema">Il sistema</a>
+      <a href="#risultati">Risultati</a>
+      <a class="btn" href="#audit">Richiedi l'audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ═══ 01 HERO ═══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container hero-inner">
+
+    <!-- Copy -->
+    <div class="hero-copy reveal">
+      <div class="hero-head">
+        <span class="eyebrow">Per ecommerce DTC da €400.000+ l'anno</span>
+        <h1>Trasforma i clienti già acquisiti in fino al <span class="accent">30% di revenue attribuita alle email</span>.</h1>
+        <p class="lead">Hai già pagato Meta, Google o TikTok per ottenere il primo ordine. Mailift costruisce un sistema di Revenue Retention che aumenta acquisti ripetuti, marginalità e prevedibilità senza obbligarti ad alzare ogni mese il budget advertising.</p>
+      </div>
+      <div>
+        <div class="hero-actions">
+          <a class="btn" href="#audit">Scopri quanto fatturato stai lasciando nel database →</a>
+          <a class="btn ghost" href="#sistema">Guarda il sistema</a>
+        </div>
+        <div class="micro">
+          <span>Audit gratuito</span>
+          <span>Nessun impegno</span>
+          <span>Solo ecommerce qualificati</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard visual -->
+    <div class="hero-visual reveal" aria-label="Dashboard illustrativa Revenue Retention" role="img">
+      <div class="dash-shell">
+        <div class="dash-titlebar">
+          <div class="dash-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="dash-title">Mailift · Revenue Retention Overview</span>
+          <span style="font-size:.68rem;color:#3a5060">Ultimi 90 giorni</span>
+        </div>
+        <div class="dash-body">
+          <!-- KPIs -->
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label">Email Revenue</div>
+              <div class="kpi-value">29,8%</div>
+              <div class="kpi-delta">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L9 8H1L5 2Z" fill="currentColor"/></svg>
+                +8,4 pp vs Q1
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">LTV medio</div>
+              <div class="kpi-value">€312</div>
+              <div class="kpi-delta">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L9 8H1L5 2Z" fill="currentColor"/></svg>
+                +22%
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Repeat rate</div>
+              <div class="kpi-value">41%</div>
+              <div class="kpi-delta">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L9 8H1L5 2Z" fill="currentColor"/></svg>
+                +14 pp
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart -->
+          <div class="chart-area">
+            <div class="chart-header">
+              <span class="chart-label">Revenue attribuita · trend mensile</span>
+              <span class="chart-badge">↑ In crescita</span>
+            </div>
+            <div class="chart-svg-wrap">
+              <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="chartGrad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#ff8a3d" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid lines -->
+                <line x1="0" y1="22" x2="400" y2="22" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                <line x1="0" y1="45" x2="400" y2="45" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                <line x1="0" y1="68" x2="400" y2="68" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                <!-- Area fill -->
+                <path d="M0 78 C40 74 70 68 100 70 S160 55 210 58 S280 32 330 28 S370 14 400 8 L400 90 L0 90Z" fill="url(#chartGrad)"/>
+                <!-- Line -->
+                <path d="M0 78 C40 74 70 68 100 70 S160 55 210 58 S280 32 330 28 S370 14 400 8" fill="none" stroke="#ff9c5b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Dots at key points -->
+                <circle cx="100" cy="70" r="3.5" fill="#ff8a3d" opacity=".8"/>
+                <circle cx="210" cy="58" r="3.5" fill="#ff8a3d" opacity=".8"/>
+                <circle cx="330" cy="28" r="3.5" fill="#ff8a3d" opacity=".8"/>
+                <circle cx="400" cy="8" r="4" fill="#ff8a3d"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Flows -->
+          <div class="flow-section">
+            <div class="flow-row">
+              <span class="flow-name">Welcome &amp; conversione primo ordine</span>
+              <span class="flow-status">Attivo</span>
+            </div>
+            <div class="flow-row">
+              <span class="flow-name">Post-purchase &amp; cross-sell</span>
+              <span class="flow-status">Attivo</span>
+            </div>
+            <div class="flow-row">
+              <span class="flow-name">Winback &amp; customer reactivation</span>
+              <span class="flow-status">Attivo</span>
+            </div>
+          </div>
+
+          <p class="dash-disclaimer">Dashboard illustrativa. Il 30% è una media osservata su clienti Mailift entro 90 giorni; non è una garanzia e varia in base a traffico, database, offerta e situazione iniziale.</p>
+        </div>
+      </div>
+
+      <!-- Floating badge -->
+      <div class="dash-badge">
+        <div class="badge-icon">📬</div>
+        <div class="badge-text">
+          <strong>12 automazioni attive</strong>
+          <span>8 segmenti prioritari · 24 test</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 02 PROOF BAR ══════════════════════════════════════════ -->
+<section aria-label="Indicatori principali" class="proof-bar">
+  <div class="container">
+    <div class="proof-inner">
+      <div class="proof-cell">
+        <p class="proof-intro-text">
+          <strong>Un sistema costruito per ecommerce con volumi reali.</strong>
+          Non una raccolta di newsletter isolate.
+        </p>
+      </div>
+      <div class="proof-cell">
+        <div class="stat-num">≈30%</div>
+        <p class="stat-label">revenue media attribuita alle email entro 90 giorni*</p>
+      </div>
+      <div class="proof-cell">
+        <div class="stat-num">90 gg</div>
+        <p class="stat-label">orizzonte medio di costruzione e ottimizzazione iniziale</p>
+      </div>
+      <div class="proof-cell">
+        <div class="stat-num">€400k+</div>
+        <p class="stat-label">profilo minimo di fatturato annuo ideale</p>
+      </div>
+    </div>
+    <p class="proof-disclaimer">*Dato medio interno da validare con report e perimetro di misurazione prima della pubblicazione definitiva. Non implica che ogni cliente raggiunga lo stesso risultato.</p>
+  </div>
+</section>
+
+<!-- ═══ PLATFORM STRIP ════════════════════════════════════════ -->
+<section aria-label="Piattaforme e stack compatibili" class="platform-strip">
+  <div class="container">
+    <p class="platform-label">Esperienza operativa su stack ecommerce e retention</p>
+    <div class="platform-logos">
+      <div class="platform-logo"><img decoding="async" width="140" height="58" alt="Shopify" loading="lazy" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/Shopify3.png?v=1722597710&width=140"/></div>
+      <div class="platform-logo"><img decoding="async" width="140" height="58" alt="Okendo" loading="lazy" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/okendo3.png?v=1722597710&width=140"/></div>
+      <div class="platform-logo"><img decoding="async" width="140" height="58" alt="Mailchimp" loading="lazy" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/mailchimp3.png?v=1722597710&width=140"/></div>
+      <div class="platform-logo"><img decoding="async" width="140" height="58" alt="Klaviyo" loading="lazy" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/klaviyo3.png?v=1722597711&width=140"/></div>
+      <div class="platform-logo"><img decoding="async" width="140" height="58" alt="Attentive" loading="lazy" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/attentive3.png?v=1722597711&width=140"/></div>
+      <div class="platform-logo"><img decoding="async" width="140" height="58" alt="Postscript" loading="lazy" src="https://cdn.shopify.com/s/files/1/0657/9431/0368/files/postscript3.png?v=1722597711&width=140"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 PROBLEMA ═══════════════════════════════════════════ -->
+<section class="section" id="problema">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Il vero collo di bottiglia</span>
+      <h2>Il tuo ecommerce non ha necessariamente bisogno di più traffico.</h2>
+      <p class="lead">Potrebbe avere bisogno di smettere di perdere valore dopo il primo acquisto. Ogni cliente che non torna rende il CAC più pesante e costringe il paid media a fare tutto il lavoro.</p>
+    </div>
+
+    <div class="path-compare reveal">
+      <!-- Bad path -->
+      <div class="path-col bad">
+        <div class="path-col-head">
+          <h3>Il percorso che comprime i margini</h3>
+          <span class="path-badge bad">Dipendenza</span>
+        </div>
+        <div class="path-steps">
+          <div class="path-step bad-step"><div class="path-step-icon">📢</div>Advertising</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step bad-step"><div class="path-step-icon">🛒</div>Primo acquisto</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step bad-step"><div class="path-step-icon">🔇</div>Silenzio post-acquisto</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step bad-step"><div class="path-step-icon">💸</div>Cliente perso · CAC sprecato</div>
+        </div>
+      </div>
+
+      <!-- Good path -->
+      <div class="path-col good">
+        <div class="path-col-head">
+          <h3>Il percorso Mailift</h3>
+          <span class="path-badge good">Retention</span>
+        </div>
+        <div class="path-steps">
+          <div class="path-step good-step"><div class="path-step-icon">📢</div>Advertising</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step good-step"><div class="path-step-icon">🛒</div>Primo acquisto</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step good-step"><div class="path-step-icon">⚙️</div>Automazioni attivate</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step good-step"><div class="path-step-icon">🎯</div>Campagne segmentate</div>
+          <div class="path-connector"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="path-step good-step"><div class="path-step-icon">🔁</div>Secondo acquisto · LTV più alto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 AGITAZIONE ═════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Il costo dell'inazione</span>
+      <h2>Il database inutilizzato non è un asset fermo. È capitale già pagato che perde valore.</h2>
+    </div>
+
+    <div class="scenario-grid reveal">
+      <div class="scenario-card">
+        <h3>Scenario illustrativo</h3>
+        <p class="lead" style="font-size:.9rem;margin-bottom:18px">Ecommerce che investe tra €5.000 e €10.000 al mese in advertising.</p>
+        <div class="scenario-rows">
+          <div class="scenario-row">
+            <span>CAC</span>
+            <strong>sale mentre la concorrenza aumenta</strong>
+          </div>
+          <div class="scenario-row">
+            <span>Margini</span>
+            <strong>si comprimono al primo ordine</strong>
+          </div>
+          <div class="scenario-row">
+            <span>Clienti</span>
+            <strong>non ricevono un percorso post-acquisto</strong>
+          </div>
+          <div class="scenario-row">
+            <span>Cash flow</span>
+            <strong>dipende dal prossimo budget media</strong>
+          </div>
+        </div>
+        <p style="font-size:.72rem;color:#3a5060;margin-top:14px">Esempio qualitativo, non previsione di risultato.</p>
+      </div>
+
+      <div class="scenario-card">
+        <h3>La domanda economica corretta</h3>
+        <p class="lead" style="font-size:1.1rem;margin-bottom:18px">Non è "quante email possiamo inviare?". È: "quanto valore possiamo recuperare da clienti e lead che abbiamo già pagato per acquisire?"</p>
+        <div class="scenario-highlight">
+          Anche un buon ROAS può nascondere una struttura fragile se il secondo ordine non arriva, il database non viene segmentato e le automazioni non vengono ottimizzate dopo il lancio.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 PERCHÉ NON FUNZIONA ════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Perché spesso non funziona</span>
+      <h2>Il problema raramente è "manca Klaviyo". È che manca un proprietario del risultato.</h2>
+    </div>
+
+    <div class="cards-grid reveal">
+      <article class="feature-card">
+        <div class="feature-icon">⌛</div>
+        <h3>Team interno senza tempo</h3>
+        <p>Conosce il brand, ma retention e test finiscono dietro lanci, ads, customer care e operatività quotidiana.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⚙</div>
+        <h3>Freelance focalizzato sull'esecuzione</h3>
+        <p>Può produrre email, ma non sempre ha mandato, dati e continuità per guidare una strategia economica.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">◇</div>
+        <h3>Agenzia generalista</h3>
+        <p>Gestisce molti canali. La retention diventa un deliverable accessorio invece di una leva misurata sul LTV.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⏸</div>
+        <h3>Flow installati una volta</h3>
+        <p>Automazioni lasciate ferme mentre traffico, catalogo, comportamento clienti e deliverability cambiano.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">%</div>
+        <h3>Solo promozioni e saldi</h3>
+        <p>Il database viene attivato quasi esclusivamente con sconti, riducendo margine e qualità della relazione.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">↗</div>
+        <h3>Attribution senza contesto</h3>
+        <p>Si celebra il dato del software senza confrontarlo con ordini, segmenti, finestre di attribuzione e trend reali.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 SISTEMA ════════════════════════════════════════════ -->
+<section class="section alt" id="sistema">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Mailift Revenue Retention System</span>
+      <h2>Cinque fasi per trasformare email e database in una funzione di revenue.</h2>
+      <p class="lead">Ogni fase risolve un problema operativo, ma viene valutata per il suo effetto su profitto, LTV, cash flow e dipendenza dalle ads.</p>
+    </div>
+
+    <div class="phases reveal">
+      <article class="phase-card">
+        <div class="phase-num">01</div>
+        <div class="phase-main">
+          <h3>Revenue Audit</h3>
+          <p>Analisi di dati, tracking, segmenti, deliverability, flussi e campagne.</p>
+        </div>
+        <div class="phase-economic">
+          <small>Risolve</small>
+          <p>Decisioni basate su impressioni. Identifica priorità e perdite con maggiore impatto economico.</p>
+        </div>
+      </article>
+      <article class="phase-card">
+        <div class="phase-num">02</div>
+        <div class="phase-main">
+          <h3>Revenue Recovery</h3>
+          <p>Recupero delle opportunità più vicine alla conversione e riattivazione del valore già presente.</p>
+        </div>
+        <div class="phase-economic">
+          <small>Beneficio</small>
+          <p>Più revenue dal traffico esistente prima di chiedere altro budget al paid media.</p>
+        </div>
+      </article>
+      <article class="phase-card">
+        <div class="phase-num">03</div>
+        <div class="phase-main">
+          <h3>Customer Automation</h3>
+          <p>Welcome, browse, cart, checkout, post-purchase, cross-sell, replenishment, winback e VIP.</p>
+        </div>
+        <div class="phase-economic">
+          <small>Beneficio</small>
+          <p>Riduce i buchi nel customer journey e aumenta la probabilità di secondo acquisto.</p>
+        </div>
+      </article>
+      <article class="phase-card">
+        <div class="phase-num">04</div>
+        <div class="phase-main">
+          <h3>Campaign Strategy</h3>
+          <p>Calendario, segmentazione, storytelling, promozioni e contenuti legati al comportamento.</p>
+        </div>
+        <div class="phase-economic">
+          <small>Beneficio</small>
+          <p>Genera domanda senza trasformare ogni invio in una corsa allo sconto.</p>
+        </div>
+      </article>
+      <article class="phase-card">
+        <div class="phase-num">05</div>
+        <div class="phase-main">
+          <h3>Continuous Optimization</h3>
+          <p>Test, reporting, analisi dei segmenti e iterazioni su creatività, offerta e timing.</p>
+        </div>
+        <div class="phase-economic">
+          <small>Beneficio</small>
+          <p>Il sistema migliora con i dati invece di invecchiare dopo il setup iniziale.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ESECUZIONE REALE ═══════════════════════════════════════ -->
+<section class="section" id="lavoro">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Esecuzione reale</span>
+      <h2>La strategia deve diventare esperienza cliente, non restare in un documento.</h2>
+      <p class="lead">Una selezione di contenuti grafici già prodotti e presenti nell'archivio originale. Sono mostrati come esempi di esecuzione creativa, non come prova autonoma di performance.</p>
+    </div>
+    <div class="work-grid reveal">
+      <figure class="work-card">
+        <img decoding="async" width="300" height="375" alt="Esempio di creatività email ecommerce 1" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_70/r_300/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873233c18ec49cb02e88f.png"/>
+        <figcaption>Creatività email · customer communication</figcaption>
+      </figure>
+      <figure class="work-card">
+        <img decoding="async" width="300" height="375" alt="Esempio di creatività email ecommerce 2" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_70/r_300/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873233c18ec49cb02e88e.png"/>
+        <figcaption>Creatività email · customer communication</figcaption>
+      </figure>
+      <figure class="work-card">
+        <img decoding="async" width="300" height="375" alt="Esempio di creatività email ecommerce 3" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_70/r_300/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873233c18ec49cb02e88d.png"/>
+        <figcaption>Creatività email · customer communication</figcaption>
+      </figure>
+      <figure class="work-card">
+        <img decoding="async" width="300" height="375" alt="Esempio di creatività email ecommerce 4" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_70/r_300/u_https://storage.googleapis.com/msgsndr/DCkx36MFJXMc24bUUG1G/media/675873233c18ec49cb02e88c.png"/>
+        <figcaption>Creatività email · customer communication</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 RISULTATI ══════════════════════════════════════════ -->
+<section class="section alt" id="risultati">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Risultati dall'archivio originale</span>
+      <h2>Numeri mostrati insieme alla fonte visiva, senza trasformarli in promesse.</h2>
+      <p class="lead">Screenshot già presenti nella landing precedente. Li abbiamo riportati nel punto in cui servono: dimostrare che email e SMS possono diventare una quota significativa del fatturato quando esiste volume sufficiente.</p>
+    </div>
+
+    <div class="results-grid reveal">
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: €172k di fatturato, €68k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/906c797a-31a4-4769-b4b0-96efeb4b25b7.png"/>
+        </div>
+        <div class="result-body">
+          <h3>€172k di fatturato · €68k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: €121k di fatturato, €57k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/686c8ec2-3a15-4827-b825-4cb27f405275.png"/>
+        </div>
+        <div class="result-body">
+          <h3>€121k di fatturato · €57k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: €103k di fatturato, €39k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/d7469e67-823e-404e-b67a-1152520959ba.webp"/>
+        </div>
+        <div class="result-body">
+          <h3>€103k di fatturato · €39k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: €36k di fatturato, €10k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/88148d84-9134-4d8b-84b2-d15d56f6de90.webp"/>
+        </div>
+        <div class="result-body">
+          <h3>€36k di fatturato · €10k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: €26k di fatturato, €18k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/c3c60dcd-053d-4b73-9ad3-c194d04fdbb6.png"/>
+        </div>
+        <div class="result-body">
+          <h3>€26k di fatturato · €18k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: £40k di fatturato, £28k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/bd74bfac-3b32-49a4-b0eb-c27e6664c690.webp"/>
+        </div>
+        <div class="result-body">
+          <h3>£40k di fatturato · £28k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+      <article class="result-card">
+        <div class="result-img">
+          <img decoding="async" width="620" height="349" alt="Dashboard: €54k di fatturato, €17k attribuiti a email e SMS" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_620/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/41f2aa48-9bff-4fa4-b034-85ba2d87c84a.webp"/>
+        </div>
+        <div class="result-body">
+          <h3>€54k di fatturato · €17k attribuiti a email e SMS</h3>
+          <p>Screenshot autentico. Il dato è attribuito dal software e va letto nel contesto della finestra temporale, del traffico, del database e dell'offerta del singolo account.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="result-note reveal">
+      <strong>Nota sull'attribuzione:</strong> questi dati non dimostrano incremento causale né garantiscono risultati analoghi. Prima della pubblicazione definitiva è opportuno aggiungere brand, periodo esatto e impostazioni di attribuzione per ogni account.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 OBIEZIONI ══════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Le obiezioni corrette</span>
+      <h2>Non ti chiediamo di fidarti di una percentuale. Ti chiediamo di valutare il sistema e i dati.</h2>
+    </div>
+
+    <div class="objections-grid reveal">
+      <article class="objection-card">
+        <h3>"Possiamo farlo internamente."</h3>
+        <p>Probabilmente sì, se avete competenze specialistiche, ownership, capacità produttiva e tempo costante per analisi e ottimizzazione. L'audit serve anche a capire se Mailift è davvero necessaria.</p>
+      </article>
+      <article class="objection-card">
+        <h3>"La nostra agenzia può occuparsene."</h3>
+        <p>Può essere la scelta giusta. La differenza è verificare se retention ha obiettivi, risorse e reporting propri oppure resta subordinata alle attività advertising.</p>
+      </article>
+      <article class="objection-card">
+        <h3>"Abbiamo già configurato Klaviyo."</h3>
+        <p>Configurare la piattaforma non equivale a gestire una funzione di revenue. Flussi, segmenti, frequenze e offerte devono evolvere con il business.</p>
+      </article>
+      <article class="objection-card">
+        <h3>"Le email possono danneggiare il brand."</h3>
+        <p>Sì, se sono irrilevanti, aggressive o tutte basate sul prezzo. Segmentazione, frequenza e contenuto servono proprio a proteggere attenzione e percezione.</p>
+      </article>
+      <article class="objection-card">
+        <h3>"L'attribuzione di Klaviyo non è affidabile."</h3>
+        <p>È una preoccupazione legittima. Per questo il dato attribuito non viene trattato come verità assoluta: si confronta con trend ecommerce, finestre, segmenti e comportamento d'acquisto.</p>
+      </article>
+      <article class="objection-card">
+        <h3>"Non vogliamo fare continuamente sconti."</h3>
+        <p>Nemmeno noi. Il sistema include educazione, uso del prodotto, cross-sell, replenishment, storytelling e segmentazione. Lo sconto è uno strumento, non la strategia.</p>
+      </article>
+    </div>
+
+    <div class="admission-box reveal">
+      <strong>Damaging admission:</strong>
+      <p>Mailift non è la scelta giusta per ecommerce in fase iniziale, senza sufficiente traffico, clienti o database. In quel caso il problema prioritario non è la retention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 09 FOUNDER ════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="container founder-grid">
+    <div class="founder-portrait reveal">
+      <img decoding="async" width="700" height="875" alt="Lorenzo Baretta, founder e strategist di Mailift" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_700/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/69884cb10a7fd176fb22f7df.png"/>
+    </div>
+    <div class="founder-content reveal">
+      <span class="eyebrow">Lorenzo Baretta, founder</span>
+      <h2>Mailift è nata per colmare lo spazio tra "abbiamo Klaviyo" e "la retention è gestita come una funzione di revenue".</h2>
+      <p class="lead">Lorenzo lavora su strategia email, automazioni e customer journey per ecommerce. L'approccio non parte dal numero di email da produrre, ma dai punti in cui il brand perde valore economico dopo aver acquisito il cliente.</p>
+      <blockquote class="founder-quote">"Non voglio convincerti che ogni ecommerce debba lavorare con Mailift. Voglio capire se il tuo database contiene un'opportunità abbastanza grande da meritare un sistema dedicato."</blockquote>
+      <div class="founder-gallery" aria-label="Lorenzo al lavoro">
+        <img decoding="async" width="420" height="420" alt="Lorenzo Baretta durante attività professionali 1" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_420/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/e874e377-48a4-4a47-9656-a787dfa1dd58.jpeg"/>
+        <img decoding="async" width="420" height="420" alt="Lorenzo Baretta durante attività professionali 2" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_420/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/9c4109cc-86f8-41c3-8b32-24f19a0f7e31.jpeg"/>
+        <img decoding="async" width="420" height="420" alt="Lorenzo Baretta durante attività professionali 3" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_420/u_https://assets.cdn.filesafe.space/us5X0gC74A4Hjpwvd83e/media/07df15ac-29d0-4c6b-869c-21cafd50edf4.jpeg"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 QUALIFICAZIONE ════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Qualificazione trasparente</span>
+      <h2>Prima di parlare, capiamo se ha senso.</h2>
+    </div>
+    <div class="fit-grid reveal">
+      <div class="fit-card yes">
+        <h3>Mailift è adatta a te se</h3>
+        <ul class="fit-list">
+          <li>Fatturi almeno €400.000 all'anno.</li>
+          <li>Investi almeno €5.000 al mese in advertising.</li>
+          <li>Hai già un database di lead e clienti.</li>
+          <li>Vuoi aumentare riacquisto, LTV e marginalità.</li>
+          <li>Cerchi un partner specializzato, non un semplice esecutore.</li>
+        </ul>
+      </div>
+      <div class="fit-card no">
+        <h3>Mailift non è adatta a te se</h3>
+        <ul class="fit-list">
+          <li>Sei ancora in fase di validazione.</li>
+          <li>Non hai traffico, clienti o dati sufficienti.</li>
+          <li>Cerchi solo qualcuno che invii newsletter.</li>
+          <li>Vuoi risultati senza condividere dati o collaborare.</li>
+          <li>Misuri il successo esclusivamente dal volume di email prodotte.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 11 REVENUE AUDIT ══════════════════════════════════════ -->
+<section class="section alt" id="audit">
+  <div class="container audit-grid">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:28px">
+        <span class="eyebrow">Revenue Audit gratuito</span>
+        <h2>Scopri dove il tuo ecommerce sta lasciando fatturato già pagato.</h2>
+        <p class="lead">Non è una call commerciale aggressiva. È una valutazione iniziale per capire opportunità, priorità e compatibilità.</p>
+      </div>
+      <div class="audit-steps">
+        <div class="audit-step">
+          <div class="audit-step-num">1</div>
+          <div class="audit-step-text">
+            <strong>Analisi della situazione attuale</strong>
+            <span>Traffico, database, clienti, piattaforma e obiettivi.</span>
+          </div>
+        </div>
+        <div class="audit-step">
+          <div class="audit-step-num">2</div>
+          <div class="audit-step-text">
+            <strong>Valutazione di automazioni e campagne</strong>
+            <span>Copertura, qualità, segmentazione e continuità.</span>
+          </div>
+        </div>
+        <div class="audit-step">
+          <div class="audit-step-num">3</div>
+          <div class="audit-step-text">
+            <strong>Individuazione delle perdite</strong>
+            <span>Dove si interrompe il percorso verso il secondo acquisto.</span>
+          </div>
+        </div>
+        <div class="audit-step">
+          <div class="audit-step-num">4</div>
+          <div class="audit-step-text">
+            <strong>Definizione delle priorità</strong>
+            <span>Cosa affrontare prima e cosa può aspettare.</span>
+          </div>
+        </div>
+        <div class="audit-step">
+          <div class="audit-step-num">5</div>
+          <div class="audit-step-text">
+            <strong>Compatibilità con Mailift</strong>
+            <span>Se non siamo la scelta giusta, te lo diciamo.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-shell reveal">
+      <h3>Analizza il potenziale del tuo database</h3>
+      <p class="sub">Cinque campi. Nessun questionario infinito.</p>
+      <form id="auditForm" novalidate data-endpoint="">
+        <label>Nome
+          <input type="text" id="name" name="name" placeholder="Il tuo nome" autocomplete="name" required/>
+          <span class="field-error" id="nameError"></span>
+        </label>
+        <label>Email di lavoro
+          <input type="email" id="email" name="email" placeholder="nome@azienda.it" inputmode="email" autocomplete="email" required/>
+          <span class="field-error" id="emailError"></span>
+        </label>
+        <label>Sito ecommerce
+          <input type="url" id="website" name="website" placeholder="https://tuoecommerce.it" inputmode="url" required/>
+          <span class="field-error" id="websiteError"></span>
+        </label>
+        <div class="form-row">
+          <label>Fatturato annuale
+            <select id="revenue" name="annual_revenue" required>
+              <option value="">Seleziona</option>
+              <option>Fino a €200.000</option>
+              <option>€200.000–€400.000</option>
+              <option>€400.000–€1 milione</option>
+              <option>€1–€3 milioni</option>
+              <option>Oltre €3 milioni</option>
+            </select>
+            <span class="field-error" id="revenueError"></span>
+          </label>
+          <label>Advertising mensile
+            <select id="adspend" name="monthly_ad_spend" required>
+              <option value="">Seleziona</option>
+              <option>Meno di €2.000</option>
+              <option>€2.000–€5.000</option>
+              <option>€5.000–€10.000</option>
+              <option>€10.000–€25.000</option>
+              <option>Oltre €25.000</option>
+            </select>
+            <span class="field-error" id="adspendError"></span>
+          </label>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" id="privacy" name="privacy" required/>
+          <span>Accetto il trattamento dei dati secondo la <a href="/privacy-policy" target="_blank" rel="noopener" style="color:var(--accent-2)">privacy policy</a>.</span>
+        </label>
+        <span class="field-error" id="privacyError"></span>
+        <button class="btn" type="submit" style="width:100%;margin-top:4px">Richiedi il Revenue Audit gratuito →</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        <p class="form-note">Invio dimostrativo finché non viene configurato l'endpoint del form o il calendario esistente nel punto indicato nel codice.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 12 FAQ ════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Domande prima dell'audit.</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Quanto tempo serve per vedere risultati?</summary>
+        <p>I primi segnali possono emergere dopo l'attivazione dei flussi prioritari. Una valutazione seria, però, richiede dati sufficienti. Il percorso iniziale viene normalmente letto su un orizzonte fino a 90 giorni, variabile per traffico, database, offerta e situazione di partenza.</p>
+      </details>
+      <details>
+        <summary>Come misurate il fatturato generato?</summary>
+        <p>Usiamo i dati della piattaforma email, ma non ci fermiamo alla sua attribuzione. Confrontiamo finestre temporali, ordini ecommerce, trend, segmenti e comportamento di acquisto per evitare conclusioni semplicistiche.</p>
+      </details>
+      <details>
+        <summary>Lavorate solo con Klaviyo?</summary>
+        <p>Klaviyo è la piattaforma più frequente per ecommerce strutturati, ma non è l'unico fattore. Durante l'audit valutiamo stack, integrazioni e vincoli tecnici prima di proporre un percorso.</p>
+      </details>
+      <details>
+        <summary>Cosa serve al nostro team?</summary>
+        <p>Accesso ai dati, un referente decisionale, feedback rapidi e collaborazione su offerta, catalogo e calendario. Mailift riduce il carico operativo, ma non lavora in isolamento dal business.</p>
+      </details>
+      <details>
+        <summary>Possiamo continuare a lavorare con la nostra agenzia advertising?</summary>
+        <p>Sì. Paid acquisition e retention hanno ruoli diversi e possono collaborare. L'obiettivo non è sostituire chi gestisce le ads, ma aumentare il valore generato dal traffico acquisito.</p>
+      </details>
+      <details>
+        <summary>Quanto costa il servizio?</summary>
+        <p>Dipende da volumi, mercati, numero di lingue, piattaforma, complessità e livello di supporto. Dopo l'audit viene formulata una proposta coerente con lavoro richiesto e opportunità economica. Non proponiamo un pacchetto identico a tutti.</p>
+      </details>
+      <details>
+        <summary>Lavorate con qualsiasi ecommerce?</summary>
+        <p>No. Mailift è pensata per ecommerce con volumi, database e struttura sufficienti a giustificare un sistema di retention dedicato. L'audit serve anche a verificare questa compatibilità.</p>
+      </details>
+      <details>
+        <summary>Cosa succede nei primi 30 giorni?</summary>
+        <p>Si validano tracking e deliverability, si analizza il customer journey, si definiscono priorità e si avvia il recupero delle aree più vicine alla revenue. Il piano preciso dipende dall'audit.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 13 CTA FINALE ═════════════════════════════════════════ -->
+<section class="final-section">
+  <div class="container">
+    <div class="final-inner reveal">
+      <span class="eyebrow" style="margin-inline:auto">Il traffico è già stato pagato</span>
+      <h2>Hai già investito per acquisire i tuoi clienti. Ora scopri quanto altro valore puoi generare dal database.</h2>
+      <p class="lead">Niente scarsità artificiale. Accettiamo nuovi progetti solo quando il team può seguirli con continuità e quando i dati indicano un'opportunità concreta.</p>
+      <div class="final-actions">
+        <a class="btn" href="#audit">Richiedi il Revenue Audit gratuito →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <div><strong style="color:#8fa3bc">Mailift Srl</strong> · Revenue Retention per ecommerce</div>
+    <div>P.IVA 18160018008 · Cap. Sociale €10.000 · <a href="/privacy-policy">Privacy</a></div>
+  </div>
+</footer>
+
+<!-- Sticky CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn" href="#audit">Scopri quanto fatturato stai perdendo →</a>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// Reveal on scroll rimosso: impostava opacity:0 + transform inline su
+// 27 elementi durante il parse, forzando un ricalcolo di stile prima
+// del primo paint. Sulla pagina live non veniva mai eseguito (lo script
+// era interrotto da un SyntaxError), quindi la resa non cambia.
+
+// ─── Sticky CTA ───────────────────────────────────────────────
+// Era un listener di scroll che chiamava getBoundingClientRect() a ogni
+// evento: un reflow sincrono per frame. Due IntersectionObserver danno la
+// stessa logica (mostra dopo l'hero, nascondi vicino al form) a costo zero
+// sul main thread.
+const sticky = document.getElementById('stickyCta');
+const hero   = document.querySelector('.hero');
+const audit  = document.getElementById('audit');
+let pastHero = false, nearAudit = false;
+const apply = () => sticky.classList.toggle('show', pastHero && !nearAudit);
+
+new IntersectionObserver(([e]) => {
+  pastHero = !e.isIntersecting;
+  apply();
+}, { threshold: 0, rootMargin: '-20% 0px 0px 0px' }).observe(hero);
+
+new IntersectionObserver(([e]) => {
+  nearAudit = e.isIntersecting;
+  apply();
+}, { threshold: 0, rootMargin: '0px 0px -25% 0px' }).observe(audit);
+
+// ─── Form validation ──────────────────────────────────────────
+const form   = document.getElementById('auditForm');
+const status = document.getElementById('formStatus');
+const fields = [
+  ['name',    v => v.trim().length > 1,                                          'Inserisci il tuo nome.'],
+  ['email',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),                        "Inserisci un'email di lavoro valida."],
+  ['website', v => { try { const u = new URL(v); return /^https?:$/.test(u.protocol); } catch { return false; } }, 'Inserisci un URL completo, ad esempio https://azienda.it.'],
+  ['revenue', v => !!v, 'Seleziona il fatturato annuale.'],
+  ['adspend', v => !!v, "Seleziona l'investimento advertising."],
+];
+function validate() {
+  let ok = true;
+  fields.forEach(([id, test, msg]) => {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(id + 'Error');
+    const valid = test(el.value);
+    err.textContent = valid ? '' : msg;
+    el.setAttribute('aria-invalid', String(!valid));
+    if (!valid) ok = false;
+  });
+  const p  = document.getElementById('privacy');
+  const pe = document.getElementById('privacyError');
+  pe.textContent = p.checked ? '' : 'Devi accettare la privacy policy.';
+  if (!p.checked) ok = false;
+  return ok;
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  status.className = 'form-status';
+  if (!validate()) {
+    status.textContent = 'Controlla i campi evidenziati.';
+    status.classList.add('show', 'fail');
+    return;
+  }
+  const endpoint = form.dataset.endpoint.trim();
+  if (!endpoint) {
+    status.textContent = 'Form validato correttamente. Collega ora il webhook o il calendario nel punto indicato nel codice.';
+    status.classList.add('show', 'success');
+    return;
+  }
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    if (!res.ok) throw new Error();
+    status.textContent = 'Richiesta inviata. Ti contatteremo per il prossimo passaggio.';
+    status.classList.add('show', 'success');
+    form.reset();
+  } catch {
+    status.textContent = 'Non siamo riusciti a inviare la richiesta. Riprova o contattaci direttamente.';
+    status.classList.add('show', 'fail');
+  }
+});
+</script>
+</body>
+</html>

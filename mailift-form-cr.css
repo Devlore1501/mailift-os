@@ -1,0 +1,332 @@
+/* Mailift — GoHighLevel survey/form skin
+   Incollare in Sites > Forms/Surveys > Custom CSS, dopo il CSS nativo. */
+
+:root {
+  --mailift-ink: #0b1220;
+  --mailift-text: #344054;
+  --mailift-muted: #667085;
+  --mailift-line: #d0d5dd;
+  --mailift-surface: #ffffff;
+  --mailift-soft: #f4f7ff;
+  --mailift-blue: #155eef;
+  --mailift-blue-dark: #0b4bd4;
+  --mailift-blue-ring: rgba(21, 94, 239, 0.18);
+  --mailift-danger: #d92d20;
+  --mailift-radius: 14px;
+}
+
+html,
+body {
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--mailift-text) !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+#_builder-form {
+  width: 100% !important;
+  max-width: 680px !important;
+  margin-inline: auto !important;
+  color: var(--mailift-text) !important;
+}
+
+#_builder-form *,
+#_builder-form *::before,
+#_builder-form *::after {
+  box-sizing: border-box;
+}
+
+/* Domande: gerarchia netta, leggibile e coerente con mailift.com */
+#_builder-form h1,
+#_builder-form h2,
+#_builder-form h3,
+#_builder-form .text-element h1,
+#_builder-form .text-element h2,
+#_builder-form .text-element h3 {
+  margin: 0 0 12px !important;
+  color: var(--mailift-ink) !important;
+  font-family: inherit !important;
+  font-size: clamp(24px, 4vw, 34px) !important;
+  font-weight: 750 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+}
+
+#_builder-form h1 *,
+#_builder-form h2 *,
+#_builder-form h3 * {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+#_builder-form p,
+#_builder-form .text-element p {
+  color: var(--mailift-muted) !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+#_builder-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--mailift-ink) !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+}
+
+#_builder-form .form-builder--item {
+  margin-bottom: 18px !important;
+}
+
+/* Campi: 52px evita zoom iOS e aumenta la facilità di compilazione */
+#_builder-form input[type="text"],
+#_builder-form input[type="email"],
+#_builder-form input[type="tel"],
+#_builder-form input[type="number"],
+#_builder-form input[type="url"],
+#_builder-form select,
+#_builder-form textarea,
+#_builder-form .date-picker-custom-style,
+#_builder-form .multiselect__tags {
+  width: 100% !important;
+  min-height: 52px !important;
+  padding: 13px 15px !important;
+  border: 1.5px solid var(--mailift-line) !important;
+  border-radius: 12px !important;
+  outline: 0 !important;
+  background: var(--mailift-surface) !important;
+  color: var(--mailift-ink) !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05) !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+#_builder-form textarea {
+  min-height: 120px !important;
+  resize: vertical;
+}
+
+#_builder-form .iti {
+  width: 100% !important;
+}
+
+#_builder-form .iti input[type="tel"] {
+  padding-left: 52px !important;
+}
+
+#_builder-form input::placeholder,
+#_builder-form textarea::placeholder,
+#_builder-form .multiselect__placeholder {
+  color: #98a2b3 !important;
+  opacity: 1 !important;
+}
+
+#_builder-form input:hover,
+#_builder-form select:hover,
+#_builder-form textarea:hover,
+#_builder-form .multiselect__tags:hover {
+  border-color: #84adff !important;
+}
+
+#_builder-form input:focus,
+#_builder-form input:focus-visible,
+#_builder-form select:focus,
+#_builder-form select:focus-visible,
+#_builder-form textarea:focus,
+#_builder-form textarea:focus-visible,
+#_builder-form .multiselect__tags:focus-within {
+  border-color: var(--mailift-blue) !important;
+  box-shadow: 0 0 0 4px var(--mailift-blue-ring) !important;
+}
+
+/* Risposte a scelta: l'intera card diventa il target visivo/tattile */
+#_builder-form .bubble-container,
+#_builder-form .bubble-checkbox-container,
+#_builder-form .option-radio-bubble label {
+  min-height: 54px !important;
+  margin: 0 0 10px !important;
+  padding: 14px 16px !important;
+  border: 1.5px solid var(--mailift-line) !important;
+  border-radius: var(--mailift-radius) !important;
+  background: var(--mailift-surface) !important;
+  color: var(--mailift-ink) !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+  cursor: pointer !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+}
+
+#_builder-form .bubble-label,
+#_builder-form .bubble-checkbox-label {
+  background: transparent !important;
+  color: var(--mailift-ink) !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+@media (hover: hover) {
+  #_builder-form .bubble-container:hover,
+  #_builder-form .bubble-checkbox-container:hover,
+  #_builder-form .option-radio-bubble label:hover {
+    transform: translateY(-1px);
+    border-color: var(--mailift-blue) !important;
+    box-shadow: 0 6px 18px rgba(21, 94, 239, 0.12) !important;
+  }
+}
+
+#_builder-form .bubble-container:has(input:checked),
+#_builder-form .bubble-checkbox-container:has(input:checked),
+#_builder-form .option-radio-bubble input:checked + label {
+  border-color: var(--mailift-blue) !important;
+  background: var(--mailift-soft) !important;
+  box-shadow: 0 0 0 3px var(--mailift-blue-ring) !important;
+}
+
+#_builder-form input[type="checkbox"],
+#_builder-form input[type="radio"] {
+  flex: 0 0 auto;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 10px 0 0 !important;
+  accent-color: var(--mailift-blue) !important;
+  cursor: pointer !important;
+}
+
+/* Progress: sottile, rassicurante, senza rubare attenzione */
+#_builder-form .progress-outer,
+#_builder-form .ghl-progress-bar-background {
+  height: 7px !important;
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  background: #e8eefc !important;
+  box-shadow: none !important;
+}
+
+#_builder-form .progress-inner,
+#_builder-form .ghl-progress-bar-inner {
+  height: 100% !important;
+  border-radius: inherit !important;
+  background: linear-gradient(90deg, var(--mailift-blue), #4f83ff) !important;
+  box-shadow: none !important;
+}
+
+/* CTA: alta prominenza e target minimo accessibile */
+#_builder-form button[type="submit"],
+#_builder-form .ghl-button,
+#_builder-form .form-builder--btn-submit,
+#_builder-form .btn-submit,
+#_builder-form button.btn,
+#_builder-form input[type="submit"] {
+  min-width: 160px !important;
+  min-height: 54px !important;
+  padding: 14px 24px !important;
+  border: 1px solid var(--mailift-blue) !important;
+  border-radius: 12px !important;
+  background: var(--mailift-blue) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(21, 94, 239, 0.25) !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  cursor: pointer !important;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+@media (hover: hover) {
+  #_builder-form button[type="submit"]:hover,
+  #_builder-form .ghl-button:hover,
+  #_builder-form .form-builder--btn-submit:hover,
+  #_builder-form .btn-submit:hover,
+  #_builder-form button.btn:hover,
+  #_builder-form input[type="submit"]:hover {
+    transform: translateY(-1px);
+    background: var(--mailift-blue-dark) !important;
+    box-shadow: 0 10px 26px rgba(21, 94, 239, 0.32) !important;
+  }
+}
+
+#_builder-form button:focus-visible,
+#_builder-form input[type="submit"]:focus-visible,
+#_builder-form a:focus-visible {
+  outline: 3px solid rgba(21, 94, 239, 0.35) !important;
+  outline-offset: 3px !important;
+}
+
+#_builder-form button:disabled,
+#_builder-form input[type="submit"]:disabled {
+  transform: none !important;
+  opacity: 0.58 !important;
+  cursor: not-allowed !important;
+}
+
+#_builder-form .ghl-footer,
+#_builder-form .form-builder--footer {
+  gap: 12px !important;
+  padding-top: 16px !important;
+}
+
+#_builder-form a {
+  color: var(--mailift-blue) !important;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+#_builder-form .error,
+#_builder-form .error-message,
+#_builder-form .card-el-error-msg,
+#_builder-form .generic-error-message {
+  color: var(--mailift-danger) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 600px) {
+  #_builder-form {
+    max-width: none !important;
+    padding-inline: 4px !important;
+  }
+
+  #_builder-form h1,
+  #_builder-form h2,
+  #_builder-form h3,
+  #_builder-form .text-element h1,
+  #_builder-form .text-element h2,
+  #_builder-form .text-element h3 {
+    font-size: 26px !important;
+  }
+
+  #_builder-form .bubble-container,
+  #_builder-form .bubble-checkbox-container,
+  #_builder-form .option-radio-bubble label {
+    min-height: 56px !important;
+    padding: 14px !important;
+  }
+
+  #_builder-form button[type="submit"],
+  #_builder-form .ghl-button,
+  #_builder-form .form-builder--btn-submit,
+  #_builder-form .btn-submit,
+  #_builder-form button.btn,
+  #_builder-form input[type="submit"] {
+    width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #_builder-form *,
+  #_builder-form *::before,
+  #_builder-form *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

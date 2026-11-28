@@ -35,7 +35,7 @@ const PER_CHI_FIELD_ID = '7vu3LbWcBBphr9Q4LiOE';
 const FATTURATO_FIELD_ID = 'bW87MPPTFNr51QBtNZmG';
 // Fonte di verità delle fasce: revenueOptions del quiz (EmailMarketingSurvey.tsx).
 // Il quiz squalifica sotto i 10k → landing e GHL usano la stessa soglia e le stesse etichette.
-const FATTURATO_SOTTO_SOGLIA = 'Meno di 10.000€/mese';
+const FATTURATO_SOTTO_SOGLIA = 'Meno di 15.000€/mese';
 
 // Attribuzione. NOTA: `attributionSource` NON è scrivibile via API — GHL lo popola
 // solo col proprio tracciamento e ignora in silenzio quello che gli mandi (verificato).

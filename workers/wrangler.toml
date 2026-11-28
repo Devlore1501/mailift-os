@@ -1,0 +1,12 @@
+name = "ghl-form-proxy"
+main = "ghl-form-proxy.js"
+compatibility_date = "2025-07-01"
+
+# I segreti NON vanno qui. Impostali con:
+#   wrangler secret put GHL_API_KEY       # pit-... (scope contacts.write)
+#   wrangler secret put GHL_LOCATION_ID   # ID location GHL Mailift
+#
+# Deploy:
+#   cd workers && wrangler deploy
+# Otterrai un URL tipo: https://ghl-form-proxy.<sottodominio>.workers.dev
+# Quel URL va incollato in landing/optin-calcolatore.html (costante PROXY).
