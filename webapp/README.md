@@ -81,7 +81,7 @@ L'immagine (`webapp/Dockerfile`, build dalla root del repo) contiene frontend bu
 **Deploy su Railway** (scelto il 28/11/2026, `railway.json` nella root del repo):
 1. Nel progetto Railway che c'e' gia': New → GitHub Repo → `mailift-os`, branch `backoffice`. Il build usa `webapp/Dockerfile` (lo legge da `railway.json`).
 2. Sul servizio: Volume montato su `/data`; una sola replica.
-3. Variabili (le inserisce Lorenzo nella dashboard, mai nel repo):
+3. Variabili (le inserisce Lorenzo nella dashboard, mai nel repo). Le prepara `tools/railway_env.py`: `fic-pair` crea token FiC solo per il server, `build` scrive `~/.secrets/mailift/railway.env` da incollare nel Raw Editor (poi va cancellato). A mano resta solo `WEBAPP_PASSWORD`:
    - `RAILWAY_RUN_UID=0` (il volume e' di root, l'immagine gira come utente `app`)
    - `WEBAPP_PASSWORD`, `WEBAPP_SECRET`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL=claude-opus-5-5`
    - `FIC_CLIENT_ID`, `FIC_CLIENT_SECRET`, `FIC_ACCESS_TOKEN`, `FIC_REFRESH_TOKEN`, `FIC_COMPANY_ID=1484061`
