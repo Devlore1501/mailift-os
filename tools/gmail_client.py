@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCOPES = [
     "https://www.googleapis.com/auth/gmail.modify",
     "https://www.googleapis.com/auth/gmail.send",
+    # Drive completo: serve per scrivere nella cartella gia' esistente del commercialista
+    "https://www.googleapis.com/auth/drive",
 ]
 
 
@@ -236,3 +238,17 @@ def send_email(service, to: str, subject: str, body: str, content_type: str = "t
     raw = base64.urlsafe_b64encode(msg.as_bytes()).decode("ascii")
     sent = service.users().messages().send(userId="me", body={"raw": raw}).execute()
     return sent.get("id", "")
+
+
+def create_draft(service, to: str, subject: str, body: str, content_type: str = "text/plain") -> str:
+    """Crea una BOZZA (non invia) nell'account autenticato. Ritorna il draftId.
+
+    Coperto dallo scope gmail.modify già richiesto. Usato dal follow-up post-call:
+    Lorenzo rilegge e invia a mano da Gmail.
+    """
+    msg = MIMEText(body, "plain" if content_type == "text/plain" else "html", "utf-8")
+    msg["to"] = to
+    msg["subject"] = subject
+    raw = base64.urlsafe_b64encode(msg.as_bytes()).decode("ascii")
+    draft = service.users().drafts().create(userId="me", body={"message": {"raw": raw}}).execute()
+    return draft.get("id", "")
