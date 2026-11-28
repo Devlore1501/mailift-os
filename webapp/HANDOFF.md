@@ -24,7 +24,7 @@ Portare online la webapp autofatture: Lorenzo deve poter fare il ciclo mensile d
 | Dockerfile + `render.yaml` | Scritti, **build Docker mai eseguita** (Docker non installato sul Mac) |
 | Deploy online | **Non fatto, rimandato**: serve account Render di Lorenzo. Non serve per il giro mensile |
 | Token FiC dedicato al server | **Da generare** (solo se si va online) |
-| Token Gmail personale | **Scaduto** (`invalid_grant`), da rinnovare |
+| Token Gmail personale | Rinnovato il 28/11/2026, funzionante (personal e business) |
 | `WEBAPP_PASSWORD` | Non impostata (serve solo online) |
 
 ### Test già passati (19/11)
