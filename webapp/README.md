@@ -30,9 +30,17 @@ cd webapp/frontend && npm run build
 cd ../backend && WEBAPP_PASSWORD=... ../../.venv/bin/uvicorn app.main:app --port 8000
 ```
 
+## Da dove arriva l'estratto ogni mese
+
+Dal 3 del mese launchd lancia `tools/monthly_autofatture.py`, che scarica i
+movimenti del mese scorso da Revolut in `inbox/revolut_YYYY-MM.csv`, prepara il
+piano in `.tmp/autofatture_piano_YYYY-MM.md` e lo manda su Telegram. **Non crea
+niente su FiC.** Dopo aver letto il piano si carica quel CSV qui e si prosegue
+dal passo 1. Dettagli in [workflows/emit_autofatture.md](../workflows/emit_autofatture.md).
+
 ## Flusso utente
 
-1. **Upload**: CSV/XLSX/PDF dell'estratto Revolut (anche il PDF italiano multi-conto). Max 20 MB.
+1. **Upload**: CSV di `monthly_autofatture` / `revolut_client`, export CSV/XLSX o PDF dell'estratto Revolut (anche il PDF italiano multi-conto). Max 20 MB.
 2. **Elaborazione**:
    - parsing, con controllo della **catena dei saldi** (se un importo e' letto male il run si ferma prima della classificazione, che e' a pagamento)
    - esclusione deterministica di **giroconti** tra conti propri e **addebiti rimborsati** per intero (`tools/autofatture_prep.py`)
@@ -171,7 +179,7 @@ python tools/fic_device_setup.py
 ### `classify` job va in error con `credit_balance too low`
 Anthropic credits esausti. Due opzioni:
 1. Acquista credits su [console.anthropic.com](https://console.anthropic.com) → Billing (è distinto da claude.ai — i credit Max non si travasano)
-2. Passa al modello economico: `ANTHROPIC_MODEL=claude-haiku-4-5-20251001` nel `.env`. Costa ~30x meno di Opus 4.6, sufficiente per classify.
+2. Passa a un modello piu' economico con `ANTHROPIC_MODEL` nel `.env` (es. `claude-haiku-5-5`). Il default e' `claude-opus-5-5`.
 
 ### `verify-suppliers` step non trova fornitori
 - Controlla `/api/health` → `gmail_tokens_ok.{personal,business}` devono essere `true`

@@ -68,14 +68,13 @@ lanciare **una volta sola** per generare il token in `tokens/`.
 |---|---|
 | `inbox_triage.py` | Triage inbox → priorità e categorie |
 | `classify_emails.py` | Classificatore email |
-| `process_inbox.sh` | Wrapper shell del triage |
 
 ## Amministrazione, fatture, banca
 | Script | Cosa fa |
 |---|---|
 | `fic_client.py` | Client Fatture in Cloud (`fic_device_setup.py` una volta) |
 | `run_autofatture.py` | Esecuzione autofatture TD17/18/19 |
-| `monthly_autofatture.py` | Ciclo mensile autofatture |
+| `monthly_autofatture.py` | Piano mensile autofatture da Revolut, non crea nulla (launchd: `launchd/install.sh`) |
 | `fix_autofatture_vat.py` | Correzione IVA su autofatture |
 | `parse_bank_statement.py` | Parsing estratti conto da `inbox/` |
 | `classify_transactions.py` | Classificazione movimenti bancari |

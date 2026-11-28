@@ -307,6 +307,11 @@ def parse_tabular(path: Path) -> list[dict[str, Any]]:
     debit_col = find("dare", "uscite", "debit", "addebiti")
     credit_col = find("avere", "entrate", "credit", "accrediti")
     currency_col = find("payment currency", "divisa", "valuta", "currency")
+    # Solo match esatto: serve ad autofatture_prep per riconoscere i giroconti
+    # ("To EUR LOD operativo" quando esiste il conto "EUR LOD operativo").
+    # Presente nell'export CSV di Revolut e nel CSV di revolut_client.
+    account_col = cols.get("account")
+    id_col = cols.get("id")
 
     rows: list[dict[str, Any]] = []
     for _, r in df.iterrows():
@@ -348,13 +353,18 @@ def parse_tabular(path: Path) -> list[dict[str, Any]]:
         desc = str(r[desc_col]) if desc_col and pd.notna(r[desc_col]) else raw_line
         currency = str(r[currency_col]) if currency_col and pd.notna(r[currency_col]) else "EUR"
 
-        rows.append({
+        row = {
             "date": d,
             "amount": amount,
             "currency": currency.strip().upper()[:3] or "EUR",
             "description": desc.strip(),
             "raw": raw_line,
-        })
+        }
+        if account_col and pd.notna(r[account_col]):
+            row["account"] = str(r[account_col]).strip()
+        if id_col and pd.notna(r[id_col]):
+            row["id"] = str(r[id_col]).strip()
+        rows.append(row)
     return rows
 
 

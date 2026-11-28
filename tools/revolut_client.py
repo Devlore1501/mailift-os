@@ -2,7 +2,8 @@
 Client per Revolut Business API v1.
 
 Scarica le transazioni di un mese e le salva come CSV compatibile con
-parse_bank_statement.parse_tabular (colonne: date, description, amount, currency).
+parse_bank_statement.parse_tabular (colonne: date, description, amount, currency,
+account, type, id).
 
 Configurazione richiesta nel .env:
     REVOLUT_API_KEY=<production token>     # Settings > APIs > Add access token
@@ -13,7 +14,7 @@ from __future__ import annotations
 
 import csv
 import os
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -77,108 +78,183 @@ def _refresh_token(client_id: str, refresh_token: str) -> str:
     return new_access
 
 
-def get_transactions(
-    from_dt: datetime,
-    to_dt: datetime,
-    tx_type: str | None = None,
-    state: str = "completed",
-) -> list[dict[str, Any]]:
-    """Scarica le transazioni da Revolut Business API.
-
-    Returns:
-        Lista di transazioni normalizzate pronte per parse_bank_statement:
-        [{"date": "2026-05-01", "amount": -49.99, "currency": "EUR",
-          "description": "Google Ireland Limited", "id": "..."}]
-    """
+def _api_get(path: str, params: dict[str, Any] | None = None) -> Any:
+    """GET autenticato su Revolut Business, con un refresh del token su 401."""
     client_id, access_token, refresh_token = _load_credentials()
 
-    params: dict[str, Any] = {
-        "from": from_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-        "to": to_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-        "count": MAX_COUNT,
-    }
-    if tx_type:
-        params["type"] = tx_type
-
-    def _do_request(token: str):
+    def _do(token: str):
         return requests.get(
-            f"{REVOLUT_API_BASE}/transactions",
+            f"{REVOLUT_API_BASE}{path}",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
             params=params,
             timeout=30,
         )
 
-    resp = _do_request(access_token)
+    resp = _do(access_token)
     if resp.status_code == 401 and refresh_token:
         # Token scaduto: rinnova e riprova una volta
-        access_token = _refresh_token(client_id, refresh_token)
-        resp = _do_request(access_token)
+        resp = _do(_refresh_token(client_id, refresh_token))
     if resp.status_code == 401:
         raise RuntimeError(
             "Revolut API: 401 Unauthorized. Riesegui: python tools/revolut_oauth_setup.py"
         )
     if resp.status_code >= 400:
         raise RuntimeError(f"Revolut API: {resp.status_code} {resp.text}")
+    return resp.json()
 
-    raw_transactions: list[dict] = resp.json()
+
+def get_account_names() -> dict[str, str]:
+    """account_id -> nome come nell'export CSV di Revolut ("EUR Main")."""
+    names: dict[str, str] = {}
+    for a in _api_get("/accounts"):
+        cur = (a.get("currency") or "").upper()
+        names[a["id"]] = f"{cur} {a.get('name') or 'conto'}".strip()
+    return names
+
+
+def _fetch_raw(from_dt: datetime, to_dt: datetime, tx_type: str | None) -> list[dict]:
+    """Scarica tutte le transazioni del periodo, pagina per pagina.
+
+    L'API restituisce al massimo MAX_COUNT righe, dalla piu' recente: se la
+    pagina e' piena si riparte con `to` = created_at dell'ultima riga.
+    """
+    seen: set[str] = set()
+    out: list[dict] = []
+    to_param = to_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    while True:
+        params: dict[str, Any] = {
+            "from": from_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "to": to_param,
+            "count": MAX_COUNT,
+        }
+        if tx_type:
+            params["type"] = tx_type
+        page = _api_get("/transactions", params)
+        fresh = [t for t in page if t.get("id") not in seen]
+        for t in fresh:
+            seen.add(t["id"])
+        out.extend(fresh)
+        if len(page) < MAX_COUNT or not fresh:
+            return out
+        to_param = page[-1]["created_at"]
+
+
+def get_transactions(
+    from_dt: datetime,
+    to_dt: datetime,
+    tx_type: str | None = None,
+    state: str = "completed",
+) -> list[dict[str, Any]]:
+    """Scarica le transazioni da Revolut Business API, una riga per ogni leg.
+
+    Gli importi stanno nei `legs` (uno per conto toccato), non al primo
+    livello: un giroconto tra conti propri ha due leg, -X sul conto di
+    partenza e +X su quello di arrivo, come nell'export CSV di Revolut.
+    `account` usa lo stesso nome dell'export ("EUR Main"), cosi'
+    autofatture_prep riconosce i giroconti ("To EUR LOD operativo").
+
+    Returns:
+        [{"id", "date", "amount", "currency", "description", "account", "type"}]
+        ordinate dalla piu' recente, come l'export.
+    """
+    accounts = get_account_names()
+    # L'API filtra per created_at, ma la data del movimento e' completed_at
+    # (come nell'export). Si scarica con margine e si filtra dopo: un addebito
+    # creato il 30/09 e completato l'01/10 appartiene a ottobre.
+    margin = timedelta(days=7)
+    raw = [t for t in _fetch_raw(from_dt - margin, to_dt + margin, tx_type)
+           if not state or t.get("state") == state]
+    lo, hi = from_dt.date().isoformat(), to_dt.date().isoformat()
+    by_id = {t["id"]: t for t in raw}
+
+    def _leg_desc(tx: dict, leg: dict) -> str:
+        # Per le carte si usa il descrittore completo, come nell'estratto PDF
+        # ("Paddle.net* Emergentl1", non "Emergent"): il classificatore e' tarato su quello.
+        merchant = tx.get("merchant") or {}
+        desc = (merchant.get("full_name") or leg.get("description") or merchant.get("name")
+                or tx.get("reference") or "").strip()
+        if tx.get("type") == "charge":
+            # Commissioni del piano Revolut: l'API scrive solo "Company Pro plan fee"
+            desc = f"Commissione Revolut Business • {desc}"
+        return desc
 
     normalized: list[dict[str, Any]] = []
-    for tx in raw_transactions:
-        # Filtra per stato
-        if state and tx.get("state") != state:
-            continue
-
-        # Data: usa completed_at se disponibile, altrimenti created_at
+    for tx in raw:
+        # Data: completed_at (come "Date completed" dell'export), altrimenti created_at
         raw_date = tx.get("completed_at") or tx.get("created_at") or ""
         try:
-            tx_date = datetime.fromisoformat(
-                raw_date.replace("Z", "+00:00")
-            ).date().isoformat()
+            tx_date = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).date().isoformat()
         except (ValueError, AttributeError):
             continue
-
-        amount = tx.get("amount")
-        if amount is None:
+        if not lo <= tx_date <= hi:
             continue
-        amount = float(amount)
 
-        # Descrizione: preferisci merchant.name se card_payment, altrimenti description
         merchant = tx.get("merchant") or {}
-        description = (
-            merchant.get("name")
-            or tx.get("description")
-            or tx.get("counterparty", {}).get("name")
-            or ""
-        ).strip()
-        # Aggiungi paese merchant se disponibile (aiuta il classificatore)
-        merchant_country = merchant.get("country", "")
-        if merchant_country:
-            description = f"{description} [{merchant_country}]"
+        for leg in tx.get("legs") or []:
+            if leg.get("amount") is None:
+                continue
+            description = _leg_desc(tx, leg)
+            # Rimborso: riusa la descrizione dell'addebito originale, cosi'
+            # autofatture_prep lo abbina anche quando Revolut scrive il nome
+            # diversamente ("OpusClip" vs "Refund from Opus Clip").
+            orig = by_id.get(tx.get("related_transaction_id") or "")
+            if tx.get("type") == "card_refund" and orig and orig.get("legs"):
+                description = f"Refund from {_leg_desc(orig, orig['legs'][0])}"
+            elif merchant.get("country") and tx.get("type") == "card_payment":
+                # Il paese dell'esercente aiuta il classificatore
+                description = f"{description} [{merchant['country']}]"
+            # Come "Totale" dell'estratto PDF: la commissione di cambio Revolut
+            # e' compresa nell'addebito (Skool $99 -> 88,48 + 0,88 = 89,36).
+            # Cosi' gli importi coincidono con le autofatture emesse dal PDF.
+            amount = float(leg["amount"])
+            fee = float(leg.get("fee") or 0)
+            if amount < 0:
+                amount = round(amount - fee, 2)
+            normalized.append({
+                "id": tx.get("id", ""),
+                "date": tx_date,
+                "completed_at": raw_date,
+                "amount": amount,
+                "currency": (leg.get("currency") or "EUR").upper()[:3],
+                "description": description,
+                "account": accounts.get(leg.get("account_id"), ""),
+                "type": tx.get("type", ""),
+            })
 
-        normalized.append({
-            "id": tx.get("id", ""),
-            "date": tx_date,
-            "amount": amount,
-            "currency": (tx.get("currency") or "EUR").upper()[:3],
-            "description": description,
-            "type": tx.get("type", ""),
-        })
-
+    normalized.sort(key=lambda t: t["completed_at"], reverse=True)
     return normalized
+
+
+MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
+           "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+
+def month_label(month_key: str) -> str:
+    """"2026-10" -> "ottobre 2026"."""
+    y, m = month_key.split("-")
+    return f"{MESI_IT[int(m) - 1]} {y}"
+
+
+def previous_month_key(today: date | None = None) -> str:
+    today = today or date.today()
+    last_of_prev = today.replace(day=1) - timedelta(days=1)
+    return last_of_prev.strftime("%Y-%m")
+
+
+def get_month_range(month_key: str) -> tuple[datetime, datetime]:
+    """(from_dt, to_dt) del mese "YYYY-MM", 00:00 - 23:59:59 UTC."""
+    y, m = (int(x) for x in month_key.split("-"))
+    first = date(y, m, 1)
+    last = (first.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    return (
+        datetime(first.year, first.month, 1, 0, 0, 0, tzinfo=timezone.utc),
+        datetime(last.year, last.month, last.day, 23, 59, 59, tzinfo=timezone.utc),
+    )
 
 
 def get_previous_month_range() -> tuple[datetime, datetime]:
     """Ritorna (from_dt, to_dt) per il mese precedente, 00:00-23:59:59 UTC."""
-    today = date.today()
-    # Primo giorno del mese corrente
-    first_of_current = today.replace(day=1)
-    # Ultimo giorno del mese precedente
-    last_of_prev = first_of_current - __import__("datetime").timedelta(days=1)
-    first_of_prev = last_of_prev.replace(day=1)
-
-    from_dt = datetime(first_of_prev.year, first_of_prev.month, 1, 0, 0, 0, tzinfo=timezone.utc)
-    to_dt = datetime(last_of_prev.year, last_of_prev.month, last_of_prev.day, 23, 59, 59, tzinfo=timezone.utc)
-    return from_dt, to_dt
+    return get_month_range(previous_month_key())
 
 
 def save_to_csv(transactions: list[dict[str, Any]], path: Path) -> Path:
@@ -187,7 +263,7 @@ def save_to_csv(transactions: list[dict[str, Any]], path: Path) -> Path:
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
             f,
-            fieldnames=["date", "description", "amount", "currency"],
+            fieldnames=["date", "description", "amount", "currency", "account", "type", "id"],
             extrasaction="ignore",
         )
         writer.writeheader()
@@ -195,28 +271,29 @@ def save_to_csv(transactions: list[dict[str, Any]], path: Path) -> Path:
     return path
 
 
-def download_previous_month(inbox_dir: Path | None = None) -> tuple[Path, str]:
-    """Entry point principale: scarica il mese scorso e salva il CSV in inbox/.
+def download_month(month_key: str, inbox_dir: Path | None = None) -> tuple[Path, str]:
+    """Scarica il mese "YYYY-MM" e salva il CSV in inbox/revolut_YYYY-MM.csv.
 
-    Returns:
-        (path_csv, month_label) — es. (Path("inbox/revolut_2026-05.csv"), "maggio 2026")
+    Il CSV si carica cosi' com'e' anche nella webapp.
     """
     if inbox_dir is None:
         inbox_dir = ROOT / "inbox"
+    from_dt, to_dt = get_month_range(month_key)
+    csv_path = inbox_dir / f"revolut_{month_key}.csv"
 
-    from_dt, to_dt = get_previous_month_range()
-    month_label = from_dt.strftime("%B %Y")  # es. "maggio 2026"
-    filename = f"revolut_{from_dt.strftime('%Y-%m')}.csv"
-    csv_path = inbox_dir / filename
-
-    print(f"[revolut] Scaricando transazioni {from_dt.date()} → {to_dt.date()}...")
+    print(f"[revolut] Scaricando transazioni {from_dt.date()} -> {to_dt.date()}...")
     txs = get_transactions(from_dt, to_dt)
     outflows = [t for t in txs if t["amount"] < 0]
-    print(f"[revolut] {len(txs)} transazioni totali, {len(outflows)} in uscita.")
+    print(f"[revolut] {len(txs)} movimenti, {len(outflows)} in uscita.")
 
     save_to_csv(txs, csv_path)
     print(f"[revolut] Salvato: {csv_path}")
-    return csv_path, month_label
+    return csv_path, month_label(month_key)
+
+
+def download_previous_month(inbox_dir: Path | None = None) -> tuple[Path, str]:
+    """Scarica il mese scorso. Ritorna (path_csv, "maggio 2026")."""
+    return download_month(previous_month_key(), inbox_dir)
 
 
 if __name__ == "__main__":

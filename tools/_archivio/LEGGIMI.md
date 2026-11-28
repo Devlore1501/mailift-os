@@ -11,3 +11,4 @@ Per riusarne uno, rimettilo in `tools/` (gli import puntano a `tools/`).
 | `fb_restore_archived.py` | Ripristino una tantum di annunci archiviati |
 | `swap_images_and_live.py`, `watch_unblock_swap.py` | Coppia usa e getta per cambiare le immagini degli annunci |
 | `simula_creative.py`, `simula_visitatori.py` | Simulazioni di test |
+| `process_inbox.sh` | Archiviato il 28/11/2026: creava autofatture reali su FiC da ogni file in `inbox/`, senza controllo duplicati. Sostituito da `monthly_autofatture.py` (solo piano) + webapp |

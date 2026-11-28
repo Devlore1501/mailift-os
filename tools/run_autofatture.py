@@ -25,6 +25,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from parse_bank_statement import parse_statement
+from autofatture_prep import prepare
 from classify_transactions import classify
 from fic_client import AutofatturaInput, AutofatturaLine, FicClient
 
@@ -127,8 +128,14 @@ def main() -> int:
 
     print(f"[1/4] Parsing {args.statement}...")
     transactions = parse_statement(args.statement)
-    outflows = [t for t in transactions if t["amount"] < 0]
-    print(f"      {len(transactions)} movimenti totali, {len(outflows)} in uscita")
+    # Come la webapp: via giroconti tra conti propri e addebiti rimborsati per intero
+    prep = prepare(transactions)
+    outflows = prep["outflows"]
+    print(f"      {len(transactions)} movimenti totali, {len(outflows)} addebiti da classificare "
+          f"({len(prep['excluded'])} esclusi tra giroconti e rimborsi)")
+    for r in prep["orphan_refunds"]:
+        print(f"      ! rimborso senza addebito: {r['date']} {r['amount']:.2f} {r['description'][:50]} "
+              "(nota di variazione da valutare)")
 
     print("[2/4] Classificazione AI dei movimenti...")
     candidates = classify(outflows)

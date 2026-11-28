@@ -502,11 +502,16 @@ async def job_evening_recap() -> None:
     await _send("\n".join(sections), force=True)
 
 
-# ─── Job 6: Autofatture mensili (giorno 10, ore 09:00) ──────────────────────
+# ─── Job 6: Autofatture mensili (giorno 3, ore 09:00) ───────────────────────
 
 
 async def job_monthly_autofatture() -> None:
-    """Giorno 10 del mese, ore 09:00. Pipeline Revolut → classificazione → FiC → notifica."""
+    """Giorno 3 del mese, ore 09:00. Prepara il PIANO autofatture (non crea nulla su FiC).
+
+    Il giro normale lo fa launchd (tools/launchd/), senza bisogno del bot:
+    questo job resta per quando il bot e' acceso e per /run monthly_autofatture.
+    monthly_autofatture manda gia' il riepilogo su Telegram, qui niente doppioni.
+    """
     import asyncio
 
     logger.info("running: monthly_autofatture")
@@ -515,36 +520,15 @@ async def job_monthly_autofatture() -> None:
 
         loop = asyncio.get_event_loop()
         summary = await loop.run_in_executor(None, run_autofatture)
-
-        month = summary.get("month", "?")
-        created = summary.get("created", 0)
-        errors = summary.get("errors", [])
-        already = summary.get("already_done", False)
-
-        if already:
-            text = (
-                f"📄 *Autofatture {month}* — già elaborate\n"
-                f"_{created} autofatture presenti. Usa /run monthly\\_autofatture --force per rieseguire._"
+        if summary.get("already_done"):
+            await _send(
+                f"📄 *Autofatture {summary.get('month', '?')}*: piano gia' pronto "
+                f"({summary.get('planned', 0)} autofatture).",
+                force=True,
             )
-        else:
-            lines = [f"📄 *Autofatture {month}* — pipeline completata"]
-            lines.append(f"✅ Create su FiC: *{created}*")
-            if errors:
-                lines.append(f"❌ Errori: {len(errors)}")
-                for e in errors[:3]:
-                    lines.append(f"  • {e[:80]}")
-                if len(errors) > 3:
-                    lines.append(f"  _...+ altri {len(errors) - 3}_")
-            lines.append(
-                "\n_Vai su Fatture in Cloud → Autofatture e clicca "
-                "\"Verifica formale\" + \"Firma e invia\" per ciascuna._"
-            )
-            text = "\n".join(lines)
-
-        await _send(text, force=True)
     except Exception as exc:
         logger.error("job_monthly_autofatture failed: %s", exc)
-        await _send(f"❌ *Autofatture mensili* — errore: {exc}", force=True)
+        await _send(f"❌ *Autofatture mensili*: errore: {exc}", force=True)
 
 
 # ─── Job 7: Replan calendario ────────────────────────────────────────────────
@@ -619,7 +603,7 @@ JOBS: dict[str, dict[str, Any]] = {
     },
     "monthly_autofatture": {
         "func": job_monthly_autofatture,
-        "trigger": CronTrigger(day=10, hour=9, minute=0, timezone=TZ),
+        "trigger": CronTrigger(day=3, hour=9, minute=0, timezone=TZ),
         "label": "Autofatture mensili (09:00 il 10 di ogni mese)",
     },
 }

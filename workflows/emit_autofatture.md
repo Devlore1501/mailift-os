@@ -12,66 +12,70 @@ fiscale "Inversione contabile art.7 ter". La fattura resta in stato `not_sent`
 (non inviata al SDI) finche' l'utente non clicca "Verifica formale" + "Firma e
 invia" sulla UI di FiC.
 
-## Due modi per usarlo
+## Come si usa oggi (aggiornato 28/11/2026)
 
-### 1. Webapp v2 (consigliato per uso interattivo)
-La webapp locale in [webapp/](../webapp/) wrappa tutto il workflow con UI shadcn/ui:
-- Drag&drop dell'estratto conto
-- Step "Verifica fornitori" che scarica le fatture PDF reali da Gmail (personal+business) e pre-popola i dati fiscali
-- Country-aware vat_id automatico (UE 22% RC vs extra-UE 0% non soggetta)
-- Auto-skip dei fornitori italiani con IVA diretta (Google Cloud Italy ecc.) con box trasparenza
-- Override fornitori persistenti su SQLite
-- Storico run consultabile
-- Dry-run switch globale per simulare senza creare
+Il ciclo mensile ha due tempi: **il piano arriva da solo, la creazione la fai tu.**
 
-Avvio:
+### 1. Piano mensile automatico (launchd)
+[tools/monthly_autofatture.py](../tools/monthly_autofatture.py) prepara il piano
+del mese scorso e **non crea niente su Fatture in Cloud**:
+
+1. scarica i movimenti da **Revolut Business API** ([tools/revolut_client.py](../tools/revolut_client.py))
+   e li salva in `inbox/revolut_YYYY-MM.csv`
+2. toglie giroconti e addebiti rimborsati ([tools/autofatture_prep.py](../tools/autofatture_prep.py))
+3. classifica con AI, accorpa per fornitore e mese, controlla i duplicati su FiC (sola lettura)
+4. salva il piano in `.tmp/autofatture_piano_YYYY-MM.md` (e `.json`)
+5. manda il riepilogo su Telegram con una chiamata HTTP diretta: il bot non deve girare
+
+Parte da launchd ([tools/launchd/](../tools/launchd/)): ogni giorno alle 09:00,
+ma agisce solo **dal 3 del mese** (le TD17 scadono il 15: restano 12 giorni per rivedere e creare) e solo se il piano del mese scorso manca.
+Se il Mac dorme alle 09:00 parte al risveglio; se era spento recupera il giorno
+dopo. Il mese conta come fatto solo con un piano completo: se Revolut non
+restituisce addebiti o la classificazione fallisce arriva un messaggio di
+errore e il giorno dopo riprova.
+
 ```
-# Backend
-cd webapp/backend && source ../../.venv/bin/activate && uvicorn app.main:app --port 8000
-# Frontend (altro terminale)
-cd webapp/frontend && npm run dev
-# Apri http://localhost:5173
-```
+tools/launchd/install.sh              # attiva
+tools/launchd/install.sh status       # stato + ultime righe di .tmp/launchd_autofatture.log
+tools/launchd/install.sh uninstall    # disattiva
 
-Documentazione interna: [webapp/design/api_contract_v2.md](../webapp/design/api_contract_v2.md), [webapp/design/design_system.md](../webapp/design/design_system.md), [webapp/design/verify_pipeline_test_report.md](../webapp/design/verify_pipeline_test_report.md).
-
-### 2. Automazione mensile via scheduler (consigliato per uso ricorrente)
-Il job `monthly_autofatture` nello scheduler ([tools/scheduler.py](../tools/scheduler.py))
-esegue la pipeline completa ogni **10 del mese alle 09:00** in automatico:
-
-1. Scarica le transazioni del mese precedente via **Revolut Business API**
-   ([tools/revolut_client.py](../tools/revolut_client.py))
-2. Classifica con AI, accorpa per fornitore, crea su FiC
-3. Manda notifica su Telegram con il riepilogo
-
-**Setup one-time richiesto:**
-- `REVOLUT_API_KEY` nel `.env` (Settings > APIs > Add access token, scope: Read Transactions)
-- Il bot Telegram deve girare (`python tools/telegram_bot.py`)
-
-Per eseguire manualmente fuori ciclo:
-```
-python tools/monthly_autofatture.py              # mese scorso
-python tools/monthly_autofatture.py --dry-run    # anteprima senza FiC
-python tools/monthly_autofatture.py --force      # riesegui se report esiste già
+.venv/bin/python tools/monthly_autofatture.py                  # a mano, mese scorso
+.venv/bin/python tools/monthly_autofatture.py --month 2026-10  # mese preciso
+.venv/bin/python tools/monthly_autofatture.py --force          # rifa' il piano
 ```
 
-Oppure dal bot Telegram: `/run monthly_autofatture`
+Il job `monthly_autofatture` resta anche nello scheduler del bot Telegram
+(`/run monthly_autofatture`), ma fa la stessa cosa: solo piano.
 
-### 3. CLI (script puro, per un estratto specifico)
-Per processare un file specifico (es. estratto carta separato, periodi arretrati).
-Vedi sezione "Esecuzione" più sotto.
+### 2. Creazione e invio dalla webapp (dopo aver letto il piano)
+La webapp v3 in [webapp/](../webapp/README.md) fa revisione, creazione su FiC e
+invio SDI. Carichi `inbox/revolut_YYYY-MM.csv` (o l'estratto PDF), controlli
+duplicati ed esclusioni, crei, poi la pagina Invio SDI con conferma "INVIA".
+```
+./webapp/start.sh      # http://localhost:5173
+```
+
+### 3. CLI (casi fuori standard)
+[tools/run_autofatture.py](../tools/run_autofatture.py) su un file specifico
+(arretrati, estratti di carta). Toglie giroconti e rimborsi come la webapp ma
+**non controlla i duplicati su FiC**: usa sempre prima `--dry-run`. Vedi
+"Esecuzione" piu' sotto.
 
 ## Quando usarlo
 - Periodicamente (consigliato settimanale / fine mese) per non accumulare arretrato.
 - Ogni volta che l'utente carica un nuovo estratto conto in [inbox/](inbox/) (modalità CLI) o lo trascina nella webapp.
 
 ## Input richiesti
-- File estratto conto: PDF (testuale, non scansionato), CSV, XLS o XLSX.
-- `.env` correttamente configurato (vedi `.env.example`):
+- Estratto conto: CSV di `revolut_client` o export Revolut (CSV/XLSX), oppure PDF
+  testuale (non scansionato), anche il PDF italiano multi-conto.
+- Credenziali in `~/.secrets/mailift/.env` (il `.env` del repo e' solo fallback):
   - `FIC_CLIENT_ID`, `FIC_CLIENT_SECRET`, `FIC_ACCESS_TOKEN`, `FIC_REFRESH_TOKEN`, `FIC_COMPANY_ID`
-  - `FIC_NUMERATION` (default `a`)
-  - `FIC_PAYMENT_ACCOUNT_NAME` (default `Revolut`)
-  - `ANTHROPIC_API_KEY`
+  - `FIC_NUMERATION` (default `a`), `FIC_PAYMENT_ACCOUNT_NAME` (default `Revolut`), `FIC_DESTINATARIO_CODE`
+  - `ANTHROPIC_API_KEY` (e `ANTHROPIC_MODEL`, default `claude-opus-5-5`)
+  - `REVOLUT_CLIENT_ID`, `REVOLUT_ACCESS_TOKEN`, `REVOLUT_REFRESH_TOKEN` + chiave privata
+    `~/.secrets/mailift/revolut_private_key.pem` (setup: `python tools/revolut_oauth_setup.py`).
+    Il token si rinnova da solo con il refresh token.
+  - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID_LORENZO` per la notifica del piano
 
 ## Setup iniziale (una tantum)
 
@@ -128,21 +132,16 @@ Flag utili:
 - `--dry-run` -> nessuna chiamata a FiC, salva il piano in `.tmp/autofatture_plan.json`
 - `--min-confidence high` -> processa solo righe con alta confidenza dal classificatore (default `medium`)
 
-### Modo schedulato (settimanale)
-1. Carichi gli estratti conto in [inbox/](inbox/)
-2. Cron lancia [tools/process_inbox.sh](tools/process_inbox.sh) che processa tutti i file e li sposta in `inbox/processed/`.
-3. Crontab esempio (lunedì ore 9:00):
-   ```
-   0 9 * * 1 /Users/lorenzobaretta/workflow\ ai/tools/process_inbox.sh >> /Users/lorenzobaretta/workflow\ ai/.tmp/cron.log 2>&1
-   ```
-4. Risultato: ogni lunedì trovi le autofatture pronte da rivedere su FiC.
+Il vecchio giro settimanale `process_inbox.sh` + cron e' stato archiviato il
+28/11/2026 (`tools/_archivio/`): creava documenti reali da ogni file in `inbox/`.
 
 ## Cosa fa lo script (sequenza)
 1. **`tools/parse_bank_statement.py`** estrae le transazioni dal file in formato uniforme.
+   **`tools/autofatture_prep.py`** toglie giroconti e addebiti rimborsati.
 2. **`tools/classify_transactions.py`** chiede a Claude di identificare le righe che richiedono
    autofattura (tool use). Per ognuna restituisce: `type_doc`, `supplier_name`, `supplier_country`,
    `supplier_vat_number`, `description`, `vat_rate`, `confidence`, `reason`.
-3. L'orchestratore **accorpa** per `(fornitore_normalizzato, type_doc, valuta)` e crea una sola
+3. L'orchestratore **accorpa** per `(mese, fornitore_normalizzato, type_doc, valuta)` e crea una sola
    `AutofatturaInput` per gruppo, con UNA SOLA riga aggregata e descrizione neutra (no date dei
    movimenti, no conteggio addebiti).
 4. **`tools/fic_client.py`** per ogni gruppo:
@@ -191,8 +190,8 @@ il giorno dopo, uno scarto SDI non notificato resta un adempimento non assolto.
   Per fornitori sconosciuti `vat_number` arriverà vuoto → rivedere a mano.
 - **Movimenti aggregati su carta**: se la banca aggrega più addebiti, una singola riga
   PDF può non bastare. Usare l'export movimenti carta separato.
-- **Doppi pagamenti**: lo script NON deduplica contro autofatture già emesse. Per ogni
-  periodo nuovo esegui sempre `--dry-run` PRIMA per controllare.
+- **Doppi pagamenti**: la webapp e il piano mensile controllano i duplicati su FiC; la CLI
+  `run_autofatture.py` no. Con la CLI esegui sempre `--dry-run` PRIMA per controllare.
 - **CSV Revolut con date in formato ISO YYYY-MM-DD**: pandas con `dayfirst=True`
   swappava giorno/mese; il parser ora rileva il formato ISO e lo usa esplicitamente.
 - **Float `-275.0` da pandas**: la regex per gli importi pretendeva 2 decimali e
@@ -597,3 +596,42 @@ condivise da CLI e webapp:
 La webapp (`webapp/README.md`) ora fa tutto il flusso dal browser, anche online
 con login. Per un run normale e' la strada consigliata; la CLI resta per i casi
 fuori standard.
+
+## Aggiornamento 2026-11-28: giro mensile senza bot, solo piano
+
+- **Revolut API leggeva 0 movimenti.** `revolut_client` cercava `amount` al primo
+  livello, ma l'API lo mette nei `legs` (un leg per conto toccato). Ogni giro
+  mensile produceva un report vuoto che bloccava il mese:
+  `.tmp/autofatture_2026-05.json` e' `[]`. Ora:
+  - una riga per leg, con `account` col nome dell'export ("EUR Main"), cosi'
+    `autofatture_prep` riconosce i giroconti ("To EUR LOD operativo");
+  - la data e' `completed_at`. L'API filtra per `created_at`, quindi si scarica
+    con 7 giorni di margine e si filtra dopo. Un Facebook creato il 30/09 e
+    completato l'01/10 e' di ottobre;
+  - l'importo **comprende la commissione di cambio** Revolut, come la colonna
+    Totale del PDF: Skool $99 -> 88,48 + 0,88 = 89,36;
+  - per le carte la descrizione e' il descrittore completo, come nel PDF
+    ("Paddle.net* Emergentl1", non "Emergent"). Le commissioni del piano Revolut
+    diventano "Commissione Revolut Business • ...", altrimenti il classificatore
+    le scarta;
+  - un rimborso (`card_refund`) riusa la descrizione dell'addebito collegato
+    (`related_transaction_id`), cosi' `prepare()` lo abbina;
+  - le pagine da 1000 righe si scaricano tutte.
+- **Verifica fatta su ottobre 2026**, API contro estratto PDF:
+  - stessi 88 addebiti per 9.251,30, stesse esclusioni (4 giroconti, 4 rimborsi),
+    stessi 2 rimborsi orfani (Opus Clip 29,00 x2);
+  - il piano da' 20 autofatture per 4.933,01 netti, identiche al batch emesso il
+    19/11, tutte segnalate come duplicato.
+- `parse_tabular` legge anche le colonne `Account` e `ID` (match esatto):
+  giroconti riconosciuti anche nell'export CSV nativo di Revolut.
+- `monthly_autofatture.py` riscritto come **solo piano**: usa la stessa pipeline
+  della webapp e non chiama mai `create_self_supplier_invoice`. Va lanciato con
+  launchd, non serve il bot.
+- **Da tenere d'occhio:**
+  - i nomi del classificatore cambiano tra un mese e l'altro: il controllo
+    duplicati confronta i nomi per parole in comune. Se un fornitore appare senza
+    duplicato in un mese gia' emesso, controlla il nome;
+  - il piano di novembre (in arrivo il 03/12) conterra' anche gli addebiti
+    1-18/11, gia' emessi il 19/11: devono risultare duplicati;
+  - le autofatture emesse prima del 19/11 non hanno il mese nell'oggetto interno,
+    quindi su di loro i duplicati sono solo "possibili".

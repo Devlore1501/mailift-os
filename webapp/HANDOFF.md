@@ -1,6 +1,6 @@
 # Handoff: Autofatture online (webapp v3)
 
-> Scritto il 19/11/2026 a fine sessione. Serve per far partire il progetto in
+> Scritto il 19/11/2026, stato aggiornato il 28/11/2026. Serve per far partire il progetto in
 > una sessione nuova senza ricostruire il contesto. Dettagli tecnici completi in
 > [README.md](README.md); logica fiscale in
 > [workflows/emit_autofatture.md](../workflows/emit_autofatture.md).
@@ -18,12 +18,14 @@ Portare online la webapp autofatture: Lorenzo deve poter fare il ciclo mensile d
 
 | Pezzo | Stato |
 |---|---|
-| Codice webapp v3 (backend + frontend) | Fatto e testato in locale, **non committato** |
+| Codice webapp v3 (backend + frontend) | Fatto, testato, **committato e pushato** (6c569fd, branch `backoffice`) |
 | Librerie aggiornate (React 19, Vite 8, Tailwind 4, TS 7, FastAPI 0.162, anthropic 2.6) | Fatto, versioni fissate |
+| Giro mensile (piano da Revolut, launchd) | Fatto il 28/11: vedi `tools/launchd/` e emit_autofatture.md |
 | Dockerfile + `render.yaml` | Scritti, **build Docker mai eseguita** (Docker non installato sul Mac) |
-| Deploy online | **Non fatto**: serve account Render di Lorenzo |
-| Token FiC dedicato al server | **Da generare** |
+| Deploy online | **Non fatto, rimandato**: serve account Render di Lorenzo. Non serve per il giro mensile |
+| Token FiC dedicato al server | **Da generare** (solo se si va online) |
 | Token Gmail personale | **Scaduto** (`invalid_grant`), da rinnovare |
+| `WEBAPP_PASSWORD` | Non impostata (serve solo online) |
 
 ### Test già passati (19/11)
 
@@ -43,12 +45,12 @@ Non usa Anthropic e non scrive su FiC.
 
 ## Prossimi passi (in ordine)
 
-1. **Commit** dei soli file della webapp e dei tool autofatture. Nel repo ci sono modifiche di altre sessioni da lasciare fuori: `Claude.md`, `.gitignore`, `requirements.txt`, `landing/`, `quiz-to-customer/`, `.claude/settings.local.json`, `knowledge/`, e la funzione `create_draft` in `tools/gmail_client.py`.
+1. ~~**Commit**~~ fatto (6c569fd). Testo originale: Nel repo ci sono modifiche di altre sessioni da lasciare fuori: `Claude.md`, `.gitignore`, `requirements.txt`, `landing/`, `quiz-to-customer/`, `.claude/settings.local.json`, `knowledge/`, e la funzione `create_draft` in `tools/gmail_client.py`.
    File da committare:
    - `webapp/` (tutto tranne `frontend/dist`, `node_modules`, `.tmp`)
    - `tools/autofatture_prep.py` (nuovo), `tools/fic_client.py`, `tools/run_autofatture.py`, `tools/send_autofatture_sdi.py`, `tools/classify_transactions.py`, `tools/verify_suppliers_from_email.py`
    - `workflows/emit_autofatture.md`
-2. **Push** su `github.com/Devlore1501/mailift-os` (repo privato, Render lo legge da lì).
+2. ~~**Push**~~ fatto. Repo `github.com/Devlore1501/mailift-os` (repo privato, Render lo legge da lì).
 3. **Token FiC per il server.** Esegui `python tools/fic_device_setup.py` e tieni la coppia di token per Render, senza sovrascrivere quella locale. Così server e computer non si invalidano a vicenda col refresh.
 4. **Rinnovo Gmail personale:**
    ```bash
@@ -66,7 +68,7 @@ Non usa Anthropic e non scrive su FiC.
    - login, health tutto verde
    - pagina Invio SDI con data 22/08/2026: 16 documenti, tutti "Inviata"
    - riavvio del servizio e nuovo controllo dell'health, per verificare che il token FiC sopravviva
-7. **Primo run reale**: estratto di dicembre, all'inizio di gennaio. Usa prima la modalità dry-run e passa a Live solo con totali e duplicati verificati.
+7. **Primo run reale**: il piano di novembre arriva il 03/12 (launchd). Gli addebiti 1-18/11 sono gia' emessi (19/11) e devono risultare duplicati. Poi l'estratto di dicembre, all'inizio di gennaio. Usa prima la modalità dry-run e passa a Live solo con totali e duplicati verificati.
 
 ## Decisioni già prese (non ridiscuterle)
 

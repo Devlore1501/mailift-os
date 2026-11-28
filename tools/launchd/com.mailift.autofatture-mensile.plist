@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Giro mensile autofatture: prepara il PIANO, non crea niente su FiC.
+  Gira ogni giorno alle 09:00. Lo script agisce solo dal giorno 3 e solo se
+  il piano del mese scorso manca: cosi' se il Mac era spento il 10 recupera
+  il giorno dopo. Se il Mac dorme alle 09:00, launchd lo lancia al risveglio.
+  Installazione: tools/launchd/install.sh
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.mailift.autofatture-mensile</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/lorenzobaretta/workflow ai/.venv/bin/python</string>
+        <string>/Users/lorenzobaretta/workflow ai/tools/monthly_autofatture.py</string>
+        <string>--auto</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/lorenzobaretta/workflow ai</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/lorenzobaretta/workflow ai/.tmp/launchd_autofatture.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/lorenzobaretta/workflow ai/.tmp/launchd_autofatture.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
