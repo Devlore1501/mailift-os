@@ -21,6 +21,8 @@
 **Incluso nel prezzo per lingua (e da dire in preventivo):** copy dedicato, template, segmenti per locale, revisione madrelingua di subject, CTA e headline.
 **Vendita:** asincrona — sequenza WhatsApp + one-pager + link pagamento (max 1 call da 15 min). Niente discovery call.
 
+**Nota pagamento (14/07/2026, caso Preludio Moda — risolto):** la policy standard è pagamento immediato via link (coerente con la vendita asincrona sopra). Il mancato incasso su Preludio Moda (€1.500 mai saldato) è stato causato da un refuso nel vecchio template contrattuale che riportava "pagamento a 30 giorni" invece di immediato — inconsistenza tra accordo verbale e contratto scritto, non una policy sbagliata. **Già corretto su tutti i contratti da Lorenzo.** Nessuna azione ulteriore richiesta, riportato solo come nota storica.
+
 ---
 
 ## 2. REBUILD ONE-OFF — per chi fa già email (male)
@@ -44,6 +46,13 @@
 |---|---|---|---|
 | Mono-lingua (~10 campagne) | **2.000€** | ~500€ (grafiche + 300€ AM con PED) | 75% |
 | Per lingua aggiuntiva | **+300–400€** | ~0€ + proofreading | ~90% |
+
+**Continuity/commitment (aggiunto 14/07/2026):** il setup fee iniziale si riduce in base all'impegno di durata concordato — costo zero oggi (rinuncia a fee futuro, non un esborso), pensato per ridurre il rischio di cancellazione anticipata dato il buffer di cassa limitato:
+- Nessun commitment (mese per mese): setup fee pieno
+- Commitment 6 mesi: setup fee -50%
+- Commitment 12 mesi: setup fee azzerato
+
+**Costi pass-through esterni (es. gestione ads di terzi):** vanno sempre itemizzati come voce separata in fattura per chiarezza interna — ma la sola itemizzazione NON corregge il margine se il costo resta invariato. Per riportare un retainer sopra floor serve o alzare il prezzo totale (RAISE Letter Framework) o ridurre il costo pass-through, non solo separare le righe.
 
 ---
 
@@ -99,6 +108,10 @@
 Il classifier GPT dell'AI Sales Setter mappa: *in target* → A, *early* → B, *fake* → C.
 **Follow-up corsia B:** check-in automatico GHL a 6 mesi dal setup → candidato retainer.
 
+**Domanda di qualifica canale singolo (aggiunta 14/07/2026, corsia A discovery):** "Oggi che percentuale del tuo fatturato mensile arriva da UN solo canale (SEO organico, Amazon/marketplace, un'unica fonte ads)? Se quel canale si fermasse domani, cosa succederebbe alle tue priorità?" Red flag: oltre 50-60% da canale singolo esterno all'email — pattern di rischio retention confermato su 2 casi reali (Collezione Casa, Bagnoclic). Non squalificante da solo, ma segnalare il rischio prima di firmare.
+
+**Exit interview (a ogni fine rapporto, entro 7 giorni):** 1) motivo principale (risultati/prezzo-budget/priorità altro canale/comunicazione/altro) 2) cosa avremmo potuto fare diversamente 3) considererebbe di tornare, a quali condizioni 4) referral. Serve a costruire dati reali sul churn invece di stime ad occhio.
+
 ---
 
 ## 8. QA MULTILINGUA (checklist minima)
@@ -107,6 +120,21 @@ Il classifier GPT dell'AI Sales Setter mappa: *in target* → A, *early* → B, 
 - Allineamento testi/grafiche post-Canva (AM) — monitorare le ore: è l'unico costo marginale reale.
 - Check formati locali: valuta, date, registro (tu/Sie/vous).
 - Post-setup a 2 settimane: confronto open/click rate per lingua sullo stesso flusso. Una lingua >20–30% sotto le altre = traduzione da rivedere.
+
+---
+
+## 9BIS. AUDIT CLIENTI ATTIVI VS FLOOR 3,5× (14/07/2026)
+
+Verifica dei retainer esistenti contro la regola §6.1 (floor = costo diretto × 3,5, margine ≥70%). Dati costi confermati direttamente da Lorenzo, non stimati.
+
+| Cliente | Retainer/mese | Costo diretto/mese | Floor 3,5× | Margine attuale | Stato |
+|---|---|---|---|---|---|
+| Bergamo Vini | 500€ | 150€ (solo AM upload, no grafica — scope ridotto custom) | 525€ | 70% | Leggermente sotto floor, non urgente |
+| Le Rive | 1.500€ | 850€ (AM 350€ + grafica ~200€ + gestione ads esterna 300€) | 2.975€ | 43% | **Ben sotto floor** — la causa è il costo ads (300€) assorbito nel retainer invece che itemizzato |
+
+**Azione consigliata (non ancora eseguita):** l'ads management esterno va fatturato come voce separata dal retainer (es. "Retainer email: X€ + Gestione ads: 350–400€/mese"), non assorbito nel margine core — così il retainer core torna confrontabile con la regola floor 3,5× senza toccare il prezzo totale pagato dal cliente. Applicare anche a eventuali futuri clienti con addon ads gestiti da fornitore esterno.
+
+**Nota:** questi due clienti sono su accordi pre-esistenti al listino v1.0 — non ricalcolare retroattivamente senza RAISE Letter Framework (comunicazione strutturata prima di qualsiasi variazione prezzo a cliente esistente).
 
 ---
 

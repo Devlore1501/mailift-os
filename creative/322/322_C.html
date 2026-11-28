@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Mailift — Creative C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0f18; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+  .creative {
+    width: 1080px;
+    height: 1080px;
+    background: #0F1825;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    padding: 64px;
+  }
+
+  /* Alone radiale oro in alto */
+  .glow-top {
+    position: absolute;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 860px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(250,180,80,0.09) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Decorazione angolo in alto a destra */
+  .corner-deco {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(ellipse at top right, rgba(77,182,122,0.07) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Qualificatore */
+  .qualifier {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .qualifier-bar {
+    width: 32px;
+    height: 3px;
+    background: #FAB450;
+    border-radius: 2px;
+  }
+  .qualifier-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: #93A4B8;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Titolo */
+  .headline {
+    position: relative;
+    z-index: 1;
+    font-size: 60px;
+    font-weight: 900;
+    color: #F0F0EB;
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+    margin-bottom: 14px;
+    max-width: 920px;
+  }
+  .headline .gold { color: #FAB450; }
+
+  /* Sottotitolo */
+  .subhead {
+    position: relative;
+    z-index: 1;
+    font-size: 20px;
+    font-weight: 400;
+    color: #93A4B8;
+    line-height: 1.5;
+    margin-bottom: 44px;
+    max-width: 800px;
+  }
+
+  /* ── VISUALIZZAZIONE BENCHMARK ── */
+  .benchmark-area {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 24px;
+    margin-bottom: 28px;
+    align-items: stretch;
+  }
+
+  /* Colonna sinistra: gauge / barra verticale */
+  .gauge-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .gauge-card {
+    background: #1A2942;
+    border-radius: 14px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gauge-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+  .gauge-card.yours::before  { background: #e86a6a; }
+  .gauge-card.top::before    { background: #4db67a; }
+
+  .gauge-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .gauge-label.yours { color: #e86a6a; }
+  .gauge-label.top   { color: #4db67a; }
+
+  .gauge-pct {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .gauge-pct.yours { color: #e86a6a; }
+  .gauge-pct.top   { color: #4db67a; }
+
+  .gauge-euro {
+    font-size: 16px;
+    font-weight: 700;
+    color: #93A4B8;
+    margin-bottom: 12px;
+  }
+  .gauge-euro span {
+    font-weight: 800;
+  }
+  .gauge-euro span.yours { color: #e86a6a; }
+  .gauge-euro span.top   { color: #4db67a; }
+
+  /* Barra orizzontale riempimento */
+  .gauge-bar-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(147,164,184,0.12);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .gauge-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: none;
+  }
+  .gauge-bar-fill.yours { background: linear-gradient(90deg, #c44444, #e86a6a); }
+  .gauge-bar-fill.top   { background: linear-gradient(90deg, #3a9a62, #4db67a); }
+
+  /* Colonna destra: delta visivo */
+  .delta-col {
+    width: 300px;
+    background: #1A2942;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(250,180,80,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .delta-col::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(250,180,80,0.05) 0%, transparent 70%);
+  }
+  .delta-label-top {
+    font-size: 12px;
+    font-weight: 800;
+    color: #93A4B8;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .delta-number {
+    font-size: 72px;
+    font-weight: 900;
+    color: #FAB450;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+  }
+  .delta-unit {
+    font-size: 22px;
+    font-weight: 900;
+    color: #FAB450;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .delta-sublabel {
+    font-size: 14px;
+    font-weight: 400;
+    color: #93A4B8;
+    text-align: center;
+    line-height: 1.45;
+    position: relative;
+    z-index: 1;
+  }
+  .delta-sublabel strong {
+    color: #F0F0EB;
+    font-weight: 700;
+  }
+
+  /* Divisore verticale tra le due barre */
+  .delta-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(147,164,184,0.15);
+    margin: 10px auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Confronto visivo a barre verticali */
+  .compare-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    padding: 24px;
+    background: #1F2E45;
+    border-radius: 14px;
+    height: 180px;
+  }
+
+  .compare-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+  .compare-bar-wrap {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 110px;
+  }
+  .compare-bar {
+    width: 64px;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+  }
+  .compare-bar.yours {
+    height: 36px; /* ~12% di 100k = 12k, scala */
+    background: linear-gradient(180deg, #f07878, #c44444);
+  }
+  .compare-bar.top {
+    height: 100px; /* ~33% di 100k = 33k */
+    background: linear-gradient(180deg, #5dc882, #3a9a62);
+  }
+  .compare-bar-val {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .compare-bar-val.yours { color: #e86a6a; }
+  .compare-bar-val.top   { color: #4db67a; }
+
+  .compare-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #93A4B8;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .compare-label.yours { color: rgba(232,106,106,0.80); }
+  .compare-label.top   { color: rgba(77,182,122,0.90); }
+
+  /* Freccia delta centrale */
+  .compare-delta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-bottom: 28px;
+  }
+  .compare-delta-arrow {
+    font-size: 28px;
+    color: #FAB450;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .compare-delta-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: #FAB450;
+    letter-spacing: -0.02em;
+  }
+  .compare-delta-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: #93A4B8;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Footer row */
+  .footer-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .credential {
+    font-size: 14px;
+    font-weight: 700;
+    color: #93A4B8;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+  .credential span { color: #FAB450; }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FAB450;
+    color: #0F1825;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    padding: 14px 28px;
+    border-radius: 10px;
+  }
+
+  /* Logo */
+  .logo {
+    position: absolute;
+    top: 64px;
+    right: 64px;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.20em;
+    color: #FAB450;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+<div class="creative">
+
+  <div class="glow-top"></div>
+  <div class="corner-deco"></div>
+
+  <!-- Qualificatore -->
+  <div class="qualifier">
+    <div class="qualifier-bar"></div>
+    <span class="qualifier-text">eCommerce italiani &nbsp;·&nbsp; 100k /mese</span>
+  </div>
+
+  <!-- Titolo -->
+  <div class="headline">
+    I top brand fanno<br>
+    <span class="gold">un terzo del fatturato</span><br>
+    dall'email. Tu?
+  </div>
+
+  <!-- Sottotitolo -->
+  <div class="subhead">
+    A 100.000€/mese l'email dovrebbe generare 33.000€.<br>
+    La media degli account che analizziamo è a 12.000€.
+  </div>
+
+  <!-- Benchmark area: due gauge + delta -->
+  <div class="benchmark-area">
+
+    <div class="gauge-col">
+      <!-- La tua situazione -->
+      <div class="gauge-card yours">
+        <div class="gauge-label yours">Media account analizzati</div>
+        <div class="gauge-pct yours">12%</div>
+        <div class="gauge-euro">= <span class="yours">12.000€/mese</span> da email su 100k</div>
+        <div class="gauge-bar-track">
+          <div class="gauge-bar-fill yours" style="width:12%;"></div>
+        </div>
+      </div>
+
+      <!-- Top 20% -->
+      <div class="gauge-card top">
+        <div class="gauge-label top">Top 20% brand italiani</div>
+        <div class="gauge-pct top">33%</div>
+        <div class="gauge-euro">= <span class="top">33.000€/mese</span> da email su 100k</div>
+        <div class="gauge-bar-track">
+          <div class="gauge-bar-fill top" style="width:33%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delta -->
+    <div class="delta-col">
+      <div class="delta-label-top">Fatturato<br>mensile non catturato</div>
+      <div class="delta-number">21k</div>
+      <div class="delta-unit">€/mese</div>
+      <div class="delta-divider"></div>
+      <div class="delta-sublabel">
+        <strong>252.000€/anno</strong><br>
+        già nel tuo database.<br>
+        Zero nuovi clienti.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Confronto barre verticali -->
+  <div class="compare-row">
+
+    <div class="compare-col">
+      <div class="compare-bar-wrap">
+        <div class="compare-bar yours">
+          <span class="compare-bar-val yours">12.000€</span>
+        </div>
+      </div>
+      <div class="compare-label yours">Media<br>attuale</div>
+    </div>
+
+    <div class="compare-delta">
+      <div class="compare-delta-arrow">&#8593;</div>
+      <div class="compare-delta-val">+21k</div>
+      <div class="compare-delta-sub">gap<br>mensile</div>
+    </div>
+
+    <div class="compare-col">
+      <div class="compare-bar-wrap">
+        <div class="compare-bar top">
+          <span class="compare-bar-val top">33.000€</span>
+        </div>
+      </div>
+      <div class="compare-label top">Top 20%<br>benchmark</div>
+    </div>
+
+    <!-- Spazio vuoto per bilanciare -->
+    <div style="flex:3;"></div>
+
+    <!-- Testo esplicativo a destra -->
+    <div style="flex:5; display:flex; flex-direction:column; justify-content:center; padding-left:16px; border-left:1px solid rgba(147,164,184,0.12);">
+      <div style="font-size:15px; font-weight:400; color:#93A4B8; line-height:1.6;">
+        Il divario non dipende dal traffico.<br>
+        Dipende da <strong style="color:#F0F0EB;">quali flussi email hai attivo</strong><br>
+        e come sono configurati su Klaviyo.
+      </div>
+      <div style="margin-top:14px; font-size:13px; font-weight:700; color:#FAB450; letter-spacing:0.04em;">
+        Scopri dove sei rispetto al benchmark →
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-row">
+    <div class="credential">
+      <span>150+ account</span> italiani analizzati · 7 anni su Klaviyo · <span>5M€+</span> revenue email
+    </div>
+    <div class="cta">Calcola il tuo →</div>
+  </div>
+
+  <!-- Logo -->
+  <div class="logo">mailift</div>
+
+</div>
+</body>
+</html>

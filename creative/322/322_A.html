@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Mailift — Creative A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0f18; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+  .creative {
+    width: 1080px;
+    height: 1080px;
+    background: #0F1825;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    padding: 64px;
+  }
+
+  /* Alone radiale oro in alto */
+  .creative::before {
+    content: '';
+    position: absolute;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 820px;
+    height: 420px;
+    background: radial-gradient(ellipse at center, rgba(250,180,80,0.10) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Linea decorativa sinistra */
+  .accent-line {
+    position: absolute;
+    left: 64px;
+    top: 64px;
+    width: 3px;
+    height: 52px;
+    background: #FAB450;
+    border-radius: 2px;
+  }
+
+  /* Qualificatore */
+  .qualifier {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding-left: 16px;
+  }
+  .qualifier-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FAB450;
+    flex-shrink: 0;
+  }
+  .qualifier-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: #93A4B8;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+
+  /* Titolo */
+  .headline {
+    position: relative;
+    z-index: 1;
+    font-size: 62px;
+    font-weight: 900;
+    color: #F0F0EB;
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+    margin-bottom: 10px;
+    padding-left: 16px;
+    max-width: 880px;
+  }
+  .headline .highlight {
+    color: #FAB450;
+  }
+
+  /* Sottotitolo */
+  .subhead {
+    position: relative;
+    z-index: 1;
+    font-size: 22px;
+    font-weight: 400;
+    color: #93A4B8;
+    line-height: 1.45;
+    padding-left: 16px;
+    margin-bottom: 48px;
+    max-width: 780px;
+  }
+
+  /* ── VISUALIZZAZIONE DATI ── */
+  .chart-area {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-left: 16px;
+    padding-right: 0;
+  }
+
+  /* Etichetta asse */
+  .axis-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .axis-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #93A4B8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .axis-legend {
+    display: flex;
+    gap: 24px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93A4B8;
+    letter-spacing: 0.04em;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-dot.revenue { background: #4db67a; }
+  .legend-dot.margin  { background: #e86a6a; }
+
+  /* Griglia barre */
+  .bars-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    height: 300px;
+    padding-bottom: 0;
+    margin-top: 26px;
+    position: relative;
+  }
+
+  /* Linee guida orizzontali */
+  .bars-container::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgba(147,164,184,0.15);
+  }
+
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+  .bar-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 280px;
+    width: 100%;
+    justify-content: center;
+  }
+  .bar {
+    border-radius: 6px 6px 0 0;
+    width: 38px;
+    position: relative;
+    transition: none;
+  }
+  .bar.revenue {
+    background: linear-gradient(180deg, #5dc882 0%, #3a9a62 100%);
+  }
+  .bar.margin {
+    background: linear-gradient(180deg, #f07878 0%, #c44444 100%);
+  }
+
+  /* Etichetta valore sopra la barra */
+  .bar-val {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .bar-val.revenue { color: #4db67a; }
+  .bar-val.margin  { color: #e86a6a; }
+
+  /* Etichetta fatturato sotto */
+  .bar-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #93A4B8;
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  .bar-label.active {
+    color: #FAB450;
+  }
+
+  /* Freccia divergenza */
+  .divergence-arrow {
+    position: absolute;
+    right: 8px;
+    top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .divergence-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #FAB450;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Insight box */
+  .insight-box {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: #1A2942;
+    border-radius: 12px;
+    border-left: 3px solid #FAB450;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .insight-number {
+    font-size: 46px;
+    font-weight: 900;
+    color: #e86a6a;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .insight-text {
+    font-size: 17px;
+    font-weight: 400;
+    color: #93A4B8;
+    line-height: 1.45;
+  }
+  .insight-text strong {
+    color: #F0F0EB;
+    font-weight: 700;
+  }
+
+  /* Footer row */
+  .footer-row {
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 16px;
+  }
+
+  .credential {
+    font-size: 14px;
+    font-weight: 700;
+    color: #93A4B8;
+    letter-spacing: 0.04em;
+  }
+  .credential span {
+    color: #FAB450;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FAB450;
+    color: #0F1825;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .cta-arrow {
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  /* Logo */
+  .logo {
+    position: absolute;
+    top: 64px;
+    right: 64px;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.20em;
+    color: #FAB450;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  /* Separatore */
+  .divider {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 1px;
+    background: rgba(147,164,184,0.12);
+    margin: 0 0 20px 16px;
+    width: calc(100% - 16px);
+  }
+</style>
+</head>
+<body>
+<div class="creative">
+
+  <div class="accent-line"></div>
+
+  <!-- Qualificatore -->
+  <div class="qualifier">
+    <div class="qualifier-dot"></div>
+    <span class="qualifier-text">eCommerce italiani &nbsp;·&nbsp; 25k+ /mese</span>
+  </div>
+
+  <!-- Titolo -->
+  <div class="headline">
+    Più vendi,<br>
+    più ogni cliente<br>
+    <span class="highlight">ti costa caro.</span>
+  </div>
+
+  <!-- Sottotitolo -->
+  <div class="subhead">
+    A 50.000€/mese il costo di acquisizione erode il margine<br>
+    più veloce di quanto il fatturato lo costruisca.
+  </div>
+
+  <!-- Grafico -->
+  <div class="chart-area">
+    <div class="axis-label-row">
+      <span class="axis-title">Fatturato mensile</span>
+      <div class="axis-legend">
+        <div class="legend-item">
+          <div class="legend-dot revenue"></div>
+          <span>Fatturato</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot margin"></div>
+          <span>Margine netto</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bars-container">
+      <!-- 20k -->
+      <div class="bar-group">
+        <div class="bar-pair">
+          <div class="bar revenue" style="height:72px;">
+            <span class="bar-val revenue">+12%</span>
+          </div>
+          <div class="bar margin" style="height:58px;">
+            <span class="bar-val margin">28%</span>
+          </div>
+        </div>
+        <div class="bar-label">20k</div>
+      </div>
+      <!-- 30k -->
+      <div class="bar-group">
+        <div class="bar-pair">
+          <div class="bar revenue" style="height:108px;">
+            <span class="bar-val revenue">+18%</span>
+          </div>
+          <div class="bar margin" style="height:78px;">
+            <span class="bar-val margin">24%</span>
+          </div>
+        </div>
+        <div class="bar-label">30k</div>
+      </div>
+      <!-- 40k -->
+      <div class="bar-group">
+        <div class="bar-pair">
+          <div class="bar revenue" style="height:152px;">
+            <span class="bar-val revenue">+24%</span>
+          </div>
+          <div class="bar margin" style="height:90px;">
+            <span class="bar-val margin">19%</span>
+          </div>
+        </div>
+        <div class="bar-label">40k</div>
+      </div>
+      <!-- 50k — ANCORA -->
+      <div class="bar-group">
+        <div class="bar-pair">
+          <div class="bar revenue" style="height:200px; box-shadow: 0 0 18px rgba(77,182,122,0.25);">
+            <span class="bar-val revenue">+30%</span>
+          </div>
+          <div class="bar margin" style="height:94px; box-shadow: 0 0 18px rgba(232,106,106,0.25);">
+            <span class="bar-val margin">14%</span>
+          </div>
+        </div>
+        <div class="bar-label active">50k ◀</div>
+      </div>
+      <!-- 70k -->
+      <div class="bar-group">
+        <div class="bar-pair">
+          <div class="bar revenue" style="height:252px;">
+            <span class="bar-val revenue">+38%</span>
+          </div>
+          <div class="bar margin" style="height:84px;">
+            <span class="bar-val margin">10%</span>
+          </div>
+        </div>
+        <div class="bar-label">70k</div>
+      </div>
+      <!-- 100k -->
+      <div class="bar-group">
+        <div class="bar-pair">
+          <div class="bar revenue" style="height:280px;">
+            <span class="bar-val revenue">+48%</span>
+          </div>
+          <div class="bar margin" style="height:62px;">
+            <span class="bar-val margin">7%</span>
+          </div>
+        </div>
+        <div class="bar-label">100k</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight box -->
+  <div class="insight-box">
+    <div class="insight-number">−18%</div>
+    <div class="insight-text">
+      A 50.000€/mese il margine netto medio scende al <strong>14%</strong>.<br>
+      L'email recupera clienti già acquisiti: <strong>zero CAC, margine pieno.</strong>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-row">
+    <div class="credential">Su <span>150+ account</span> italiani analizzati · 7 anni su Klaviyo</div>
+    <div class="cta">Calcola il tuo <span class="cta-arrow">→</span></div>
+  </div>
+
+  <!-- Logo -->
+  <div class="logo">mailift</div>
+
+</div>
+</body>
+</html>

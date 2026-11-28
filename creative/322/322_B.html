@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Mailift — Creative B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0f18; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+  .creative {
+    width: 1080px;
+    height: 1080px;
+    background: #0F1825;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    padding: 64px;
+  }
+
+  /* Alone radiale oro in alto */
+  .creative::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 480px;
+    background: radial-gradient(ellipse at center, rgba(250,180,80,0.08) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Sfondo pattern griglia leggero */
+  .creative::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(147,164,184,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147,164,184,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Qualificatore */
+  .qualifier {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(250,180,80,0.10);
+    border: 1px solid rgba(250,180,80,0.25);
+    border-radius: 6px;
+    padding: 6px 14px;
+    margin-bottom: 32px;
+    align-self: flex-start;
+  }
+  .qualifier-text {
+    font-size: 14px;
+    font-weight: 800;
+    color: #FAB450;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+
+  /* Titolo */
+  .headline {
+    position: relative;
+    z-index: 1;
+    font-size: 66px;
+    font-weight: 900;
+    color: #F0F0EB;
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+    margin-bottom: 12px;
+    max-width: 900px;
+  }
+  .headline em {
+    font-style: normal;
+    color: #FAB450;
+  }
+
+  /* Sottotitolo */
+  .subhead {
+    position: relative;
+    z-index: 1;
+    font-size: 21px;
+    font-weight: 400;
+    color: #93A4B8;
+    line-height: 1.5;
+    margin-bottom: 52px;
+    max-width: 820px;
+  }
+
+  /* ── VISUALIZZAZIONE PERCORSO CLIENTE ── */
+  .journey {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 32px;
+    height: 200px;
+  }
+
+  /* Nodo */
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .node-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .node-circle.paid {
+    background: linear-gradient(135deg, #1F2E45, #253550);
+    border: 2px solid #4db67a;
+    color: #4db67a;
+  }
+  .node-circle.order {
+    background: linear-gradient(135deg, #1F2E45, #253550);
+    border: 2px solid #FAB450;
+    color: #FAB450;
+  }
+  .node-circle.void {
+    background: rgba(232,106,106,0.06);
+    border: 2px dashed rgba(232,106,106,0.40);
+    color: rgba(232,106,106,0.50);
+  }
+
+  .node-label {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93A4B8;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    max-width: 90px;
+  }
+  .node-label.highlight { color: #FAB450; }
+  .node-label.danger    { color: rgba(232,106,106,0.70); }
+
+  .node-sublabel {
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #4a5e74;
+    text-align: center;
+    max-width: 90px;
+    line-height: 1.3;
+  }
+
+  /* Connettore freccia */
+  .connector {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 34px;
+    position: relative;
+  }
+  .connector-line {
+    flex: 1;
+    height: 2px;
+    position: relative;
+  }
+  .connector-line.solid {
+    background: linear-gradient(90deg, #4db67a, #FAB450);
+  }
+  .connector-line.dashed {
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(232,106,106,0.35) 0px,
+      rgba(232,106,106,0.35) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+  .connector-arrow {
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+  }
+  .connector-arrow.solid {
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #FAB450;
+  }
+  .connector-arrow.dashed {
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid rgba(232,106,106,0.35);
+  }
+
+  /* Etichetta costo sopra connettore */
+  .connector-cost {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 800;
+    color: #e86a6a;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  .connector-cost.ok {
+    color: #4db67a;
+  }
+
+  /* Box "vuoto" grande */
+  .void-box {
+    position: relative;
+    z-index: 1;
+    background: rgba(232,106,106,0.04);
+    border: 1.5px dashed rgba(232,106,106,0.30);
+    border-radius: 14px;
+    padding: 20px 28px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .void-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(232,106,106,0.10);
+    border: 1.5px dashed rgba(232,106,106,0.40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: rgba(232,106,106,0.60);
+    flex-shrink: 0;
+  }
+  .void-text {
+    font-size: 18px;
+    font-weight: 400;
+    color: #93A4B8;
+    line-height: 1.5;
+  }
+  .void-text strong {
+    color: #F0F0EB;
+    font-weight: 700;
+  }
+  .void-text .red {
+    color: #e86a6a;
+    font-weight: 700;
+  }
+
+  /* Stat row */
+  .stat-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    flex: 1;
+    background: #1A2942;
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-top: 2px solid transparent;
+  }
+  .stat-card.green { border-top-color: #4db67a; }
+  .stat-card.red   { border-top-color: #e86a6a; }
+  .stat-card.gold  { border-top-color: #FAB450; }
+  .stat-number {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-number.green { color: #4db67a; }
+  .stat-number.red   { color: #e86a6a; }
+  .stat-number.gold  { color: #FAB450; }
+  .stat-desc {
+    font-size: 13px;
+    font-weight: 400;
+    color: #93A4B8;
+    line-height: 1.4;
+  }
+
+  /* Footer row */
+  .footer-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .credential {
+    font-size: 14px;
+    font-weight: 700;
+    color: #93A4B8;
+    letter-spacing: 0.03em;
+  }
+  .credential span { color: #FAB450; }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FAB450;
+    color: #0F1825;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    padding: 14px 28px;
+    border-radius: 10px;
+  }
+
+  /* Logo */
+  .logo {
+    position: absolute;
+    top: 64px;
+    right: 64px;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.20em;
+    color: #FAB450;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+<div class="creative">
+
+  <!-- Qualificatore -->
+  <div class="qualifier">
+    <span class="qualifier-text">eCommerce italiani &nbsp;·&nbsp; 25k+ /mese</span>
+  </div>
+
+  <!-- Titolo -->
+  <div class="headline">
+    Hai già pagato<br>
+    per <em>acquisirli.</em><br>
+    La seconda vendita dov'è?
+  </div>
+
+  <!-- Sottotitolo -->
+  <div class="subhead">
+    A 25.000€/mese il riacquisto dovrebbe valere 6.000€.<br>
+    Senza flussi email attivi, quei clienti comprano altrove.
+  </div>
+
+  <!-- Percorso cliente -->
+  <div class="journey">
+
+    <!-- Nodo 1: Ads -->
+    <div class="node">
+      <div class="node-circle paid">€</div>
+      <div class="node-label highlight">Ads<br>pagate</div>
+      <div class="node-sublabel">CAC 18–35€</div>
+    </div>
+
+    <!-- Connettore 1 -->
+    <div class="connector">
+      <div class="connector-line solid">
+        <div class="connector-arrow solid"></div>
+        <span class="connector-cost ok" style="top:-18px;">Clic &amp; visita</span>
+      </div>
+    </div>
+
+    <!-- Nodo 2: Primo ordine -->
+    <div class="node">
+      <div class="node-circle order">1°</div>
+      <div class="node-label highlight">Primo<br>ordine</div>
+      <div class="node-sublabel">Margine<br>già ridotto</div>
+    </div>
+
+    <!-- Connettore 2 — dashed -->
+    <div class="connector">
+      <div class="connector-line dashed">
+        <div class="connector-arrow dashed"></div>
+        <span class="connector-cost" style="top:-18px;">Nessun flusso</span>
+      </div>
+    </div>
+
+    <!-- Nodo 3: Vuoto -->
+    <div class="node">
+      <div class="node-circle void">?</div>
+      <div class="node-label danger">Secondo<br>ordine</div>
+      <div class="node-sublabel" style="color:rgba(232,106,106,0.45);">Non arriva</div>
+    </div>
+
+    <!-- Connettore 3 — dashed -->
+    <div class="connector">
+      <div class="connector-line dashed">
+        <div class="connector-arrow dashed"></div>
+      </div>
+    </div>
+
+    <!-- Nodo 4: Cliente perso -->
+    <div class="node">
+      <div class="node-circle void" style="font-size:22px;">✕</div>
+      <div class="node-label danger">Cliente<br>perso</div>
+      <div class="node-sublabel" style="color:rgba(232,106,106,0.45);">Compra<br>altrove</div>
+    </div>
+
+  </div>
+
+  <!-- Box vuoto -->
+  <div class="void-box">
+    <div class="void-icon">∅</div>
+    <div class="void-text">
+      A 25k/mese il <strong>tasso di riacquisto medio</strong> è al 18%.<br>
+      Con flussi email attivi sale al <strong>34–42%</strong>: <span class="red">+6.000€/mese a costo zero di acquisizione.</span>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stat-row">
+    <div class="stat-card green">
+      <div class="stat-number green">34%</div>
+      <div class="stat-desc">Tasso riacquisto<br>con email attive</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-number red">18%</div>
+      <div class="stat-desc">Tasso riacquisto<br>senza flussi</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-number gold">+6k</div>
+      <div class="stat-desc">Revenue mensile<br>recuperabile a 25k</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-row">
+    <div class="credential">Su <span>150+ account</span> italiani · 5M€+ revenue email generata</div>
+    <div class="cta">Calcola il tuo →</div>
+  </div>
+
+  <!-- Logo -->
+  <div class="logo">mailift</div>
+
+</div>
+</body>
+</html>
