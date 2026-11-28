@@ -126,3 +126,9 @@ lanciare **una volta sola** per generare il token in `tokens/`.
 | `control_server.py` + `control_dashboard.html.tpl` | Dashboard di controllo |
 | `manus_bridge.py` / `manus_session.py` | Integrazione Manus |
 | `make_blueprints/` | Blueprint Make.com |
+
+---
+
+## Archiviati (2026-11-28)
+
+Alcuni tool non più in uso sono stati spostati in [`_archivio/`](_archivio/LEGGIMI.md): triage email, script una tantum per Meta Ads (`create_322_*`, `fb_restore_archived`, `swap_images_and_live`, `watch_unblock_swap`) e simulazioni (`simula_*`).
