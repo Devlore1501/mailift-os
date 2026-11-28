@@ -60,6 +60,8 @@ _setup_logging()
 async def lifespan(app: FastAPI):
     init_db()
     logging.getLogger("app.main").info("backend lifespan start: db initialized")
+    from app.services import autofatture_jobs
+    autofatture_jobs.start()
     yield
     logging.getLogger("app.main").info("backend lifespan stop")
 
@@ -120,6 +122,13 @@ app.include_router(history.router)
 def healthz() -> dict[str, str]:
     """Liveness per il load balancer: non tocca FiC ne' Gmail."""
     return {"status": "ok"}
+
+
+@app.get("/api/autofatture-jobs")
+def autofatture_jobs_status() -> dict:
+    """Stato dei job autofatture nel server (dietro login)."""
+    from app.services import autofatture_jobs
+    return autofatture_jobs.status()
 
 
 # Frontend buildato (npm run build) servito dallo stesso processo: una sola

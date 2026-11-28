@@ -36,17 +36,34 @@ def _bootstrap_persistent_secrets() -> None:
     Il refresh del token FiC e quello dei token Gmail aggiornano dei file: se
     restassero solo variabili d'ambiente dell'host, a ogni riavvio si
     ripartirebbe dal token vecchio. Al primo avvio quindi si copiano su file:
-      - FIC_*                      -> MAILIFT_ENV_PATH
+      - FIC_*, REVOLUT_*           -> MAILIFT_ENV_PATH (solo le chiavi non ancora nel file)
+      - REVOLUT_PRIVATE_KEY_PEM    -> REVOLUT_PRIVATE_KEY_PATH
       - GMAIL_TOKEN_<ACCOUNT>_JSON -> GMAIL_TOKEN_<ACCOUNT> (path del token)
-    Dal secondo avvio in poi i file sul volume sono la fonte di verita'.
+    Una chiave gia' presente nel file non viene toccata: dal primo avvio in poi
+    i file sul volume sono la fonte di verita'.
     """
     env_file = os.environ.get("MAILIFT_ENV_PATH")
-    if env_file and not Path(env_file).exists():
-        fic = {k: v for k, v in os.environ.items() if k.startswith("FIC_")}
-        if fic:
-            Path(env_file).parent.mkdir(parents=True, exist_ok=True)
-            Path(env_file).write_text("".join(f"{k}={v}\n" for k, v in sorted(fic.items())))
-            os.chmod(env_file, 0o600)
+    if env_file:
+        path = Path(env_file)
+        have = set()
+        if path.exists():
+            have = {l.split("=", 1)[0].strip() for l in path.read_text().splitlines() if "=" in l}
+        new = {k: v for k, v in os.environ.items()
+               if k.startswith(("FIC_", "REVOLUT_")) and k not in have
+               and k not in ("REVOLUT_PRIVATE_KEY_PEM", "REVOLUT_PRIVATE_KEY_PATH")}
+        if new:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            old = path.read_text() if path.exists() else ""
+            if old and not old.endswith("\n"):
+                old += "\n"
+            path.write_text(old + "".join(f"{k}={v}\n" for k, v in sorted(new.items())))
+            os.chmod(path, 0o600)
+    pem = os.environ.get("REVOLUT_PRIVATE_KEY_PEM")
+    pem_path = os.environ.get("REVOLUT_PRIVATE_KEY_PATH")
+    if pem and pem_path and not Path(pem_path).exists():
+        Path(pem_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(pem_path).write_text(pem.replace("\\n", "\n").strip() + "\n")
+        os.chmod(pem_path, 0o600)
     for account in ("PERSONAL", "BUSINESS"):
         content = os.environ.get(f"GMAIL_TOKEN_{account}_JSON")
         target = os.environ.get(f"GMAIL_TOKEN_{account}")

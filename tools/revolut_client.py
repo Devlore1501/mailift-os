@@ -26,19 +26,23 @@ import requests
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
-ENV_PATH = Path.home() / ".secrets" / "mailift" / ".env"
+ENV_PATH = Path(os.environ.get("MAILIFT_ENV_PATH") or Path.home() / ".secrets" / "mailift" / ".env")
 if not ENV_PATH.exists():
     ENV_PATH = ROOT / ".env"
+# Online (MAILIFT_ENV_PATH impostato) il file sul volume ha i token aggiornati dal
+# refresh e vince sulle variabili dell'host.
+_OVERRIDE = bool(os.environ.get("MAILIFT_ENV_PATH"))
 
 REVOLUT_API_BASE = "https://b2b.revolut.com/api/1.0"
 MAX_COUNT = 1000
 
-PRIVATE_KEY_PATH = Path.home() / ".secrets" / "mailift" / "revolut_private_key.pem"
+PRIVATE_KEY_PATH = Path(os.environ.get("REVOLUT_PRIVATE_KEY_PATH")
+                        or Path.home() / ".secrets" / "mailift" / "revolut_private_key.pem")
 
 
 def _load_credentials() -> tuple[str, str, str]:
     """Ritorna (client_id, access_token, refresh_token)."""
-    load_dotenv(ENV_PATH)
+    load_dotenv(ENV_PATH, override=_OVERRIDE)
     client_id = os.getenv("REVOLUT_CLIENT_ID", "").strip()
     access_token = os.getenv("REVOLUT_ACCESS_TOKEN", "").strip()
     refresh_token = os.getenv("REVOLUT_REFRESH_TOKEN", "").strip()
@@ -74,7 +78,9 @@ def _refresh_token(client_id: str, refresh_token: str) -> str:
     new_refresh = tokens.get("refresh_token", refresh_token)
     if not new_access:
         raise RuntimeError(f"Refresh fallito: {tokens}")
-    _update_env({"REVOLUT_ACCESS_TOKEN": new_access, "REVOLUT_REFRESH_TOKEN": new_refresh})
+    updates = {"REVOLUT_ACCESS_TOKEN": new_access, "REVOLUT_REFRESH_TOKEN": new_refresh}
+    _update_env(updates)
+    os.environ.update(updates)
     return new_access
 
 

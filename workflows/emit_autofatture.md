@@ -16,6 +16,19 @@ invia" sulla UI di FiC.
 
 Il ciclo mensile ha due tempi: **il piano arriva da solo, la creazione la fai tu.**
 
+**Dove gira (28/11/2026):** il piano mensile, le proposte giornaliere e la
+lettura di Telegram passano sul server Railway (webapp con `AUTOFATTURE_JOBS=1`),
+cosi' funzionano anche a Mac spento. Guida al deploy in
+[webapp/README.md](../webapp/README.md#online-docker). Finche' il server non e'
+verificato restano attivi i job launchd sul Mac descritti sotto; poi si spengono
+(`tools/launchd/install.sh uninstall tutti`), mai tutti e due insieme.
+
+**Archivio fatture:** ogni PDF di fattura inoltrato su Telegram, o trovato in Gmail
+con l'importo giusto, viene salvato su Google Drive (info@mailift.com) in
+`Fatture fornitori/AAAA-MM/<fornitore> - <numero>.pdf`
+([tools/invoice_archive.py](../tools/invoice_archive.py)). Un file con lo stesso
+nome non viene ricaricato.
+
 ### 1. Piano mensile automatico (launchd)
 [tools/monthly_autofatture.py](../tools/monthly_autofatture.py) prepara il piano
 del mese scorso e **non crea niente su Fatture in Cloud**:

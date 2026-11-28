@@ -220,7 +220,7 @@ class AutofatturaInput:
 
 class FicClient:
     def __init__(self) -> None:
-        load_dotenv(ENV_PATH)
+        load_dotenv(ENV_PATH, override=bool(os.environ.get("MAILIFT_ENV_PATH")))
         self.client_id = os.environ["FIC_CLIENT_ID"]
         self.client_secret = os.environ["FIC_CLIENT_SECRET"]
         self.access_token = os.environ.get("FIC_ACCESS_TOKEN", "")

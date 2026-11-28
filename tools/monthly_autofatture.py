@@ -48,7 +48,7 @@ from dotenv import load_dotenv  # noqa: E402
 from tools import revolut_client  # noqa: E402
 
 ENV_PATH = Path(os.environ.get("MAILIFT_ENV_PATH") or Path.home() / ".secrets" / "mailift" / ".env")
-load_dotenv(ENV_PATH if ENV_PATH.exists() else ROOT / ".env")
+load_dotenv(ENV_PATH if ENV_PATH.exists() else ROOT / ".env", override=bool(os.environ.get("MAILIFT_ENV_PATH")))
 
 TMP = ROOT / ".tmp"
 INBOX = ROOT / "inbox"

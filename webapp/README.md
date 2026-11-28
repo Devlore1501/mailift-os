@@ -75,8 +75,33 @@ L'immagine (`webapp/Dockerfile`, build dalla root del repo) contiene frontend bu
 | `/data/mailift.env` | token FiC: il refresh lo riscrive, per questo sta sul volume |
 | `/data/tokens/` | token Gmail |
 | `/data/tmp/` | PDF fatture fornitori scaricati |
+| `/data/revolut_private_key.pem` | chiave privata Revolut (refresh del token) |
+| `/data/tmp/autofatture_daily/` | stato del flusso giornaliero Telegram e ultimi giri dei job |
 
-**Deploy su Render** con `webapp/render.yaml`:
+**Deploy su Railway** (scelto il 28/11/2026, `railway.json` nella root del repo):
+1. Nel progetto Railway che c'e' gia': New → GitHub Repo → `mailift-os`, branch `backoffice`. Il build usa `webapp/Dockerfile` (lo legge da `railway.json`).
+2. Sul servizio: Volume montato su `/data`; una sola replica.
+3. Variabili (le inserisce Lorenzo nella dashboard, mai nel repo):
+   - `RAILWAY_RUN_UID=0` (il volume e' di root, l'immagine gira come utente `app`)
+   - `WEBAPP_PASSWORD`, `WEBAPP_SECRET`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL=claude-opus-5-5`
+   - `FIC_CLIENT_ID`, `FIC_CLIENT_SECRET`, `FIC_ACCESS_TOKEN`, `FIC_REFRESH_TOKEN`, `FIC_COMPANY_ID=1484061`
+   - `REVOLUT_CLIENT_ID`, `REVOLUT_ACCESS_TOKEN`, `REVOLUT_REFRESH_TOKEN`, `REVOLUT_PRIVATE_KEY_PEM` (contenuto del .pem)
+   - `GMAIL_TOKEN_PERSONAL_JSON`, `GMAIL_TOKEN_BUSINESS_JSON` (contenuto dei file in `tokens/`)
+   - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID_LORENZO`
+   - `AUTOFATTURE_JOBS=1`: accende nel server i job che prima giravano con launchd
+   - opzionale `INVOICE_DRIVE_FOLDER_ID`: cartella Drive per le fatture (default "Fatture fornitori" nel Drive di info@mailift.com)
+4. Al primo avvio FiC, Revolut, la chiave e i token Gmail vengono copiati su `/data`; dopo, la fonte di verita' sono quei file.
+5. Verifica: `/api/healthz`, poi da loggato `/api/autofatture-jobs`; su Telegram `/stato`.
+6. Solo dopo: sul Mac `tools/launchd/install.sh uninstall tutti`, altrimenti Mac e server leggono Telegram insieme e mandano proposte doppie.
+
+Con `AUTOFATTURE_JOBS=1` il server fa da solo, anche a Mac spento:
+- legge Telegram in long polling e risponde in pochi secondi a pulsanti, `/stato`, `/aiuto` e PDF;
+- alle 08:30 (ora di Roma) manda le proposte giornaliere;
+- alle 09:00 prepara il piano mensile, dal giorno 3.
+
+Ogni fattura (PDF inoltrato su Telegram o trovata in Gmail con importo giusto) viene salvata su Drive in `Fatture fornitori/AAAA-MM/<fornitore> - <numero>.pdf`. `live` in `tools/autofatture_daily.json` resta `false` finche' Lorenzo non dice di partire: cambiarlo richiede un commit e un nuovo deploy. Mai invio al SDI dai job.
+
+**Deploy su Render** (alternativa non usata) con `webapp/render.yaml`:
 1. Dashboard → New → Blueprint, repo `mailift-os`, Blueprint path `webapp/render.yaml`.
 2. Compila i valori segreti richiesti:
    - `WEBAPP_PASSWORD`

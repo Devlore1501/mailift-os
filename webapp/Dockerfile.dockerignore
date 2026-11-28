@@ -9,6 +9,12 @@
 !tools/send_autofatture_sdi.py
 !tools/verify_suppliers_from_email.py
 !tools/gmail_client.py
+!tools/daily_autofatture.py
+!tools/monthly_autofatture.py
+!tools/revolut_client.py
+!tools/revolut_oauth_setup.py
+!tools/invoice_archive.py
+!tools/autofatture_daily.json
 !webapp/backend/requirements.txt
 !webapp/backend/app/**
 !webapp/frontend/**

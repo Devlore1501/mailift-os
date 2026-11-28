@@ -50,7 +50,7 @@ import requests  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 
 ENV_PATH = Path(os.environ.get("MAILIFT_ENV_PATH") or Path.home() / ".secrets" / "mailift" / ".env")
-load_dotenv(ENV_PATH if ENV_PATH.exists() else ROOT / ".env")
+load_dotenv(ENV_PATH if ENV_PATH.exists() else ROOT / ".env", override=bool(os.environ.get("MAILIFT_ENV_PATH")))
 
 CONFIG_PATH = ROOT / "tools" / "autofatture_daily.json"
 STATE_DIR = ROOT / ".tmp" / "autofatture_daily"
@@ -203,7 +203,8 @@ def find_invoice(tx: dict, candidate: dict, services: dict | None) -> dict[str, 
                 match = abs(total - target) <= 0.02 or abs(total - target_eur) <= 0.02
                 info = {"pdf": str(pdf), "account": account, "data": data}
                 if match:
-                    return {"status": "found", **info}
+                    from invoice_archive import safe_archive
+                    return {"status": "found", **info, "drive": safe_archive(pdf, data)}
                 if best["status"] in ("not_found", "bill_to"):
                     best = {"status": "amount_mismatch", **info}
     return best
@@ -262,6 +263,8 @@ def proposal_text(item: dict, live: bool) -> str:
         where = "inviata da te su Telegram" if inv.get("account") == "telegram" else f"in Gmail ({inv.get('account')})"
         lines.append(f"Fattura {where}: n. {data.get('invoice_number') or '?'} "
                      f"del {_it_date(data.get('invoice_date') or '')}, importo coincide, intestata a Mailift")
+        if (inv.get("drive") or {}).get("path"):
+            lines.append(f"Salvata su Drive: {inv['drive']['path']}")
         if data.get("iva_applied"):
             lines.append("ATTENZIONE: sulla fattura c'e' IVA applicata. Forse non serve l'autofattura.")
         if (data.get("supplier_country_iso") or "").upper() not in ("", (c.get("supplier_country") or "").upper()):
@@ -632,6 +635,12 @@ def handle_pdf(state: dict, msg: dict, cfg: dict, live: bool) -> str | None:
     head = (f"Fattura letta: {data.get('supplier_legal_name') or '?'} ({data.get('supplier_country_iso') or '?'}), "
             f"n. {data.get('invoice_number') or '?'} del {_it_date(data.get('invoice_date') or '')}, "
             f"totale {data.get('total_gross')} {data.get('currency') or ''}")
+    from invoice_archive import safe_archive
+    drive = safe_archive(pdf, data)
+    if drive and drive.get("path"):
+        head += f"\nSalvata su Drive: {drive['path']}" + (" (c'era gia')" if drive.get("already") else "")
+    elif drive:
+        head += f"\nNon sono riuscito a salvarla su Drive: {drive.get('error')}"
     if not ok:
         head += "\nATTENZIONE: non risulta intestata a Mailift (va corretta sul portale del fornitore)."
     if (data.get("supplier_country_iso") or "").upper() == "IT":
@@ -651,7 +660,7 @@ def handle_pdf(state: dict, msg: dict, cfg: dict, live: bool) -> str | None:
             return head + f"\nPagamento del {_it_date(tx['date'])} trovato, ma il classificatore dice: {why}."
         it = {"key": k, "tx": tx, "candidate": cands[0]}
         state["items"][k] = it
-    invoice = {"status": "found", "pdf": str(pdf), "account": "telegram", "data": data}
+    invoice = {"status": "found", "pdf": str(pdf), "account": "telegram", "data": data, "drive": drive}
     grp = mensile_group(cfg, it["candidate"])
     if grp:
         it.update(status="mensile", group=grp, invoice=invoice)
@@ -695,25 +704,35 @@ def handle_message(state: dict, msg: dict, cfg: dict, live: bool) -> None:
 def cmd_poll(args) -> int:
     cfg = load_config()
     live = bool(cfg.get("live")) and not args.dry_run
-    with locked_state(Path(args.state) if args.state else STATE_PATH) as state:
-        try:
-            updates = _tg("getUpdates", offset=state["offset"], timeout=0,
-                          allowed_updates=["callback_query", "message"])
-        except TelegramConflict:
-            print("[daily] un altro processo (telegram_bot.py?) legge Telegram: poll saltato")
-            return 0
-        if updates:
-            print(f"[daily] {datetime.now():%Y-%m-%d %H:%M:%S} poll: {len(updates)} aggiornamenti (offset {state['offset']})")
+    path = Path(args.state) if args.state else STATE_PATH
+    # getUpdates FUORI dal lock: con il long polling (--timeout) l'attesa non
+    # blocca propose. C'e' un solo lettore, quindi l'offset letto qui e' valido.
+    try:
+        offset = json.loads(path.read_text()).get("offset", 0) if path.exists() else 0
+    except (OSError, ValueError):
+        offset = 0
+    try:
+        updates = _tg("getUpdates", offset=offset, timeout=args.timeout,
+                      allowed_updates=["callback_query", "message"])
+    except TelegramConflict:
+        print("[daily] un altro processo legge Telegram (telegram_bot.py o il server): poll saltato")
+        return 0
+    if not updates:
+        return 0
+    with locked_state(path) as state:
+        print(f"[daily] {datetime.now():%Y-%m-%d %H:%M:%S} poll: {len(updates)} aggiornamenti (offset {state['offset']})")
         for u in updates:
+            if u["update_id"] < state["offset"]:
+                continue
             # offset salvato PRIMA di gestire: un messaggio che manda in crash non blocca la coda
             state["offset"] = u["update_id"] + 1
-            save_state(Path(args.state) if args.state else STATE_PATH, state)
+            save_state(path, state)
             cq = u.get("callback_query")
             if cq:
                 handle_callback(state, cq, live)
             elif u.get("message"):
                 handle_message(state, u["message"], cfg, live)
-            save_state(Path(args.state) if args.state else STATE_PATH, state)
+            save_state(path, state)
     return 0
 
 
@@ -741,7 +760,9 @@ def main() -> int:
     pp.add_argument("--today", help="Data da simulare (YYYY-MM-DD)")
     pp.add_argument("--no-send", action="store_true", help="Non scrive su Telegram")
     pp.add_argument("--no-gmail", action="store_true", help="Non cerca le fatture in Gmail")
-    for p in (pp, sub.add_parser("poll"), sub.add_parser("status")):
+    pl = sub.add_parser("poll")
+    pl.add_argument("--timeout", type=int, default=0, help="Long polling in secondi (server: 25)")
+    for p in (pp, pl, sub.add_parser("status")):
         p.add_argument("--state", help="File di stato (default .tmp/autofatture_daily/state.json)")
         p.add_argument("--dry-run", action="store_true", help="Forza la simulazione anche con live=true")
     args = ap.parse_args()
