@@ -203,7 +203,15 @@ def classify_statement(statement_id: str) -> tuple[list[dict], list[dict]]:
     Se la classificazione fallisce l'errore risale al job: nessun fallback,
     meglio un run fermo che autofatture inventate.
     """
-    prep = _prep.prepare(_load_transactions(statement_id))
+    # Gli addebiti gia' autofatturati dal flusso giornaliero ([rev:...] su FiC) escono subito
+    emitted: dict[str, str] = {}
+    client = _get_fic_client()
+    if client is not None:
+        try:
+            emitted = _prep.emitted_rev_keys(client.list_self_supplier_invoices())
+        except Exception as e:
+            logger.warning("lettura autofatture FiC per esclusione [rev:] non riuscita: %s", e)
+    prep = _prep.prepare(_load_transactions(statement_id), emitted)
     _db_upsert_statement(
         statement_id, excluded=prep["excluded"], orphan_refunds=prep["orphan_refunds"]
     )

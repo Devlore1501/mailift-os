@@ -25,7 +25,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from parse_bank_statement import parse_statement
-from autofatture_prep import prepare
+from autofatture_prep import emitted_rev_keys, prepare
 from classify_transactions import classify
 from fic_client import AutofatturaInput, AutofatturaLine, FicClient
 
@@ -129,7 +129,12 @@ def main() -> int:
     print(f"[1/4] Parsing {args.statement}...")
     transactions = parse_statement(args.statement)
     # Come la webapp: via giroconti tra conti propri e addebiti rimborsati per intero
-    prep = prepare(transactions)
+    try:  # esclude gli addebiti gia' autofatturati dal flusso giornaliero
+        emitted = emitted_rev_keys(FicClient().list_self_supplier_invoices())
+    except Exception as e:
+        emitted = {}
+        print(f"      ! autofatture FiC non lette ({e}): niente esclusione dei gia' emessi")
+    prep = prepare(transactions, emitted)
     outflows = prep["outflows"]
     print(f"      {len(transactions)} movimenti totali, {len(outflows)} addebiti da classificare "
           f"({len(prep['excluded'])} esclusi tra giroconti e rimborsi)")

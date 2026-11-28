@@ -34,6 +34,11 @@ if not ENV_PATH.exists():
 API_BASE = "https://api-v2.fattureincloud.it"
 TOKEN_URL = f"{API_BASE}/oauth/token"
 
+def rev_key(tx_id: str) -> str:
+    """Chiave corta di un ID movimento Revolut (UUID): primi 13 caratteri, es. 6ae5a681-81c1."""
+    return (tx_id or "").strip()[:13]
+
+
 # Codici paese UE (per stabilire se applicare il fix CAP/Provincia/PIVA extra-UE)
 _EU_COUNTRIES = {
     "IT", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
@@ -204,6 +209,9 @@ class AutofatturaInput:
     ref_invoice_number: str = ""
     ref_invoice_date: date | None = None
     currency: str = "EUR"
+    # ID Revolut dei movimenti coperti (flusso giornaliero): finiscono nell'oggetto
+    # interno come [rev:...] e impediscono di autofatturare due volte lo stesso addebito.
+    source_ids: list[str] = field(default_factory=list)
 
     @property
     def total_net(self) -> float:
@@ -502,8 +510,11 @@ class FicClient:
         # L'oggetto interno (non quello visibile) porta il mese degli addebiti:
         # e' la chiave con cui find_duplicates riconosce un documento gia' emesso.
         internal_subject = subject
+        if af.source_ids:
+            # Prima del mese: _SUBJECT_MONTH_RE di autofatture_prep vuole il mese in fondo
+            internal_subject = f"{internal_subject[:150]} [rev:{' '.join(rev_key(i) for i in af.source_ids)}]"
         if af.ref_invoice_date:
-            internal_subject = f"{subject[:190]} [{af.ref_invoice_date:%Y-%m}]"
+            internal_subject = f"{internal_subject[:240]} [{af.ref_invoice_date:%Y-%m}]"
         numeration = os.getenv("FIC_NUMERATION", "a")
         destinatario_code = os.getenv("FIC_DESTINATARIO_CODE", "M5UXCR1")
         regime_fiscale = _regime_fiscale_for_country(country_iso or "")

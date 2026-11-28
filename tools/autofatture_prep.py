@@ -50,8 +50,29 @@ def _is_internal_transfer(t: dict, accounts: set[str]) -> bool:
     return bool(m and m.group(2).strip().lower() in accounts)
 
 
-def prepare(txns: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+_REV_TAG_RE = re.compile(r"\[rev:([^\]]+)\]")
+
+
+def emitted_rev_keys(existing: list[dict[str, Any]]) -> dict[str, str]:
+    """Dai documenti FiC (con `subject`) ricava {chiave_movimento_revolut: "numero/sezionale"}.
+
+    Le autofatture del flusso giornaliero scrivono nell'oggetto interno
+    `[rev:<chiave> <chiave> ...]` (vedi fic_client.rev_key).
+    """
+    out: dict[str, str] = {}
+    for d in existing:
+        m = _REV_TAG_RE.search(d.get("subject") or "")
+        if m:
+            for k in m.group(1).split():
+                out[k] = f"{d.get('number')}/{d.get('numeration')}"
+    return out
+
+
+def prepare(txns: list[dict[str, Any]], emitted: dict[str, str] | None = None) -> dict[str, list[dict[str, Any]]]:
     """Ritorna {outflows, excluded, orphan_refunds}.
+
+    `emitted`: {chiave_revolut: numero} da emitted_rev_keys(). Gli addebiti gia'
+    autofatturati dal flusso giornaliero escono con motivo "gia' autofatturata".
 
     - outflows: addebiti da passare al classificatore
     - excluded: addebiti tolti, ognuno con `exclude_reason` e (per i rimborsi)
@@ -64,7 +85,10 @@ def prepare(txns: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     for t in txns:
         if t.get("amount", 0) >= 0:
             continue
-        if _is_internal_transfer(t, accounts):
+        key = (t.get("id") or "")[:13]
+        if emitted and key and key in emitted:
+            excluded.append({**t, "exclude_reason": f"gia' autofatturata ({emitted[key]})"})
+        elif _is_internal_transfer(t, accounts):
             excluded.append({**t, "exclude_reason": "giroconto interno"})
         else:
             candidates.append(t)

@@ -103,8 +103,16 @@ def build_plan(month_key: str) -> dict[str, Any]:
             "controlla token e conti prima di considerare il mese chiuso."
         )
 
+    # Autofatture gia' su FiC: servono per i duplicati e per escludere i movimenti
+    # gia' autofatturati dal flusso giornaliero ([rev:...] nell'oggetto interno)
+    try:
+        existing = FicClient().list_self_supplier_invoices()
+    except Exception as e:  # FiC giu': il piano resta valido, ma va detto
+        existing = None
+        print(f"[monthly] lettura autofatture FiC non riuscita: {e}")
+
     # 2. Esclusioni deterministiche
-    pre = prep.prepare(txns)
+    pre = prep.prepare(txns, prep.emitted_rev_keys(existing or []))
 
     # 3. Classificazione AI (se fallisce l'eccezione risale: niente piano parziale)
     candidates, skipped_it = ct.classify_split(pre["outflows"]) if pre["outflows"] else ([], [])
@@ -133,14 +141,10 @@ def build_plan(month_key: str) -> dict[str, Any]:
         })
 
     # 5. Duplicati su FiC (solo lettura)
-    dup_check_ok = True
-    try:
-        existing = FicClient().list_self_supplier_invoices()
+    dup_check_ok = existing is not None
+    if dup_check_ok:
         for r, hit in zip(rows, prep.find_duplicates(rows, existing)):
             r["duplicate"] = hit
-    except Exception as e:  # FiC giu': il piano resta valido, ma va detto
-        dup_check_ok = False
-        print(f"[monthly] controllo duplicati non riuscito: {e}")
 
     return {
         "status": "complete",

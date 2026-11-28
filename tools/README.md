@@ -75,6 +75,7 @@ lanciare **una volta sola** per generare il token in `tokens/`.
 | `fic_client.py` | Client Fatture in Cloud (`fic_device_setup.py` una volta) |
 | `run_autofatture.py` | Esecuzione autofatture TD17/18/19 |
 | `monthly_autofatture.py` | Piano mensile autofatture da Revolut, non crea nulla (launchd: `launchd/install.sh`) |
+| `daily_autofatture.py` | Proposte giornaliere su Telegram, crea su FiC dopo Approva (config `autofatture_daily.json`) |
 | `fix_autofatture_vat.py` | Correzione IVA su autofatture |
 | `parse_bank_statement.py` | Parsing estratti conto da `inbox/` |
 | `classify_transactions.py` | Classificazione movimenti bancari |

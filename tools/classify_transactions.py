@@ -70,6 +70,9 @@ sulle autofatture emesse nei mesi precedenti, sessione 2026-08-22):
 - "Gamma.app" -> Gamma Tech, Inc., US, TD17
 - "Paddle.net" -> Paddle.com Market Ltd, GB, TD17
 - "Anthropic" -> Anthropic, PBC, US, TD17
+- "To MDL ADVISORY LLC" (bonifico, riferimento INV-...) -> MDL Advisory LLC, US, extra-UE, TD17
+  (consulenza pagata con bonifico, non con carta: autofattura 108/a di ottobre 2026)
+- "Zadarma" -> Zadarma, BG, UE, TD17 (autofattura 112/a)
 - "Elevenlabs" -> ElevenLabs, Inc., US, TD17
 - "Lovable" -> Lovable Labs Incorporated, **US** (Dover, Delaware — extra-UE), TD17.
   Verificato sulla fattura 0LNAHU2R-0019 del 24/07/2026: l'emittente e' l'entita' statunitense,

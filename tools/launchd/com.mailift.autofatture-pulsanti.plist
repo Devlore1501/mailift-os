@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Ogni 2 minuti: legge i pulsanti Approva/Scarta/Rimanda da Telegram. Installazione: tools/launchd/install.sh -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.mailift.autofatture-pulsanti</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/lorenzobaretta/workflow ai/.venv/bin/python</string>
+        <string>/Users/lorenzobaretta/workflow ai/tools/daily_autofatture.py</string>
+        <string>poll</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/lorenzobaretta/workflow ai</string>
+    <key>StartInterval</key>
+    <integer>120</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/lorenzobaretta/workflow ai/.tmp/launchd_autofatture_daily.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/lorenzobaretta/workflow ai/.tmp/launchd_autofatture_daily.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

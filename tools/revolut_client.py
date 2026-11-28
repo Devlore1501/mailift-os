@@ -173,6 +173,9 @@ def get_transactions(
         merchant = tx.get("merchant") or {}
         desc = (merchant.get("full_name") or leg.get("description") or merchant.get("name")
                 or tx.get("reference") or "").strip()
+        if tx.get("type") == "transfer" and tx.get("reference") and tx["reference"] not in desc:
+            # Il riferimento del bonifico ("INV-002718") dice che si paga una fattura
+            desc = f"{desc} • {tx['reference']}"
         if tx.get("type") == "charge":
             # Commissioni del piano Revolut: l'API scrive solo "Company Pro plan fee"
             desc = f"Commissione Revolut Business • {desc}"
@@ -218,6 +221,10 @@ def get_transactions(
                 "currency": (leg.get("currency") or "EUR").upper()[:3],
                 "description": description,
                 "account": accounts.get(leg.get("account_id"), ""),
+                # Importo nella valuta dell'esercente (Skool: 99 USD): serve a
+                # riconoscere la fattura giusta in Gmail
+                "bill_amount": leg.get("bill_amount") if leg.get("bill_amount") is not None else leg["amount"],
+                "bill_currency": (leg.get("bill_currency") or leg.get("currency") or "EUR").upper(),
                 "type": tx.get("type", ""),
             })
 
@@ -263,7 +270,8 @@ def save_to_csv(transactions: list[dict[str, Any]], path: Path) -> Path:
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
             f,
-            fieldnames=["date", "description", "amount", "currency", "account", "type", "id"],
+            fieldnames=["date", "description", "amount", "currency", "account", "type", "id",
+                        "bill_amount", "bill_currency"],
             extrasaction="ignore",
         )
         writer.writeheader()

@@ -47,6 +47,53 @@ tools/launchd/install.sh uninstall    # disattiva
 Il job `monthly_autofatture` resta anche nello scheduler del bot Telegram
 (`/run monthly_autofatture`), ma fa la stessa cosa: solo piano.
 
+### 1b. Proposte giornaliere con approvazione su Telegram (dal 01/12/2026)
+[tools/daily_autofatture.py](../tools/daily_autofatture.py), configurato in
+[tools/autofatture_daily.json](../tools/autofatture_daily.json). Fornitori in due gruppi:
+
+- **subito** (tutti tranne i mensili): ogni mattina alle 08:30 arriva una proposta
+  per ogni addebito di almeno `min_age_days` giorni fa (default 3, cosi' un
+  rimborso arrivato nel frattempo lo toglie). La proposta mostra la fattura
+  trovata in Gmail per quel pagamento: date vicine e importo uguale, anche in
+  valuta (Skool 99 USD). Pulsanti:
+  - **Approva**: crea un'autofattura per quel pagamento, NON inviata al SDI;
+  - **Scarta**: niente autofattura;
+  - **Rimanda**: domani cerca di nuovo la fattura e la ripropone.
+- **mensili** (Meta, Digital Media, Google Ads, cioe' tanti addebiti al mese):
+  niente proposta per addebito. Dal giorno 3 un solo messaggio con le autofatture
+  accorpate del mese scorso e il pulsante "Crea".
+
+Sicurezza:
+- con `"live": false` Approva e Crea simulano soltanto. Si passa a `true` solo
+  dopo il via di Lorenzo;
+- non invia mai al SDI;
+- prima di creare rilegge FiC: non crea se il pagamento e' gia' emesso o se c'e'
+  un duplicato certo;
+- accetta i pulsanti solo dalla chat di Lorenzo.
+
+Ogni autofattura "subito" porta nell'oggetto interno l'ID del movimento Revolut
+(`[rev:6ae5a681-81c1]`, prima del `[YYYY-MM]`). `autofatture_prep.prepare()`
+esclude questi movimenti come "gia' autofatturata" in webapp, piano mensile e
+CLI, quindi lo stesso addebito non si emette due volte.
+
+Lo stato locale e' `.tmp/autofatture_daily/state.json`: se si perde, i pagamenti
+vengono riproposti, mai creati due volte.
+
+launchd: `com.mailift.autofatture-proposte` alle 08:30 e
+`com.mailift.autofatture-pulsanti` ogni 2 minuti
+(`tools/launchd/install.sh install giornaliero`). Se il Mac dorme, i pulsanti
+vengono letti al risveglio. Telegram conserva i clic per 24 ore: una proposta
+senza risposta viene ripresentata dopo 2 giorni.
+
+**Non avviare `telegram_bot.py` insieme a questo flusso**: due processi che
+leggono Telegram vanno in conflitto (HTTP 409) e il poll si sospende.
+
+```
+.venv/bin/python tools/daily_autofatture.py status    # proposte aperte, config live
+.venv/bin/python tools/daily_autofatture.py propose --from 2026-10-01 --to 2026-10-31 \
+    --today 2026-11-03 --state /tmp/prova.json --no-send --no-gmail   # prova su un mese passato
+```
+
 ### 2. Creazione e invio dalla webapp (dopo aver letto il piano)
 La webapp v3 in [webapp/](../webapp/README.md) fa revisione, creazione su FiC e
 invio SDI. Carichi `inbox/revolut_YYYY-MM.csv` (o l'estratto PDF), controlli
@@ -635,3 +682,20 @@ fuori standard.
     1-18/11, gia' emessi il 19/11: devono risultare duplicati;
   - le autofatture emesse prima del 19/11 non hanno il mese nell'oggetto interno,
     quindi su di loro i duplicati sono solo "possibili".
+
+## Aggiornamento 2026-11-28 (sera): flusso giornaliero con approvazione
+
+- Nuovo `tools/daily_autofatture.py` (vedi "1b" sopra). Prova su ottobre 2026
+  (senza Gmail, simulazione):
+  - 19 proposte singole per 964,17 piu' 2 mensili (Meta 3.773,04 su 36 addebiti,
+    Digital Media 195,80 su 19), totale 4.933,01: identico al piano mensile;
+  - su 4 pagamenti, la fattura Gmail del pagamento esatto e' stata trovata per
+    Lovable (0LNAHU2R-0022) e Anthropic (4E875D50-0018);
+  - Skool e Canva in quel periodo non mandano email di ricevuta: la proposta
+    parte con "fattura non trovata".
+- Classificatore non stabile su **MDL Advisory LLC**: bonifici "To MDL ADVISORY
+  LLC" (US, gia' 108/a), una volta inclusi e una volta no. Aggiunto ai
+  fornitori ricorrenti nel prompt insieme a Zadarma. `revolut_client` ora
+  aggiunge alla descrizione il riferimento del bonifico (es. "INV-002718").
+- `revolut_client` esporta anche `bill_amount` / `bill_currency` (importo nella
+  valuta dell'esercente).

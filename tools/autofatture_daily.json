@@ -1,0 +1,11 @@
+{
+  "_note": "Configurazione del flusso giornaliero autofatture (tools/daily_autofatture.py). live=false: Approva simula e non crea su FiC.",
+  "live": false,
+  "start_date": "2026-12-01",
+  "min_age_days": 3,
+  "mensili": {
+    "Meta": ["meta platforms", "facebook", "facebk"],
+    "Digital Media": ["digital media"],
+    "Google Ads": ["google ireland", "google ads"]
+  }
+}

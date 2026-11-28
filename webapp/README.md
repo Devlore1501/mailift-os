@@ -38,6 +38,11 @@ piano in `.tmp/autofatture_piano_YYYY-MM.md` e lo manda su Telegram. **Non crea
 niente su FiC.** Dopo aver letto il piano si carica quel CSV qui e si prosegue
 dal passo 1. Dettagli in [workflows/emit_autofatture.md](../workflows/emit_autofatture.md).
 
+Dal 01/12/2026 c'e' anche il flusso giornaliero (`tools/daily_autofatture.py`):
+proposte su Telegram per ogni pagamento e creazione dopo "Approva". Le autofatture
+create cosi' portano `[rev:<id>]` nell'oggetto interno, e la webapp esclude quei
+movimenti come "gia' autofatturata".
+
 ## Flusso utente
 
 1. **Upload**: CSV di `monthly_autofatture` / `revolut_client`, export CSV/XLSX o PDF dell'estratto Revolut (anche il PDF italiano multi-conto). Max 20 MB.
