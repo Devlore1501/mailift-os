@@ -131,12 +131,17 @@ def load_image_b64(path: Path) -> tuple[str, str]:
 
 def classify_one(client, model: str, asset: Path, headline: str, body: str, cta: str) -> dict:
     b64, media = load_image_b64(asset)
-    msg = client.messages.create(
+    try:
+        from llm_tool import call_tool
+    except ImportError:  # importato come tools.<modulo>
+        from tools.llm_tool import call_tool
+
+    return call_tool(
+        client,
         model=model,
         max_tokens=600,
         system=SYSTEM,
-        tools=[TOOL],
-        tool_choice={"type": "tool", "name": "classifica_creative"},
+        tool=TOOL,
         messages=[{"role": "user", "content": [
             {"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}},
             {"type": "text", "text":
@@ -146,10 +151,6 @@ def classify_one(client, model: str, asset: Path, headline: str, body: str, cta:
                 f"CTA: {cta or '(nessuna)'}"},
         ]}],
     )
-    for block in msg.content:
-        if block.type == "tool_use":
-            return block.input
-    raise RuntimeError("nessuna tool_use nella risposta")
 
 
 def migrate_classifier(conn) -> None:
