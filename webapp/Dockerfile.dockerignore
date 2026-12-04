@@ -9,6 +9,7 @@
 !tools/send_autofatture_sdi.py
 !tools/verify_suppliers_from_email.py
 !tools/gmail_client.py
+!tools/llm_tool.py
 !webapp/backend/requirements.txt
 !webapp/backend/app/**
 !webapp/frontend/**
