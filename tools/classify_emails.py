@@ -152,20 +152,20 @@ def _classify_batch(client, model: str, emails: list[dict], account_label: str, 
         "Devi classificarle TUTTE, nessuna esclusa."
     )
 
-    msg = client.messages.create(
+    try:
+        from llm_tool import call_tool
+    except ImportError:  # importato come tools.<modulo>
+        from tools.llm_tool import call_tool
+
+    tool_input = call_tool(
+        client,
         model=model,
         max_tokens=16000,
         system=SYSTEM_PROMPT,
-        tools=[_build_tool_schema()],
-        tool_choice={"type": "tool", "name": "report_email_classification"},
+        tool=_build_tool_schema(),
         messages=[{"role": "user", "content": user_prompt}],
     )
-
-    for block in msg.content:
-        if getattr(block, "type", None) == "tool_use" and block.name == "report_email_classification":
-            return list(block.input.get("results", []))
-
-    raise RuntimeError(f"Modello non ha chiamato il tool. Stop reason: {msg.stop_reason}")
+    return list(tool_input.get("results", []))
 
 
 def classify_emails(

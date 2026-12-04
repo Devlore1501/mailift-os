@@ -152,12 +152,17 @@ def classify_split(transactions: list[dict]) -> tuple[list[dict], list[dict]]:
     indexed = [{"index": i, **t} for i, t in enumerate(transactions)]
     tool = _build_tool_schema()
 
-    msg = client.messages.create(
+    try:
+        from llm_tool import call_tool
+    except ImportError:  # importato come tools.<modulo>
+        from tools.llm_tool import call_tool
+
+    tool_input = call_tool(
+        client,
         model=model,
         max_tokens=16000,
         system=SYSTEM_PROMPT,
-        tools=[tool],
-        tool_choice={"type": "tool", "name": "report_autofatture"},
+        tool=tool,
         messages=[
             {
                 "role": "user",
@@ -170,14 +175,6 @@ def classify_split(transactions: list[dict]) -> tuple[list[dict], list[dict]]:
             }
         ],
     )
-
-    tool_input = None
-    for block in msg.content:
-        if getattr(block, "type", None) == "tool_use" and block.name == "report_autofatture":
-            tool_input = block.input
-            break
-    if tool_input is None:
-        raise RuntimeError(f"Il modello non ha invocato il tool. Stop reason: {msg.stop_reason}")
 
     if os.environ.get("CLASSIFY_DEBUG"):
         print(f"--- TOOL INPUT: {len(tool_input.get('candidates', []))} candidates ---")

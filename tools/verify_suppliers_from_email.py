@@ -174,11 +174,16 @@ def analyze_pdf(pdf_path: Path) -> dict[str, Any]:
 
     pdf_b64 = base64.standard_b64encode(pdf_path.read_bytes()).decode("ascii")
 
-    msg = client.messages.create(
+    try:
+        from llm_tool import call_tool
+    except ImportError:  # importato come tools.<modulo>
+        from tools.llm_tool import call_tool
+
+    return call_tool(
+        client,
         model=model,
         max_tokens=2000,
-        tools=[EXTRACT_TOOL],
-        tool_choice={"type": "tool", "name": "report_invoice_fiscal_data"},
+        tool=EXTRACT_TOOL,
         messages=[{
             "role": "user",
             "content": [
@@ -198,11 +203,6 @@ def analyze_pdf(pdf_path: Path) -> dict[str, Any]:
             ],
         }],
     )
-
-    for block in msg.content:
-        if getattr(block, "type", None) == "tool_use":
-            return dict(block.input)
-    raise RuntimeError(f"Claude non ha usato il tool per {pdf_path.name}")
 
 
 # ---------------------------------------------------------------------------
