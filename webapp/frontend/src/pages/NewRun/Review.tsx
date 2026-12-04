@@ -39,6 +39,7 @@ import { BillToWarning } from "@/components/domain/BillToWarning";
 import { PdfPreviewDialog } from "@/components/domain/PdfPreviewDialog";
 import {
   useCreateAutofatture,
+  useHealth,
   usePreview,
 } from "@/lib/queries";
 import { ApiError } from "@/lib/api";
@@ -69,6 +70,9 @@ export function Review() {
   const navigate = useNavigate();
   const previewMut = usePreview();
   const createMut = useCreateAutofatture();
+  // WEBAPP_DRY_RUN=true sul server vince sullo switch: lo mostro anche qui.
+  const { data: health } = useHealth();
+  const serverDryRun = health?.dry_run === true;
 
   const [preview, setPreview] = useState<PreviewResponse | null>(null);
   const [rowStates, setRowStates] = useState<Record<string, RowState>>({});
@@ -127,7 +131,7 @@ export function Review() {
     setConfirmOpen(false);
     if (!preview) return;
     const env = getStoredEnvironment();
-    const dryRun = env === "dry-run";
+    const dryRun = env === "dry-run" || serverDryRun;
     const payload: AutofatturaPayload[] = preview.autofatture
       .filter((a) => {
         const s = rowStates[a.id];
@@ -185,7 +189,7 @@ export function Review() {
   ).length;
 
   const env = getStoredEnvironment();
-  const dryRun = env === "dry-run";
+  const dryRun = env === "dry-run" || serverDryRun;
   const dupCertain = preview.autofatture.filter((a) => a.duplicate?.level === "duplicate").length;
   const dupPossible = preview.autofatture.filter((a) => a.duplicate?.level === "possible").length;
   const selectedPossibleDup = selected.filter((a) => a.duplicate).length;
