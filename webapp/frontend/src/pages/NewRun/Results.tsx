@@ -17,13 +17,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useJob } from "@/lib/queries";
+import { useHealth, useJob } from "@/lib/queries";
 import { formatCurrency } from "@/lib/utils";
 import type { CreateJobResult, CreatedItem } from "@/types/api";
 
 export function Results() {
   const { jobId } = useParams<{ jobId: string }>();
   const job = useJob(jobId, { interval: 2000 });
+  const { data: health } = useHealth();
+  const serverDryRun = health?.dry_run === true;
 
   if (job.isLoading || !job.data) {
     return (
@@ -68,7 +70,14 @@ export function Results() {
           <AlertTitle>Simulazione (dry-run)</AlertTitle>
           <AlertDescription>
             Nessuna autofattura e&apos; stata effettivamente creata su Fatture
-            in Cloud. Per creare davvero, passa a modalita&apos; Live.
+            in Cloud. Per creare davvero, passa a modalita&apos; Live
+            {serverDryRun && (
+              <>
+                {" "}e togli la variabile WEBAPP_DRY_RUN su Railway: ora il
+                server forza la simulazione anche con Live attivo
+              </>
+            )}
+            .
           </AlertDescription>
         </Alert>
       )}
