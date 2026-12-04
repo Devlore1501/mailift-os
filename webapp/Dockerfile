@@ -26,7 +26,7 @@ RUN pip install -r webapp/backend/requirements.txt
 COPY tools/parse_bank_statement.py tools/classify_transactions.py \
      tools/autofatture_prep.py tools/run_autofatture.py tools/fic_client.py \
      tools/send_autofatture_sdi.py tools/verify_suppliers_from_email.py \
-     tools/gmail_client.py tools/
+     tools/gmail_client.py tools/llm_tool.py tools/
 COPY webapp/backend/app webapp/backend/app
 COPY --from=frontend /web/dist webapp/frontend/dist
 
